@@ -101,6 +101,24 @@ FRAME_INTERP_DISABLE=1 flutter build apk --release --flavor standard --target-pl
 
 GitHub Actions 工作流负责静态检查、编译及 APK 预发布。构建配置见 [sakuga-android.yml](.github/workflows/sakuga-android.yml)。暂时保留上游跨平台源码以便后续复用，但当前只构建 Android 版本。
 
+## Contributors · 贡献者
+
+按 Sakuga Client 初始化至 `1e2ffb6` 的提交次数统计，不含旧项目及本次图表更新。
+
+```mermaid
+pie showData
+    title Contributors
+    "972513547" : 7
+    "github-actions[bot]" : 1
+```
+
+| 贡献者 | 提交次数 | 占比 |
+| --- | ---: | ---: |
+| 972513547 | 7 | 87.5% |
+| GitHub Actions Bot | 1 | 12.5% |
+
+上游 LoveIwara 以源码快照导入，历史贡献未计入此图。提交次数不代表代码量。
+
 ## 声明与致谢
 
 本项目不是 Sakugabooru 官方应用，与网站运营方无隶属关系。媒体内容及相关权利归原权利人所有，请遵守网站使用规则和适用法律。
