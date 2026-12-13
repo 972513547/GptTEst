@@ -30,7 +30,7 @@ class _FeedState extends State<Feed> {
   int page=1, generation=0;
   bool loading=false, ended=false, favorites=false;
   String? error;
-  @override void initState(){super.initState();scroll.addListener((){if(scroll.position.extentAfter<500) load();});load();}
+  @override void initState(){super.initState();scroll.addListener((){if(scroll.hasClients&&scroll.position.extentAfter<500) load();});load();}
   @override void dispose(){search.dispose();scroll.dispose();super.dispose();}
   Future<void> load({bool reset=false}) async {
     if(favorites)return;
@@ -79,7 +79,7 @@ class _DetailState extends State<Detail>{
   bool downloading=false;
   String? message;
   Post get p=>widget.post;
-  List<Map<String,dynamic>> get saved=>(store.read<List>('favorites')??[]).whereType<Map>().map((e)=>Map<String,dynamic>.from(e)).toList();
+  List<Map<String,dynamic>> get saved=>(store.read<List>(p.site.key('favorites'))??[]).whereType<Map>().map((e)=>Map<String,dynamic>.from(e)).toList();
   bool get favorite=>saved.any((e)=>'${e['id']}'==p.id);
   @override void initState(){super.initState();if(p.video){player=Player();controller=VideoController(player!);unawaited(open());}}
   Future<void> open() async{try{await player!.setPlaylistMode(PlaylistMode.single);await player!.open(Media(p.file,httpHeaders:p.site.headers));}catch(e){if(mounted)setState(()=>message=e.toString());}}
