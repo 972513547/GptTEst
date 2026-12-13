@@ -110,3 +110,51 @@ Future<BooruPage> fetchBooruPage(BooruSite site,String tags,int page) async{
   on SocketException{throw const HttpException('无法连接网站');}
   finally{client.close(force:true);}
 }
+
+ 
+/// Fetch count metadata without downloading every page. Never follow redirects
+/// or send credentials to a different origin. Unsupported endpoints stay unknown.
+Future<int?> fetchBooruTotal(BooruSite site,String tags) async {
+  final client=HttpClient()..connectionTimeout=const Duration(seconds:8);
+  try {
+    Uri uri;
+    if(site.engine=='gelbooru'){
+      const vault=FlutterSecureStorage();
+      final key=await vault.read(key:site.key('apiKey'));
+      final user=await vault.read(key:site.key('userId'));
+      final original=site.request(tags,1,apiKey:key,userId:user);
+      final params=Map<String,String>.of(original.queryParameters)..remove('json');
+      params['limit']='1';
+      uri=original.replace(queryParameters:params);
+    }else if(site.engine=='moebooru'){
+      final original=site.uri;
+      final path=original.path;
+      if(!path.endsWith('/post.json'))return null;
+      uri=original.replace(path:path.substring(0,path.length-'post.json'.length)+'post.xml',queryParameters:{...original.queryParameters,'tags':tags,'page':'1','limit':'1'});
+    }else{return null;}
+    final request=await client.getUrl(uri);
+    request.followRedirects=false;
+    site.headers.forEach(request.headers.set);
+    final response=await request.close().timeout(const Duration(seconds:12));
+    if(response.statusCode!=200)return null;
+    final buffer=StringBuffer();
+    await for(final chunk in response.transform(utf8.decoder).timeout(const Duration(seconds:12))){
+      buffer.write(chunk);
+      if(buffer.length>1000000)return null;
+    }
+    final body=buffer.toString().trim();
+    if(body.startsWith('<')){
+      if(RegExp(r'<!\s*(DOCTYPE|ENTITY)',caseSensitive:false).hasMatch(body))return null;
+      final root=XmlDocument.parse(body).rootElement;
+      if(root.name.local!='posts')return null;
+      return parseBooruCount(root.getAttribute('count'));
+    }
+    final decoded=jsonDecode(body);
+    if(decoded is Map){
+      final attr=decoded['@attributes'];
+      return parseBooruCount(attr is Map?attr['count']:decoded['count']??decoded['total']);
+    }
+    return null;
+  }catch(_){return null;}
+  finally{client.close(force:true);}
+}

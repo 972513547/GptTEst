@@ -38,6 +38,8 @@ class _FeedState extends State<Feed> {
   List<Post> posts=[];
   int page=1, generation=0;
   int? total;
+  bool counting=false;
+  String? countAttempt;
   bool hasNext=false;
   String activeQuery='';
   bool loading=false, ended=false, favorites=false, history=false;
@@ -47,7 +49,7 @@ class _FeedState extends State<Feed> {
   int? get lastPage=>total==null?null:((total!+booruPageSize-1)~/booruPageSize).clamp(1,2147483647).toInt();
   Future<void> load({bool reset=false,int? targetPage}) async {
     if(favorites||history)return;
-    if(reset){activeQuery=search.text.trim();total=null;page=1;hasNext=false;}
+    if(reset){activeQuery=search.text.trim();total=null;page=1;hasNext=false;countAttempt=null;counting=false;}
     final target=reset?1:(targetPage??page);
     if(target<1||(!reset&&lastPage!=null&&target>lastPage!))return;
     if(loading&&!reset&&targetPage==null)return;
@@ -66,8 +68,32 @@ class _FeedState extends State<Feed> {
         hasNext=total!=null?target*booruPageSize<total!:result.rawCount>=booruPageSize;
         ended=!hasNext;
       });
+      if(total==null)unawaited(resolveTotal(token));
     } catch(e){if(mounted&&token==generation)setState(()=>error=e.toString());}
     finally{if(mounted&&token==generation)setState(()=>loading=false);}
+  }
+  Future<void> resolveTotal(int token)async{
+    final query=activeQuery;
+    final selectedSite=site;
+    final key='${selectedSite.id}:$query';
+    if(countAttempt==key)return;
+    setState((){countAttempt=key;counting=true;});
+    final result=await fetchBooruTotal(selectedSite,query);
+    if(!mounted||site.id!=selectedSite.id||activeQuery!=query||countAttempt!=key)return;
+    setState((){
+      counting=false;
+      if(result!=null&&(result>=(page-1)*booruPageSize+posts.length)){
+        total=result;
+        hasNext=page*booruPageSize<result;
+        ended=!hasNext;
+      }
+    });
+  }
+  Future<void> searchTag(String tag)async{
+    if(!mounted)return;
+    setState((){favorites=false;history=false;search.text=tag;});
+    FocusScope.of(context).unfocus();
+    await load(reset:true);
   }
   Future<void> jumpPage()async{
     final controller=TextEditingController(text:'$page');
@@ -79,11 +105,11 @@ class _FeedState extends State<Feed> {
     final count=total;
     final remaining=count==null?null:(count-page*booruPageSize).clamp(0,count).toInt();
     return Column(mainAxisSize:MainAxisSize.min,children:[
-      Padding(padding:const EdgeInsets.symmetric(horizontal:12,vertical:4),child:Align(alignment:Alignment.centerLeft,child:Text(count==null?'筛选总数：网站未提供 · 本页 ${posts.length} 项':'筛选结果：$count 项 · 本页 ${posts.length} 项 · 后续 ${remaining!} 项',style:Theme.of(context).textTheme.bodySmall))),
+      Padding(padding:const EdgeInsets.symmetric(horizontal:12,vertical:4),child:Align(alignment:Alignment.centerLeft,child:Text(count==null?(counting?'正在获取筛选总数… · 本页 ${posts.length} 项':'筛选总数：网站未提供 · 本页 ${posts.length} 项'):'筛选结果：$count 项 · 本页 ${posts.length} 项 · 后续 ${remaining!} 项',style:Theme.of(context).textTheme.bodySmall))),
       Row(mainAxisAlignment:MainAxisAlignment.center,children:[
         IconButton(tooltip:'首页',onPressed:loading||page==1?null:()=>load(targetPage:1),icon:const Icon(Icons.first_page)),
         IconButton(tooltip:'上一页',onPressed:loading||page==1?null:()=>load(targetPage:page-1),icon:const Icon(Icons.chevron_left)),
-        TextButton(onPressed:loading?null:jumpPage,child:Text(lastPage==null?'第 $page 页':'$page / ${lastPage!} 页')),
+        TextButton(onPressed:loading?null:jumpPage,child:Text(lastPage==null?'$page / ? 页':'$page / ${lastPage!} 页')),
         IconButton(tooltip:'下一页',onPressed:loading||!hasNext?null:()=>load(targetPage:page+1),icon:const Icon(Icons.chevron_right)),
         IconButton(tooltip:'末页',onPressed:loading||lastPage==null||page==lastPage?null:()=>load(targetPage:lastPage!),icon:const Icon(Icons.last_page)),
       ]),
@@ -102,7 +128,7 @@ class _FeedState extends State<Feed> {
       if(!favorites&&!history&&error!=null) ListTile(title:Text(error!),trailing:TextButton(onPressed:()=>load(),child:const Text('重试'))),
       Expanded(child:RefreshIndicator(onRefresh:()=>load(targetPage:page),child:CustomScrollView(controller:scroll,physics:const AlwaysScrollableScrollPhysics(),slivers:[SliverPadding(padding:const EdgeInsets.all(8),sliver:MediaWaterfallSliver(crossAxisCount:store.read<int>('hypn.columns')??2,itemCount:items.length,itemBuilder:(context,i,width){
         final p=items[i];
-        return Card(clipBehavior:Clip.antiAlias,child:InkWell(onTap:()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>Detail(post:p)));if(mounted)setState((){});},child:AspectRatio(aspectRatio:1.25,child:Stack(fit:StackFit.expand,children:[
+        return Card(clipBehavior:Clip.antiAlias,child:InkWell(onTap:()async{final tag=await Navigator.push<String>(context,MaterialPageRoute<String>(builder:(_)=>Detail(post:p)));if(!mounted)return;if(tag!=null&&tag.isNotEmpty){await searchTag(tag);}else{setState((){});}},child:AspectRatio(aspectRatio:1.25,child:Stack(fit:StackFit.expand,children:[
           CachedListImage(imageUrl:p.preview.isEmpty?p.file:p.preview,httpHeaders:p.site.headers,fit:BoxFit.cover,placeholder:(_,__)=>const Center(child:CircularProgressIndicator()),errorWidget:(_,__,___)=>const Center(child:Icon(Icons.broken_image))),
           if(p.video)const Center(child:Icon(Icons.play_circle_fill,size:42,color:Colors.white)),
           Align(alignment:Alignment.bottomCenter,child:Container(color:Colors.black54,padding:const EdgeInsets.all(5),width:double.infinity,child:Text(p.tags,maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white))))
@@ -156,7 +182,7 @@ class _DetailState extends State<Detail>{
     if(downloading)const LinearProgressIndicator(),
     if(message!=null)Padding(padding:const EdgeInsets.all(12),child:Text(message!)),
     ListTile(title:Text('评分：${p.data['score']??'-'}'),subtitle:Text('${p.data['width']??'-'} × ${p.data['height']??'-'}')),
-    Padding(padding:const EdgeInsets.all(12),child:Wrap(spacing:6,runSpacing:6,children:p.tags.split(' ').where((s)=>s.isNotEmpty).map((s)=>Chip(label:Text(s))).toList())),
+    Padding(padding:const EdgeInsets.all(12),child:Wrap(spacing:6,runSpacing:6,children:p.tags.split(RegExp(r'\s+')).where((s)=>s.isNotEmpty).toSet().map((s)=>ActionChip(label:Text(s),onPressed:()=>Navigator.pop(context,s))).toList())),
     Padding(padding:const EdgeInsets.all(12),child:SelectableText('来源：${p.data['source']??''}'))
   ]));
 }
