@@ -1,0 +1,363 @@
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:get/get.dart';
+import 'package:i_iwara/app/models/dto/user_dto.dart';
+import 'package:i_iwara/app/models/user.model.dart';
+
+import 'package:i_iwara/app/services/config_service.dart';
+import 'package:i_iwara/app/services/media_state_overrides.dart';
+import 'package:i_iwara/app/services/user_preference_service.dart';
+import 'package:i_iwara/app/services/user_service.dart';
+import 'package:i_iwara/app/services/login_service.dart';
+import 'package:i_iwara/app/ui/widgets/action_icon_button_scaffold.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
+import 'package:i_iwara/i18n/strings.g.dart' as slang;
+import 'package:i_iwara/utils/vibrate_utils.dart';
+import 'package:shimmer/shimmer.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_menu.dart';
+
+class FollowButtonWidget extends StatefulWidget {
+  final User user;
+  final Function(User user)? onUserUpdated;
+
+  /// 仅图标模式（用于空间有限的操作栏）。
+  final bool iconOnly;
+
+  const FollowButtonWidget({
+    super.key,
+    required this.user,
+    this.onUserUpdated,
+    this.iconOnly = false,
+  });
+
+  @override
+  State<FollowButtonWidget> createState() => _FollowButtonWidgetState();
+}
+
+class _FollowButtonWidgetState extends State<FollowButtonWidget> {
+  bool _isLoading = false;
+  late User _currentUser;
+  final UserService _userService = Get.find();
+  final UserPreferenceService _userPreferenceService = Get.find();
+
+  @override
+  void initState() {
+    super.initState();
+    _currentUser = _withFollowOverride(widget.user);
+    MediaStateOverrides.instance.followRevision.addListener(_onFollowChanged);
+  }
+
+  @override
+  void didUpdateWidget(covariant FollowButtonWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_shouldSyncUser(oldWidget.user, widget.user)) {
+      _currentUser = _withFollowOverride(widget.user);
+    }
+  }
+
+  @override
+  void dispose() {
+    MediaStateOverrides.instance.followRevision.removeListener(
+      _onFollowChanged,
+    );
+    super.dispose();
+  }
+
+  /// 传进来的 user 是列表 / 页面某一刻的快照；本次运行里在别处关注 / 取关过
+  /// 这位作者的话，以全局覆盖表为准（见 [MediaStateOverrides]）。
+  User _withFollowOverride(User user) =>
+      MediaStateOverrides.instance.applyFollow(user);
+
+  void _onFollowChanged() {
+    if (!mounted) return;
+    final next = _withFollowOverride(_currentUser);
+    if (identical(next, _currentUser)) return;
+    setState(() => _currentUser = next);
+  }
+
+  bool _shouldSyncUser(User oldUser, User newUser) {
+    if (oldUser.id != newUser.id) return true;
+    if (oldUser.following != newUser.following) return true;
+    if (oldUser.followedBy != newUser.followedBy) return true;
+    if (oldUser.friend != newUser.friend) return true;
+    return false;
+  }
+
+  // 构建加载中的按钮
+  Widget _buildLoadingButton({
+    bool isFollowing = false,
+    required BuildContext context,
+  }) {
+    return Shimmer.fromColors(
+      baseColor: Colors.grey.shade300,
+      highlightColor: Colors.grey.shade100,
+      child: Container(
+        // 标准按钮高度，可根据实际需求调整
+        height: 48,
+        width: 100,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(24), // 可调整边角弧度以匹配设计
+        ),
+      ),
+    );
+  }
+
+  /// 已关注态点按：贴着按钮弹一张玻璃菜单（特别关注 / 取消关注）。
+  ///
+  /// 原先是一张 bottom sheet（`showAppBottomSheet` + 两条 `ListTile`）。它从
+  /// 屏幕底部升起来、盖住半屏，代价与收益完全不成比例——两条选项而已；而且
+  /// 那两条 `ListTile` 是 Material 的，跟全站已经换成玻璃菜单的下拉不是一套。
+  /// 现在与 header 上的「更多」、播放器的清晰度/倍速走同一条 [showGlassMenu]：
+  /// 贴着按钮弹出，长按不抬手可以直接划到某一条上松手选中。
+  ///
+  /// 处理中的反馈也跟着变了：sheet 里那圈行内 spinner 没了（面板选完即关），
+  /// 改由按钮自己进 [_isLoading] 的 shimmer 态——反馈落在用户还看得见的地方。
+  Future<void> _showFollowOptions(BuildContext anchorContext) async {
+    final t = slang.Translations.of(anchorContext);
+    final UserDTO? likedUser = _userPreferenceService.getLikedUser(
+      _currentUser.id,
+    );
+
+    final String? action = await showGlassMenu<String>(
+      anchorContext: anchorContext,
+      entries: [
+        GlassMenuOption<String>(
+          value: 'special',
+          icon: likedUser != null ? Icons.star : Icons.star_border,
+          label: likedUser != null
+              ? t.common.cancelSpecialFollow
+              : t.common.specialFollow,
+          selected: likedUser != null,
+        ),
+        const GlassMenuSeparator(),
+        GlassMenuOption<String>(
+          value: 'unfollow',
+          icon: Icons.notifications_off,
+          label: t.common.unfollow,
+          destructive: true,
+        ),
+      ],
+    );
+    if (!mounted || action == null) return;
+
+    if (action == 'special') {
+      _toggleSpecialFollow(likedUser);
+    } else {
+      await _unfollow();
+    }
+  }
+
+  /// 特别关注 / 取消特别关注（纯本地偏好，不走网络）。
+  void _toggleSpecialFollow(UserDTO? likedUser) {
+    final t = slang.Translations.of(context);
+    VibrateUtils.vibrate();
+    if (!_userService.isAuthenticated) {
+      showAppToast(t.errors.pleaseLoginFirst, type: AppToastType.error);
+      LoginService.showLogin();
+      return;
+    }
+    if (likedUser != null) {
+      _userPreferenceService.removeLikedUser(likedUser);
+      return;
+    }
+    _userPreferenceService.addLikedUser(
+      UserDTO(
+        id: _currentUser.id,
+        name: _currentUser.name,
+        username: _currentUser.username,
+        avatarUrl: _currentUser.avatar?.avatarUrl ?? '',
+        likedTime: DateTime.now(),
+      ),
+    );
+    // 每次特别关注成功都提示一次去哪能快速用上它——不做持久化计数，
+    // 不像普通关注的 tip 那样怕打扰：这是用户刚主动点出来的操作。
+    showAppToast(
+      t.common.specialFollowTip,
+      type: AppToastType.success,
+      position: AppToastPosition.bottom,
+    );
+  }
+
+  Future<void> _unfollow() async {
+    final t = slang.Translations.of(context);
+    VibrateUtils.vibrate();
+    if (!_userService.isAuthenticated) {
+      showAppToast(t.errors.pleaseLoginFirst, type: AppToastType.error);
+      LoginService.showLogin();
+      return;
+    }
+    setState(() => _isLoading = true);
+    try {
+      final result = await _userService.unfollowUser(_currentUser.id);
+      if (!mounted) return;
+      if (result.isSuccess) {
+        final likedUser = _userPreferenceService.getLikedUser(_currentUser.id);
+        if (likedUser != null) {
+          _userPreferenceService.removeLikedUser(likedUser);
+        }
+        final updatedUser = _currentUser.copyWith(
+          following: false,
+          friend: false,
+        );
+        setState(() => _currentUser = updatedUser);
+        widget.onUserUpdated?.call(updatedUser);
+      } else {
+        showAppToast(
+          result.message,
+          type: AppToastType.error,
+          position: AppToastPosition.top,
+        );
+      }
+    } catch (e) {
+      showAppToast(
+        t.errors.failedToOperate,
+        type: AppToastType.error,
+        position: AppToastPosition.top,
+      );
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  Future<void> _handleFollow(BuildContext context) async {
+    final t = slang.Translations.of(context);
+    VibrateUtils.vibrate();
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      final result = await _userService.followUser(_currentUser.id);
+      if (result.isSuccess) {
+        final updatedUser = _currentUser.copyWith(following: true);
+        setState(() {
+          _currentUser = updatedUser;
+        });
+        widget.onUserUpdated?.call(updatedUser);
+        final configService = Get.find<ConfigService>();
+        final showFollowTipCount =
+            configService[ConfigKey.SHOW_FOLLOW_TIP_COUNT] as int;
+        final random = Random();
+        if (showFollowTipCount > 0) {
+          final shouldShow =
+              showFollowTipCount > 0 && random.nextDouble() < 0.5;
+          if (shouldShow) {
+            showAppToast(
+              "🔔 ${t.common.followSuccessClickAgainToSpecialFollow}",
+              type: AppToastType.success,
+            );
+
+            final newCount = max(0, showFollowTipCount - 1);
+            configService.setSetting(ConfigKey.SHOW_FOLLOW_TIP_COUNT, newCount);
+          }
+        }
+      } else {
+        showAppToast(
+          result.message,
+          type: AppToastType.error,
+          position: AppToastPosition.top,
+        );
+      }
+    } catch (e) {
+      showAppToast(
+        t.errors.failedToOperate,
+        type: AppToastType.error,
+        position: AppToastPosition.top,
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = slang.Translations.of(context);
+    // 如果是自己，不显示关注按钮
+    if (_userService.currentUser.value?.id == _currentUser.id) {
+      return const SizedBox.shrink();
+    }
+
+    if (widget.iconOnly) {
+      return _buildIconOnly(context);
+    }
+
+    if (_isLoading) {
+      return _buildLoadingButton(
+        isFollowing: _currentUser.following,
+        context: context,
+      );
+    }
+
+    if (!_currentUser.following) {
+      return ElevatedButton.icon(
+        onPressed: () => _handleFollow(context),
+        icon: const Icon(Icons.notifications_none, size: 18),
+        label: Text(t.common.follow),
+      );
+    }
+
+    // Builder：菜单贴着**这枚按钮**弹出，落点与材质档位都从它自己的 context 量。
+    return Builder(
+      builder: (anchorContext) => Obx(() {
+        final isSpecialFollowed = _userPreferenceService.likedUsers.any(
+          (u) => u.id == _currentUser.id,
+        );
+        return ElevatedButton.icon(
+          style: isSpecialFollowed
+              ? ElevatedButton.styleFrom(
+                  backgroundColor: Theme.of(
+                    context,
+                  ).colorScheme.primaryContainer,
+                  foregroundColor: Theme.of(
+                    context,
+                  ).colorScheme.onPrimaryContainer,
+                )
+              : null,
+          onPressed: () => _showFollowOptions(anchorContext),
+          icon: Icon(
+            isSpecialFollowed ? Icons.stars : Icons.notifications_active,
+            size: 18,
+          ),
+          label: Text(t.common.followed),
+        );
+      }),
+    );
+  }
+
+  Widget _buildIconOnly(BuildContext context) {
+    final t = slang.Translations.of(context);
+    if (_isLoading) {
+      return ActionIconButtonScaffold.loading();
+    }
+    if (!_currentUser.following) {
+      return ActionIconButtonScaffold(
+        icon: Icons.notifications_none,
+        tooltip: t.common.follow,
+        label: t.common.follow,
+        filled: true,
+        onPressed: () => _handleFollow(context),
+      );
+    }
+    return Builder(
+      builder: (anchorContext) => Obx(() {
+        final isSpecialFollowed = _userPreferenceService.likedUsers.any(
+          (u) => u.id == _currentUser.id,
+        );
+        return ActionIconButtonScaffold(
+          icon: isSpecialFollowed ? Icons.star : Icons.notifications_active,
+          tooltip: t.common.followed,
+          label: t.common.followed,
+          selected: true,
+          highlightColor: isSpecialFollowed ? Colors.amber : null,
+          onPressed: () => _showFollowOptions(anchorContext),
+        );
+      }),
+    );
+  }
+}

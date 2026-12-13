@@ -1,0 +1,207 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/gestures.dart';
+import 'package:get/get.dart';
+import 'package:i_iwara/app/ui/pages/video_detail/controllers/my_video_state_controller.dart';
+import 'package:i_iwara/i18n/strings.g.dart' as slang;
+import 'package:url_launcher/url_launcher.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_bottom_sheet.dart';
+
+class ErrorStateWidget extends StatelessWidget {
+  final MyVideoStateController controller;
+  final double size;
+  final VoidCallback? onShowErrorDetail;
+  final VoidCallback? onRetry;
+
+  const ErrorStateWidget({
+    super.key,
+    required this.controller,
+    required this.size,
+    this.onShowErrorDetail,
+    this.onRetry,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            color: Colors.black.withValues(alpha: 0.5),
+            shape: BoxShape.circle,
+          ),
+          child: const Icon(Icons.error_outline, color: Colors.red, size: 48),
+        ),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            children: [
+              Text(
+                _getTruncatedErrorMessage(
+                  controller.videoSourceErrorMessage.value!,
+                ),
+                style: const TextStyle(color: Colors.white, fontSize: 16),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 12),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ElevatedButton.icon(
+                    onPressed:
+                        onShowErrorDetail ??
+                        () => _showErrorDetailSheet(context),
+                    icon: const Icon(Icons.info_outline, size: 16),
+                    label: Text(slang.t.common.detail),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.transparent,
+                      foregroundColor: Colors.white,
+                      side: const BorderSide(color: Colors.white),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  ElevatedButton.icon(
+                    onPressed: onRetry ?? () => controller.fetchVideoSource(),
+                    icon: const Icon(Icons.refresh, size: 16),
+                    label: Text(slang.t.common.retry),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.red,
+                      foregroundColor: Colors.white,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // 截取错误信息的前50个字符
+  String _getTruncatedErrorMessage(String message) {
+    if (message.length <= 50) {
+      return message;
+    }
+    return '${message.substring(0, 50)}...';
+  }
+
+  // 构建可识别链接的文本组件
+  Widget _buildLinkableText(String text, BuildContext context) {
+    final textColor = Theme.of(context).colorScheme.onSurface;
+    // 正则表达式匹配URL
+    final urlRegex = RegExp(
+      r'https?://[^\s<>"{}|\\^`\[\]]+',
+      caseSensitive: false,
+    );
+
+    final matches = urlRegex.allMatches(text);
+    if (matches.isEmpty) {
+      // 如果没有链接，返回普通的可选择文本
+      return SelectableText(
+        text,
+        style: TextStyle(color: textColor, fontSize: 14),
+      );
+    }
+
+    // 如果有链接，构建富文本
+    final List<TextSpan> spans = [];
+    int lastIndex = 0;
+
+    for (final match in matches) {
+      // 添加链接前的普通文本
+      if (match.start > lastIndex) {
+        spans.add(
+          TextSpan(
+            text: text.substring(lastIndex, match.start),
+            style: TextStyle(color: textColor, fontSize: 14),
+          ),
+        );
+      }
+
+      // 添加链接文本
+      final url = text.substring(match.start, match.end);
+      spans.add(
+        TextSpan(
+          text: url,
+          style: const TextStyle(
+            color: Colors.blue,
+            fontSize: 14,
+            decoration: TextDecoration.underline,
+          ),
+          recognizer: TapGestureRecognizer()..onTap = () => _launchUrl(url),
+        ),
+      );
+
+      lastIndex = match.end;
+    }
+
+    // 添加剩余的普通文本
+    if (lastIndex < text.length) {
+      spans.add(
+        TextSpan(
+          text: text.substring(lastIndex),
+          style: TextStyle(color: textColor, fontSize: 14),
+        ),
+      );
+    }
+
+    return SelectableText.rich(TextSpan(children: spans));
+  }
+
+  // 启动URL
+  Future<void> _launchUrl(String url) async {
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+
+  // 显示错误详情底部弹窗
+  void _showErrorDetailSheet(BuildContext context) {
+    showGlassBottomSheet(
+      context: context,
+      builder: (context) => GlassBottomSheet(
+        title: slang.t.common.detail,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: _buildLinkableText(
+                controller.videoSourceErrorMessage.value!,
+                context,
+              ),
+            ),
+            const SizedBox(height: 20),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  controller.fetchVideoSource();
+                },
+                icon: const Icon(Icons.refresh),
+                label: Text(slang.t.common.retry),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.red,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

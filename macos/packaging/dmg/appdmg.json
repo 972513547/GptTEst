@@ -1,0 +1,13 @@
+{
+  "title": "i_iwara",
+  "icon": "volume.icns",
+  "background": "background.png",
+  "icon-size": 120,
+  "window": {
+    "size": { "width": 660, "height": 400 }
+  },
+  "contents": [
+    { "x": 165, "y": 180, "type": "file", "path": "__APP_PATH__" },
+    { "x": 495, "y": 180, "type": "link", "path": "/Applications" }
+  ]
+}

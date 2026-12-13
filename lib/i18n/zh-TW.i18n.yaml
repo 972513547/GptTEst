@@ -1,0 +1,4426 @@
+# zh-TW.i18n.yaml
+
+personalProfile:
+  personalProfile: 個人資料
+  editPersonalProfile: 編輯個人資料
+  avatar: 頭像
+  background: 背景
+  fetchUserProfileFailed: "取得使用者資訊失敗: ${error}"
+  suggestedResolution: "建議解析度：${resolution}，檔案大小 < ${size}"
+  supportedFormats: "支援格式：${formats}"
+  premiumBenefit: "高級使用者可以使用動態${type} (${formats})"
+  homepageBackground: 個人主頁背景
+  basicInfo: 基本資訊
+  nickname: 暱稱
+  username: 使用者名稱
+  copyUsername: 複製使用者名稱
+  usernameCopied: 已複製使用者名稱
+  personalIntroduction: 個人簡介
+  noPersonalIntroduction: 暫無個人簡介
+  clickToEdit: 點擊編輯
+  privacySettings: 隱私設定
+  hideSensitiveContent: 隱藏敏感內容
+  hideSensitiveContentDesc: 隱藏任何包含敏感標籤的影片或圖片。
+  notificationSettings: 通知設定
+  contentCommentNotification: 內容評論通知
+  contentCommentNotificationDesc: 有人評論您的內容時通知。
+  commentReplyNotification: 評論回覆通知
+  commentReplyNotificationDesc: 有人回覆您的評論時通知。
+  mentionNotification: 提及通知
+  mentionNotificationDesc: 有人在內容中提及您時通知。
+  accountInfo: 帳號資訊
+  registrationTime: 註冊時間
+  updateSettingsFailed: "更新設定失敗: ${error}"
+  updateNotificationSettingsFailed: "更新通知設定失敗: ${error}"
+  editNickname: 修改暱稱
+  nicknameCannotBeEmpty: 暱稱不能為空
+  changeSuccess: 修改成功
+  unsupportedFileFormat: 不支援的檔案格式
+  fileTooLarge: "檔案大小不能超過 ${size}"
+  uploadFailed: 上傳失敗
+  avatarUpdatedSuccessfully: 頭像更新成功
+  updateAvatarFailed: "更新頭像失敗: ${error}"
+  backgroundUpdatedSuccessfully: 背景更新成功
+  updateBackgroundFailed: "更新背景失敗: ${error}"
+  editPersonalIntroduction: 編輯個人簡介
+  enterPersonalIntroduction: 請輸入個人簡介
+
+# Tutorial Service
+tutorial:
+  specialFollowFeature: "特別關注"
+  specialFollowDescription: "把常看的作者設為特別關注，就能從這裡一鍵切過去，只看他的最新內容。"
+  stepsTitle: "三步加入"
+  stepFollowAuthor: "在作者的影片、圖庫或主頁點「關注」。"
+  stepPickSpecial: "再點一下「已關注」，在彈出的選單裡選「特別關注」。"
+  stepSwitchHere: "回到訂閱頁，用上方的頭像選擇器切到這位作者。"
+  specialFollowManagementTip: "特別關注列表可在側邊抽屜 - 關注列表 - 特別關注中管理。"
+  gotIt: "知道了"
+common:
+  sort: 排序
+  filter: 篩選
+  appName: Love Iwara
+  ok: 確定
+  cancel: 取消
+  select: 選擇
+  save: 儲存
+  delete: 刪除
+  visit: 訪問
+  loading: 載入中...
+  scrollToTop: 滾動到頂部
+  # 背景隱私遮罩上的提示語
+  privacyHint: 隱私模式已開啟，內容不予展示
+  latest: 最新
+  likesCount: 按讚數
+  viewsCount: 觀看次數
+  popular: 受歡迎的
+  trending: 趨勢
+  commentList: 評論列表
+  sendComment: 發表評論
+  send: 發表
+  retry: 重試
+  premium: 高級會員
+  follower: 粉絲
+  friend: 朋友
+  video: 影片
+  following: 追蹤中
+  expand: 展開
+  collapse: 收起
+  cancelFriendRequest: 取消申請
+  cancelSpecialFollow: 取消特別關注
+  addFriend: 加為朋友
+  removeFriend: 解除朋友
+  followed: 已追蹤
+  follow: 追蹤
+  unfollow: 取消追蹤
+  specialFollow: 特別關注
+  specialFollowed: 已特別關注
+  gallery: 圖庫
+  playlist: 播放清單
+  commentPostedSuccessfully: 評論發表成功
+  commentPostedFailed: 評論發表失敗
+  success: 成功
+  commentDeletedSuccessfully: 評論已刪除
+  commentUpdatedSuccessfully: 評論已更新
+  totalComments:
+    one: '評論 ${n} 則'
+    other: '評論 ${n} 則'
+  writeYourCommentHere: 請寫下你的評論...
+  tmpNoReplies: 暫無回覆
+  loadMore: 載入更多
+  loadingMore: 正在載入更多...
+  noMoreDatas: 沒有更多資料了
+  selectTranslationLanguage: 選擇翻譯語言
+  translate: 翻譯
+  translateFailedPleaseTryAgainLater: 翻譯失敗，請稍後再試
+  translationResult: 翻譯結果
+  justNow: 剛剛
+  minutesAgo:
+    one: '${n} 分鐘前'
+    other: '${n} 分鐘前'
+  hoursAgo:
+    one: '${n} 小時前'
+    other: '${n} 小時前'
+  daysAgo:
+    one: '${n} 天前'
+    other: '${n} 天前'
+  editedAt: '${num} 編輯'
+  editComment: 編輯評論
+  commentUpdated: 評論已更新
+  replyComment: 回覆評論
+  reply: 回覆
+  edit: 編輯
+  unknownUser: 未知使用者
+  me: 我
+  author: 作者
+  admin: 管理員
+  viewReplies: '查看回覆 (${num})'
+  hideReplies: 隱藏回覆
+  confirmDelete: 確認刪除
+  areYouSureYouWantToDeleteThisItem: 確定要刪除這筆資料嗎？
+  tmpNoComments: 暫無評論
+  refresh: 更新
+  back: 返回
+  tips: 提示
+  linkIsEmpty: 連結地址為空
+  linkCopiedToClipboard: 連結地址已複製到剪貼簿
+  imageCopiedToClipboard: 圖片已複製到剪貼簿
+  copyImageFailed: 複製圖片失敗
+  mobileSaveImageIsUnderDevelopment: 行動端的儲存圖片功能尚在開發中
+  imageSavedTo: 圖片已儲存至
+  saveImageFailed: 儲存圖片失敗
+  close: 關閉
+  more: 更多
+  unknownError: 未知錯誤
+  moreFeaturesToBeDeveloped: 更多功能待開發
+  all: 全部
+  selectedRecords: '已選擇 ${num} 筆資料'
+  cancelSelectAll: 取消全選
+  selectAll: 全選
+  invertSelection: 反選
+  exitEditMode: 退出編輯模式
+  areYouSureYouWantToDeleteSelectedItems: '確定要刪除選中的 ${num} 筆資料嗎？'
+  searchHistoryRecords: 搜尋歷史紀錄...
+  settings: 設定
+  subscriptions: 訂閱
+  videoCount:
+    one: '${n} 支影片'
+    other: '${n} 支影片'
+  share: 分享
+  areYouSureYouWantToShareThisPlaylist: 要分享這個播放清單嗎？
+  editTitle: 編輯標題
+  editMode: 編輯模式
+  pleaseEnterNewTitle: 請輸入新標題
+  createPlayList: 建立播放清單
+  create: 建立
+  checkNetworkSettings: 檢查網路設定
+  general: 大眾
+  r18: R18
+  sensitive: 敏感
+  year: 年份
+  month: 月份
+  tag: 標籤
+  private: 私密
+  noTitle: 無標題
+  search: 搜尋
+  noContent: 沒有內容哦
+  recording: 記錄中
+  paused: 已暫停
+  clear: 清除
+  clearSelection: 清空選擇
+  selectItemsToContinue: 選擇項目以繼續
+  andMoreItems(num): '還有 ${num} 項'
+  batchDelete: 批量刪除
+  user: 使用者
+  post: 投稿
+  seconds: 秒
+  comingSoon: 敬請期待
+  confirm: 確認
+  hour: 小時
+  minute: 分鐘
+  clickToRefresh: 點擊更新
+  history: 歷史紀錄
+  favorites: 最愛
+  friends: 朋友
+  playList: 播放清單
+  checkLicense: 查看授權
+  logout: 登出
+  fensi: 粉絲
+  accept: 接受
+  reject: 拒絕
+  clearAllHistory: 清空所有歷史紀錄
+  clearAllHistoryConfirm: 確定要清空所有歷史紀錄嗎？
+  followingList: 追蹤中列表
+  followersList: 粉絲列表
+  follows: 追蹤
+  fans: 粉絲
+  followsAndFans: 追蹤與粉絲
+  numViews: 觀看次數
+  updatedAt: 更新時間
+  publishedAt: 發布時間
+  download: 下載
+  selectQuality: 選擇畫質
+  videoQualitySource: 原畫
+  selectImageQuality: 選擇清晰度
+  imageQualityStandard: 標清
+  imageQualityOriginal: 原畫
+  externalVideo: 站外影片
+  originalText: 原文
+  translatedTag: "已翻譯"
+  translationText: "譯文"
+  alreadyInTargetLanguage: "已經是目標語言，無需翻譯"
+  translatingShort: "翻譯中"
+  showOriginalText: 顯示原始文字
+  showProcessedText: 顯示處理後文字
+  preview: 預覽
+  rules: 規則
+  agree: 同意
+  disagree: 不同意
+  agreeToRules: 同意規則
+  tapToReread: '點擊重讀全文'
+  rulesRequiredHint: '發表前需要先閱讀並同意社群規則'
+  readAndAgree: '閱讀並同意'
+  # Base Input Dialog
+  markdownSyntaxHelp: Markdown語法幫助
+  previewContent: 預覽內容
+  characterCount: '${current}/${max}'
+  exceedsMaxLengthLimit: '超過最大長度限制 (${max})'
+  agreeToCommunityRules: 同意社群規則
+  createPost: 建立投稿
+  title: 標題
+  enterTitle: 請輸入標題
+  content: 內容
+  enterContent: 請輸入內容
+  writeYourContentHere: 請輸入內容...
+  tagBlacklist: 黑名單標籤
+  noData: 沒有資料
+  tagLimit: 標籤上限
+  enableFloatingButtons: 啟用浮動按鈕
+  disableFloatingButtons: 停用浮動按鈕
+  enabledFloatingButtons: 已啟用浮動按鈕
+  disabledFloatingButtons: 已停用浮動按鈕
+  pendingCommentCount: 待審核評論
+  joined: '加入於 ${str}'
+  lastSeenAt: '上次在線 ${str}'
+  selectDateRange: 選擇日期範圍
+  selectDateRangeHint: 選擇日期範圍，預設選擇最近30天
+  clearDateRange: 清除日期範圍
+  deleteRecordsInDateRange: 刪除該時間範圍內的紀錄
+  deleteRecordsInDateRangeConfirm: '確定要刪除該時間範圍內的 ${num} 條歷史紀錄嗎？此操作無法復原。'
+  noHistoryRecordsInRange: 該時間範圍內沒有歷史紀錄
+  followSuccessClickAgainToSpecialFollow: 已成功關注，再次點擊以特別關注
+  specialFollowTip: 已加入特別關注，可在訂閱頁右上角的選擇框中切換到TA，快速查看更新
+  exitConfirmTip: 確定要退出嗎？
+  error: 錯誤
+  taskRunning: "任務正在進行中，請稍後再試。"
+  operationCancelled: "操作已取消。"
+  unsavedChanges: "您有未儲存的更改"
+  specialFollowsManagementTip: 拖動手柄可重新排序 • 點右側按鈕可移除
+  specialFollowsManagement: 特別關注管理
+  removeSpecialFollow: 移除特別關注
+  removeSpecialFollowConfirm: '確定要將 ${name} 從特別關注中移除嗎？'
+  noSpecialFollows: 還沒有特別關注的作者
+  createTimeDesc: 建立時間倒序
+  createTimeAsc: 建立時間正序
+  # 分頁相關
+  pagination:
+    totalItems: '共 ${num} 項'
+    jumpToPage: '跳轉到指定頁面'
+    pleaseEnterPageNumber: '請輸入頁碼 (1-${max})'
+    pageNumber: '頁碼'
+    jump: '跳轉'
+    invalidPageNumber: '請輸入有效頁碼 (1-${max})'
+    invalidInput: '請輸入有效頁碼'
+    waterfall: '瀑布流'
+    pagination: '分頁'
+  notice: 通知
+  detail: 詳情
+  parseExceptionDestopHint: ' - 桌面端使用者可以在設定中配置代理'
+  iwaraTags: Iwara 標籤
+  tagInfo: 標籤資訊
+  tagOriginalKey: 原始標籤
+  tagTranslation: 譯文
+  copy: 複製
+  selectCopy: 選擇複製
+  copiedToClipboard: 已複製到剪貼簿
+  showOriginalTag: 顯示原始標籤
+  showTranslatedTag: 顯示譯文
+  tagTranslationFeedback: 對翻譯有疑問？點此回報
+  tagLocalizationGuideTitle: 關於標籤本地化
+  tagLocalizationGuideContent: "應用會把 Iwara 的原始標籤（如 mother）顯示為你目前語言的譯名。\n\n• 搜尋標籤時，輸入譯名或原始標籤都能匹配。\n• 長按 / 右鍵標籤可檢視並複製原始標籤與譯文。\n• 譯名由社群維護，屬盡力翻譯，可能存在錯誤。"
+  likeThisVideo: 喜歡這個影片的人
+  likeThisGallery: 喜歡這個圖庫的人
+  operation: 操作
+  replies: 回覆
+  externalLinkWarning: 外部連結警告
+  externalLinkWarningMessage: 您即將開啟一個非 iwara.tv 的外部連結。請注意安全，確認連結可信後再繼續訪問。
+  continueToExternalLink: 繼續訪問
+  cancelExternalLink: 取消
+auth:
+  login: 登入
+  logout: 登出
+  email: 電子郵件
+  password: 密碼
+  loginOrRegister: 登入 / 註冊
+  register: 註冊
+  pleaseEnterEmail: 請輸入電子郵件
+  pleaseEnterPassword: 請輸入密碼
+  passwordMustBeAtLeast6Characters: 密碼至少需要 6 位
+  pleaseEnterCaptcha: 請輸入驗證碼
+  captcha: 驗證碼
+  refreshCaptcha: 更新驗證碼
+  captchaNotLoaded: 無法載入驗證碼
+  loginSuccess: 登入成功
+  loginSuccessProfilePending: 已登入，正在載入資料…
+  emailVerificationSent: 已發送郵件驗證指令
+  notLoggedIn: 尚未登入
+  clickToLogin: 點擊此處登入
+  logoutConfirmation: 你確定要登出嗎？
+  logoutSuccess: 登出成功
+  logoutFailed: 登出失敗
+  usernameOrEmail: 使用者名稱或電子郵件
+  pleaseEnterUsernameOrEmail: 請輸入使用者名稱或電子郵件
+  rememberMe: 記住使用者名稱
+  registerNoticeTitle: 前往官網註冊帳號
+  registerNoticeDescription: "應用程式內已不再提供註冊功能。請前往 Iwara 官網建立帳號，完成後回到這裡登入即可。"
+  registerNoticeReturnTip: "註冊完成後，返回此處使用帳號登入。"
+  goToOfficialWebsite: 前往官網註冊
+
+errors:
+  error: 錯誤
+  required: 此項為必填
+  invalidEmail: 電子郵件格式錯誤
+  networkError: 網路錯誤，請重試
+  errorWhileFetching: 取得資料失敗
+  commentCanNotBeEmpty: 評論內容不能為空
+  errorWhileFetchingReplies: 取得回覆時出錯，請檢查網路連線
+  canNotFindCommentController: 無法找到評論控制器
+  errorWhileLoadingGallery: 載入圖庫時出錯
+  howCouldThereBeNoDataItCantBePossible: 啊？怎麼會沒有資料呢？出錯了吧 :<
+  unsupportedImageFormat: '不支援的圖片格式: ${str}'
+  invalidGalleryId: 無效的圖庫ID
+  translationFailedPleaseTryAgainLater: 翻譯失敗，請稍後再試
+  errorOccurred: "發生錯誤，請稍後再試。"
+  errorOccurredWhileProcessingRequest: 處理請求時出錯
+  errorWhileFetchingDatas: 取得資料時出錯，請稍後再試
+  serviceNotInitialized: 服務未初始化
+  unknownType: 未知類型
+  errorWhileOpeningLink: '無法開啟連結: ${link}'
+  invalidUrl: 無效的URL
+  failedToOperate: 操作失敗
+  permissionDenied: 權限不足
+  youDoNotHavePermissionToAccessThisResource: 您沒有權限訪問此資源
+  loginFailed: 登入失敗
+  unknownError: 未知錯誤
+  sessionExpired: 工作階段已過期
+  failedToFetchCaptcha: 獲取驗證碼失敗
+  emailAlreadyExists: 電子郵件已存在
+  invalidCaptcha: 無效的驗證碼
+  registerFailed: 註冊失敗
+  failedToFetchComments: 獲取評論失敗
+  failedToFetchImageDetail: 獲取圖庫詳情失敗
+  failedToFetchImageList: 獲取圖庫列表失敗
+  failedToFetchData: 獲取資料失敗
+  invalidParameter: 無效的參數
+  pleaseLoginFirst: 請先登入
+  errorWhileLoadingPost: 載入投稿內容時出錯
+  errorWhileLoadingPostDetail: 載入投稿詳情時出錯
+  invalidPostId: 無效的投稿ID
+  forceUpdateNotPermittedToGoBack: 目前處於強制更新狀態，無法返回
+  pleaseLoginAgain: 請重新登入
+  invalidLogin: 登入失敗，請檢查電子郵件和密碼
+  tooManyRequests: 請求過多，請稍後再試
+  exceedsMaxLength: '超出最大長度: ${max}'
+  contentCanNotBeEmpty: 內容不能為空
+  titleCanNotBeEmpty: 標題不能為空
+  tooManyRequestsPleaseTryAgainLaterText: "請求過多，請稍後再試，剩餘時間"
+  remainingHours: "${num}小時"
+  remainingMinutes: "${num}分"
+  remainingSeconds: "${num}秒"
+  tagLimitExceeded: '標籤上限超出，上限: ${limit}'
+  failedToRefresh: 更新失敗
+  noPermission: 權限不足
+  resourceNotFound: 資源不存在
+  failedToSaveCredentials: "無法安全儲存登入資訊"
+  failedToLoadSavedCredentials: "載入儲存的登入資訊失敗"
+  notFound: '內容不存在或已被刪除'
+  network:
+    basicPrefix: '網路錯誤 - '
+    failedToConnectToServer: '連接伺服器失敗'
+    serverNotAvailable: '伺服器不可用'
+    requestTimeout: '請求超時'
+    unexpectedError: '意外錯誤'
+    invalidResponse: '無效的回應'
+    invalidRequest: '無效的請求'
+    invalidUrl: '無效的URL'
+    invalidMethod: '無效的方法'
+    invalidHeader: '無效的頭部'
+    invalidBody: '無效的體'
+    invalidStatusCode: '無效的狀態碼'
+    serverError: '伺服器錯誤'
+    requestCanceled: '請求已取消'
+    invalidPort: '無効な埠口'
+    proxyPortError: '代理埠口設定異常'
+    connectionRefused: '連接被拒絕'
+    networkUnreachable: '網路不可達'
+    noRouteToHost: '無法找到主機'
+    connectionFailed: '連線失敗'
+    sslConnectionFailed: 'SSL連線失敗，請檢查網路設定'
+friends:
+  clickToRestoreFriend: 點擊復原朋友
+  friendsList: 朋友列表
+  friendRequests: 朋友請求
+  friendRequestsList: 朋友請求列表
+  removingFriend: 正在解除好友關係...
+  failedToRemoveFriend: 解除好友關係失敗
+  cancelingRequest: 正在取消好友申請...
+  failedToCancelRequest: 取消好友申請失敗
+
+authorProfile:
+  noMoreDatas: 沒有更多資料了
+  userProfile: 使用者資料
+
+favorites:
+  clickToRestoreFavorite: 點擊復原最愛
+  myFavorites: 我的最愛
+  batchCancelFavorite: 批次取消最愛
+  batchCancelFavoriteConfirm(count): '確定要取消選取的 ${count} 項最愛嗎？取消後可以在列表中點擊卡片復原。'
+  batchCancelFavoriteSuccess(count): '已取消 ${count} 項最愛'
+  batchCancelFavoriteResult(success, failed): '已取消 ${success} 項，${failed} 項失敗'
+
+galleryDetail:
+  browseInSpace: 在空間中瀏覽
+  galleryDetail: 圖庫詳情
+  viewGalleryDetail: 查看圖庫詳情
+  zoomReset: 重置縮放
+  copyLink: 複製連結地址
+  copyImage: 複製圖片
+  saveAs: 另存為
+  saveToAlbum: 儲存到相簿
+  publishedAt: 發布時間
+  viewsCount: 觀看次數
+  imageLibraryFunctionIntroduction: 圖庫功能介紹
+  rightClickToSaveSingleImage: 右鍵儲存單張圖片
+  batchSave: 批次儲存
+  keyboardLeftAndRightToSwitch: 鍵盤左右控制切換
+  keyboardUpAndDownToZoom: 鍵盤上下控制縮放
+  mouseWheelToSwitch: 滑鼠滾輪控制切換
+  ctrlAndMouseWheelToZoom: CTRL + 滑鼠滾輪控制縮放
+  moreFeaturesToBeDiscovered: 更多功能待發掘...
+  authorOtherGalleries: 作者的其他圖庫
+  relatedGalleries: 相關圖庫
+  authorNoOtherGalleries: 作者暫無其他圖庫
+  noRelatedGalleries: 暫無相關圖庫
+  scrollLeft: 向左捲動
+  scrollRight: 向右捲動
+  clickLeftAndRightEdgeToSwitchImage: 點擊左右邊緣以切換圖片
+  rotateToLandscape: 橫螢幕全螢幕
+  backToPortrait: 回到直螢幕
+
+playList:
+  myPlayList: 我的播放清單
+  friendlyTips: 友情提示
+  dearUser: 親愛的使用者
+  iwaraPlayListSystemIsNotPerfectYet: iwara的播放清單系統目前還不太完善
+  notSupportSetCover: 不支援設定封面
+  notSupportDeleteList: 無法刪除播放清單
+  notSupportSetPrivate: 無法設為私密
+  yesCreateListWillAlwaysExistAndVisibleToEveryone: 沒錯...建立的播放清單會一直存在且對所有人可見
+  smallSuggestion: 小建議
+  useLikeToCollectContent: 如果您比較注重隱私，建議使用"按讚"功能來收藏內容
+  welcomeToDiscussOnGitHub: 如果你有其他建議或想法，歡迎來 GitHub 討論！
+  iUnderstand: 明白了
+  searchPlaylists: 搜尋播放清單...
+  newPlaylistName: 新播放清單名稱
+  createNewPlaylist: 建立新播放清單
+  videos: 影片
+
+search:
+  googleSearchScope: 搜尋範圍
+  searchTags: 搜尋標籤...
+  contentRating: 內容分級
+  removeTag: 移除標籤
+  pleaseEnterSearchContent: 請輸入搜尋內容
+  exactMatch: "精確匹配"
+  exactMatchOnHint: "正按整個詞精確匹配，並額外搜尋中文與日文標題。點一下改回鬆散搜尋。"
+  exactMatchOffHint: "正在鬆散匹配——iwara 會把詞拆開。點一下改成精確匹配整個詞。"
+  tagExpansion: "依標籤補搜"
+  tagExpansionOnHint: "同時依標籤「${tags}」及其日文、英文名搜尋——很多作品的標題裡根本沒有你搜的這個詞。"
+  tagExpansionOffHint: "只搜尋你輸入的原文。開啟後會同時依標籤「${tags}」及其各語言名稱搜尋。"
+  searchHistory: 搜尋歷史
+  searchSuggestion: 搜尋建議
+  usedTimes: 使用次數
+  lastUsed: 最後使用
+  noSearchHistoryRecords: 沒有搜尋歷史
+  clearSearchHistoryConfirm: 確定要清除所有搜尋歷史嗎？此操作無法復原。
+  notSupportCurrentSearchType: '目前尚未支援此搜尋類型 ${searchType}，敬請期待'
+  searchResult: 搜尋結果
+  unsupportedSearchType: '不支援的搜尋類型: ${searchType}'
+  googleSearch: "Google搜尋"
+  googleSearchHint: "${webName} 的搜尋功能不好用？嘗試Google搜尋！"
+  googleSearchDescription: "借助Google搜尋的 :site 搜尋運算符，您可以透過外部引擎來對站內的內容進行檢索，此功能在搜尋 影片、圖庫、播放清單、使用者 時非常有用。"
+  googleSearchKeywordsHint: "輸入要搜尋的關鍵字"
+  openLinkJump: "打開連結跳轉"
+  googleSearchButton: "Google搜尋"
+  pleaseEnterSearchKeywords: "請輸入搜尋關鍵字"
+  googleSearchQueryCopied: "搜尋語句已複製到剪貼簿"
+  googleSearchBrowserOpenFailed: "無法打開瀏覽器: ${error}"
+  searchRequestTimeout: 請求逾時，請稍後重試
+  searchCannotConnectToServer: 無法連接到伺服器，請檢查網路連線
+  searchNetworkError: 網路連線失敗，請檢查網路設定或稍後重試
+  searchFailedPleaseRetry: 搜尋失敗，請稍後重試
+
+mediaList:
+  personalIntroduction: 個人簡介
+
+settings:
+  listViewMode: 列表顯示模式
+  previewEffect: 預覽效果
+  useTraditionalPaginationMode: 使用傳統分頁模式
+  useTraditionalPaginationModeDesc: 開啟後列表將使用傳統分頁模式，關閉則使用瀑布流模式。重新渲染頁面或重啟應用後生效
+  showVideoProgressBottomBarWhenToolbarHidden: 顯示底部進度條
+  showVideoProgressBottomBarWhenToolbarHiddenDesc: 此設定決定是否在工具列隱藏時顯示底部進度條
+  seekPreviewSize: 進度預覽視窗大小
+  seekPreviewSizeDesc: 進度條上方那扇預覽視窗的大小。它本來就會跟著播放器大小與影片比例走，這裡只是再調大或調小一些
+  seekPreviewSizeSmall: 小
+  seekPreviewSizeStandard: 標準
+  seekPreviewSizeLarge: 大
+  seekPreviewSizeStandardDesc: 依播放器與影片自動推算出的大小
+  showFullscreenUpNextHint: 顯示「接著看」入口
+  showFullscreenUpNextHintDesc: 在播放器右緣顯示一枚把手，用來開啟影片池抽屜（來源 / 播放清單 / 稍後再看）。關掉之後就沒有其他入口了。
+  basicSettings: 基礎設定
+  personalizedSettings: 個性化設定
+  otherSettings: 其他設定
+  searchConfig: 搜尋設定
+  thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain: 此設定將決定您之後播放影片時是否會沿用之前的設定。
+  playControl: 播放控制
+  playbackSpeedSettings: 播放與倍速
+  playbackBehaviorSettings: 播放行為
+  enhancementSettings: 劇院與畫質增強
+  fastForwardTime: 快進時間
+  fastForwardTimeMustBeAPositiveInteger: 快進時間必須是正整數。
+  rewindTime: 快退時間
+  rewindTimeMustBeAPositiveInteger: 快退時間必須是正整數。
+  longPressPlaybackSpeed: 長按播放倍速
+  longPressPlaybackSpeedMustBeAPositiveNumber: 長按播放倍速必須是正數。
+  defaultPlaybackSpeed: 預設播放倍速
+  rememberPlaybackSpeed: 記住播放倍速
+  rememberPlaybackSpeedDesc: 開啟後，在播放器中調整的倍速會自動儲存為預設倍速，並套用到後續播放的新影片。
+  repeat: 循環播放
+  renderVerticalVideoInVerticalScreen: 全螢幕播放時以直向模式呈現直向影片
+  thisConfigurationDeterminesWhetherTheVideoWillBeRenderedInVerticalScreenWhenPlayingInFullScreen: 此設定將決定當您在全螢幕播放時，是否以直向模式呈現直向影片。
+  rememberVolume: 記住音量
+  thisConfigurationDeterminesWhetherTheVolumeWillBeKeptWhenPlayingVideosAgain: 此設定將決定當您之後播放影片時，是否會保留先前的音量設定。
+  rememberBrightness: 記住亮度
+  thisConfigurationDeterminesWhetherTheBrightnessWillBeKeptWhenPlayingVideosAgain: 此設定將決定當您之後播放影片時，是否會保留先前的亮度設定。
+  playControlArea: 播放控制區域
+  leftAndRightControlAreaWidth: 左右控制區域寬度
+  thisConfigurationDeterminesTheWidthOfTheControlAreasOnTheLeftAndRightSidesOfThePlayer: 此設定將決定播放器左右兩側控制區域的寬度。
+  proxyAddressCannotBeEmpty: 代理伺服器地址不能為空。
+  invalidProxyAddressFormatPleaseUseTheFormatOfIpPortOrDomainNamePort: 無效的代理伺服器地址格式，請使用 IP:埠 或 域名:埠 格式。
+  proxyNormalWork: 代理伺服器正常工作。
+  testProxyFailedWithStatusCode: '代理請求失敗，狀態碼: ${code}'
+  testProxyFailedWithException: '代理請求出錯: ${exception}'
+  proxyConfig: 代理設定
+  proxyEditor:
+    description: "填寫代理軟體或伺服器提供的位址和 HTTP 連接埠。"
+    hostLabel: "伺服器位址"
+    portLabel: "連接埠"
+    fieldsHelp: "位址填寫 IP 或網域，連接埠使用代理軟體的 HTTP 或混合連接埠。貼上完整位址會自動拆分，請勿填寫訂閱連結。"
+    hostRequired: "請填寫伺服器位址。"
+    invalidHost: "請填寫 IP 或網域，例如 127.0.0.1 或 proxy.example.com。"
+    portRequired: "請填寫連接埠。"
+    invalidPort: "連接埠應為 1–65535 之間的數字。"
+    useSystemProxy: "使用 ${address}"
+    saved: "已儲存"
+    testConnection: "測試連線"
+    testing: "測試中…"
+    testSuccess: "此代理可以存取 Google。測試不會啟用代理。"
+    testFailure: "無法透過此代理存取 Google。請確認代理軟體正在執行，並檢查位址和 HTTP 連接埠。"
+    enabled: "重新啟動後使用已儲存的代理。"
+    disabled: "使用目前的網路連線。"
+  thisIsHttpProxyAddress: 此為 HTTP 代理伺服器地址
+  checkProxy: 檢查代理
+  proxyAddress: 代理地址
+  pleaseEnterTheUrlOfTheProxyServerForExample1270018080: 請輸入代理伺服器的 URL，例如 127.0.0.1:8080
+  enableProxy: 啟用代理
+  left: 左側
+  middle: 中間
+  right: 右側
+  playerSettings: 播放器設定
+  networkSettings: 網路設定
+  customizeYourPlaybackExperience: 自訂您的播放體驗
+  chooseYourFavoriteAppAppearance: 選擇您喜愛的應用程式外觀
+  configureYourProxyServer: 配置您的代理伺服器
+  settings: 設定
+  themeSettings: 主題設定
+  followSystem: 跟隨系統
+  lightMode: 淺色模式
+  darkMode: 深色模式
+  presetTheme: 預設主題
+  basicTheme: 基礎主題
+  needRestartToApply: 需要重啟應用以應用設定
+  themeNeedRestartDescription: 主題設定需要重啟應用以應用設定
+  about: 關於
+  diagnosticsAndFeedback: 診斷與回饋
+  currentVersion: 目前版本
+  latestVersion: 最新版本
+  checkForUpdates: 檢查更新
+  update: 更新
+  newVersionAvailable: 發現新版本
+  projectHome: 開源地址
+  release: 版本發布
+  issueReport: 問題回報
+  openSourceLicense: 開源許可
+  checkForUpdatesFailed: 檢查更新失敗，請稍後重試
+  autoCheckUpdate: 自動檢查更新
+  updateContent: 更新內容
+  releaseDate: 發布日期
+  ignoreThisVersion: 忽略此版本
+  forceUpdateTip: "此版本為強制更新，請盡快更新到最新版本"
+  viewChangelog: 查看更新日誌
+  alreadyLatestVersion: 已是最新版本
+  appSettings: 應用設定
+  configureYourAppSettings: 配置您的應用程式設定
+  history: 歷史記錄
+  autoRecordHistory: 自動記錄歷史記錄
+  autoRecordHistoryDesc: 自動記錄您觀看過的影片和圖庫等資訊
+  autoDeleteHistory: 自動清理歷史紀錄
+  autoDeleteHistoryDesc: 啟動時自動刪除超過保留天數的瀏覽紀錄（預設關閉）
+  autoDeleteHistoryDays: 保留天數
+  autoDeleteHistoryDaysValue: '保留最近 ${num} 天'
+  autoDeleteHistoryDaysInvalid: 請輸入有效的天數（至少 1 天）
+  showUnprocessedMarkdownText: 顯示未處理文字
+  showUnprocessedMarkdownTextDesc: 顯示Markdown的原始文字
+  markdown: Markdown
+  activeBackgroundPrivacyMode: 隱私模式
+  activeBackgroundPrivacyModeDesc: 禁止截圖與錄影，並在切到背景時隱藏畫面
+  activeBackgroundPrivacyModeDescNonAndroid: 切到背景時隱藏畫面（目前平台無法阻止截圖）
+  activeBackgroundPrivacyModeDescScreenshotOnly: 禁止截圖與錄影
+  privacy: 隱私
+  appLock: 應用程式鎖
+  appLockEnabled: 啟用應用程式鎖
+  appLockEnabledDesc: 開啟應用程式時需要使用 PIN 或生物辨識，並自動隱藏背景畫面
+  appLockEnabledSummary: 已開啟 · PIN 保護
+  appLockDisabledSummary: 未開啟
+  appLockTimeout: 離開應用程式後鎖定
+  appLockTimeoutDesc: 應用程式進入背景多久後需要重新驗證
+  appLockAfterScreenOff: 鎖定螢幕後鎖定
+  appLockAfterScreenOffDesc: 系統鎖定螢幕後，再次進入應用程式時需要重新驗證
+  appLockTimeoutDisabled: 停用
+  appLockImmediately: 立即
+  appLockSeconds: '${seconds} 秒'
+  appLockMinutes: '${minutes} 分鐘'
+  appLockUseBiometrics: 使用生物辨識
+  appLockUseBiometricsDesc: 使用指紋或臉部辨識解鎖
+  appLockBiometricsUnavailable: 此裝置沒有可用的生物辨識
+  appLockSetPin: 設定 PIN
+  appLockEnterPin: 輸入 PIN
+  appLockConfirmPin: 確認 PIN
+  appLockCurrentPin: 輸入目前 PIN
+  appLockNewPin: 輸入新 PIN
+  appLockPinRequirements: PIN 必須為 4–8 位數字
+  appLockPinsDoNotMatch: 兩次輸入的 PIN 不一致
+  appLockInvalidPin: PIN 錯誤
+  appLockSetupFailed: 無法安全儲存 PIN
+  appLockDisable: 輸入 PIN 以關閉應用程式鎖
+  appLockChangePin: 修改 PIN
+  appLockNow: 立即鎖定
+  appLockUnlock: 解鎖
+  appLockLockedTitle: 已鎖定
+  appLockLockedDesc: 請驗證身分以繼續使用
+  appLockAuthenticateReason: 驗證身分以解鎖
+  appLockEnableBiometricsReason: 驗證身分以啟用生物解鎖
+  appLockBiometricFailed: 未能完成生物驗證
+  appLockTooManyAttempts: '嘗試次數過多，請在 ${seconds} 秒後重試'
+  appLockCredentialUnavailableTitle: 無法讀取應用鎖憑證
+  appLockCredentialUnavailableDesc: 系統安全儲存暫時不可用或憑證已損毀。應用保持鎖定狀態。可以先重試；若始終失敗，可以重置應用鎖——重置會關閉應用鎖並清除已儲存的 PIN。
+  appLockRetry: 重試
+  appLockReset: 重置應用鎖
+  appLockResetAction: 重置
+  appLockResetConfirmTitle: 重置應用鎖？
+  appLockResetConfirmDesc: 將關閉應用鎖並清除已儲存的 PIN 與生物驗證設定。之後可以重新設定。
+  appLockRetrySucceeded: 已重新讀取到憑證，請輸入 PIN
+  appLockRetryFailed: 仍然無法讀取憑證
+  forum: 論壇
+  news: 新聞
+  community: 社群
+  disableForumReplyQuote: 停用論壇回覆引用
+  disableForumReplyQuoteDesc: 停用論壇回覆時攜帶被回覆樓層資訊
+  theaterMode: 劇院模式
+  theaterModeDesc: "畫面四周的黑邊會透出目前畫面的柔光，隨影片變化"
+  appLinks: 應用連結
+  defaultBrowser: 預設瀏覽
+  defaultBrowserDesc: 請在系統設定中打開預設連結配置項，並添加iwara.tv網站連結
+  themeMode: 主題模式
+  themeModeDesc: 此配置決定應用的主題模式
+  glassQuality: "渲染畫質"
+  glassQualityAuto: "自動"
+  glassQualityAutoDesc: "依據影格耗時調整畫質，折射效果可能隨之變化"
+  glassQualityStandard: "流暢"
+  glassQualityPremium: "完整折射"
+  glassPreview: "預覽"
+  glassOpacity: "不透明度"
+  glassBlur: "背景模糊（sigma）"
+  glassTargetNav: "導航"
+  glassTargetMenu: "選單"
+  glassThickness: "透鏡厚度"
+  glassRefractiveIndex: "折射率"
+  glassLightIntensity: "高光強度"
+  glassSaturation: "背景飽和度"
+  glassChromaticAberration: "色散強度"
+  glassShadows: "投影"
+  glassResetParameters: "還原玻璃預設參數"
+  glassEffect: 介面材質
+  glassEffectDesc: 決定全域介面材質（頂欄膠囊、選單、彈窗按鈕、底部導覽列）
+  liquidGlassEffect: 液態玻璃
+  liquidGlassEffectDesc: 可調底色、折射與模糊，保留液態互動效果
+  plainGlassEffect: Material
+  plainGlassEffectDesc: 標準 Material 3 介面：不透明、無模糊、無陰影，效能與續航最好
+  glassEffectIntroTitle: 挑一套介面材質
+  glassEffectIntroContent: 現在頂欄、底欄與選單用的是液態玻璃（真實的模糊與折射）。若在裝置上覺得卡頓或偏好簡潔，可以現在換成 Material（不透明、無模糊、無陰影）。
+  glassEffectIntroHint: 之後隨時可以在「設定 → 主題設定 → 介面材質」裡修改。
+  glassEffectIntroDone: 就這樣
+  dynamicColor: 動態顏色
+  dynamicColorDesc: 此配置決定應用是否使用動態顏色
+  useDynamicColor: 使用動態顏色
+  useDynamicColorDesc: 此配置決定應用是否使用動態顏色
+  presetColors: 預設顏色
+  customColors: 自訂顏色
+  customColorsDisabledByDynamicColor: 已開啟動態顏色，預設/自訂顏色暫不可用，請先關閉動態顏色
+  pickColor: 選擇顏色
+  cancel: 取消
+  confirm: 確認
+  noCustomColors: 沒有自訂顏色
+  recordAndRestorePlaybackProgress: 記錄和復原播放進度
+  autoPlayVideoOnFirstEnter: 首次進入頁面自動播放影片
+  autoPlayVideoOnFirstEnterDesc: 此設定決定首次進入影片頁面時是否自動開始播放影片。
+  autoEnterFullscreen: 自動進入全螢幕
+  autoEnterFullscreenDesc: 播放器在什麼時候自己進入全螢幕。私密／已刪除影片、外站影片以及子母畫面期間始終不會進入
+  autoEnterFullscreenOff: 關閉
+  autoEnterFullscreenOffDesc: 不自動進入全螢幕
+  autoEnterFullscreenOnPlaybackStart: 播放時再進入
+  autoEnterFullscreenOnPlaybackStartDesc: 播放真正開始的那一刻進入全螢幕
+  autoEnterFullscreenOnDetailPageEnter: 進入詳情頁便進入
+  autoEnterFullscreenOnDetailPageEnterDesc: 開啟影片頁面就進入全螢幕，不等播放開始
+  autoEnterFullscreenKind: 全螢幕類型
+  autoEnterFullscreenKindDesc: 自動進入哪一種全螢幕。僅桌面端
+  autoEnterFullscreenKindSystem: 系統全螢幕
+  autoEnterFullscreenKindSystemDesc: 讓視窗管理員把視窗變成全螢幕
+  autoEnterFullscreenKindApp: 應用全螢幕
+  autoEnterFullscreenKindAppDesc: 視窗大小不變，整個應用變成播放器
+  autoEnterPipOnLeave: "回桌面自動進小窗"
+  autoEnterPipOnLeaveDesc: "在影片詳情頁或全螢幕播放時，回到桌面或切到別的應用會自動縮成小窗。暫停時不會；開著應用鎖或後台隱私模式時也不會"
+  signature: 小尾巴
+  enableSignature: 小尾巴啟用
+  enableSignatureDesc: 此配置決定回覆時是否自動添加小尾巴
+  enterSignature: 輸入小尾巴
+  editSignature: 編輯小尾巴
+  signatureContent: 小尾巴內容
+  signaturePreview: '效果預覽'
+  signatureSampleBody: '這裡是你寫的正文'
+  signatureRegenerate: '換一句'
+  signatureNotSet: '尚未設定'
+  signatureRuleHint: "小尾巴會跟在正文後面，中間自動隔一條分隔線——分隔線由應用程式產生，你只需要寫下面這句話。"
+  signatureInsertVariable: "插入變數"
+  varDate: "日期"
+  varTime: "時間"
+  varDatetime: "日期時間"
+  varWeekday: "星期"
+  varPlatform: "平台"
+  varPick: "隨機一句"
+  varTitle: "標題"
+  varAuthor: "作者"
+  varTags: "標籤"
+  varSection: "所在分區"
+  varReplyTo: "回覆對象"
+  varPlaytime: "播放進度"
+  signatureContextGroup: "上下文變數"
+  signatureContextHint: "值來自你發這條內容時所在的頁面：影片頁給得出標題、作者、標籤和播放進度，論壇給得出分區和樓層。右邊是示範值，填不出的那一段發出去時會自己消失。"
+  signatureContextValue: "看頁面而定"
+  varFloor: "樓層"
+  varDuration: "影片長度"
+  signatureRecipesHint: "不知道寫什麼？點一條直接用，再照著改。下面顯示的就是它發出去的樣子。"
+  recipeWatchingName: "正在看什麼"
+  recipeWatchingTemplate: "正在看《%title%》 · %date%"
+  recipeTimestampName: "看到這裡"
+  recipeTimestampTemplate: "看到 %playtime% / %duration%"
+  recipeHitokotoName: "今日一言"
+  recipeHitokotoTemplate: "今日一言：%hitokoto%"
+  recipeAiName: "讓 AI 現寫"
+  recipeAiTemplate: "%ai_hitokoto%"
+  recipeReplyName: "回覆時報個到"
+  recipeReplyTemplate: "回 %reply_to% · 發自 %platform%"
+  recipeMoodName: "隨機換著說"
+  recipeMoodTemplate: "今天心情：%pick:好|普通|不想說%"
+  signatureRecipesTitle: "範例"
+  signatureRecipesMore: "更多範例"
+  signatureSceneVideo: "在影片頁"
+  signatureSceneForum: "在論壇"
+  signatureSceneAuthor: "在作者頁"
+  signatureSceneNone: "沒有上下文"
+  signatureSceneFromHistory: "示範內容取自你最近看過的那條。真正發送時用的是你當時所在的頁面。"
+  signatureSceneFromDemo: "還沒有瀏覽記錄，先拿一條示範內容頂著。真正發送時用的是你當時所在的頁面。"
+  signatureDemoVideoTitle: "月光下的旋轉"
+  signatureDemoAuthor: "Hoshino"
+  signatureDemoTags: "mmd 4k 60fps"
+  signatureDemoThreadTitle: "求一個畫質設定的建議"
+  signatureDemoSection: "綜合討論"
+  signatureDemoQuote: "慢慢來，比較快。"
+  signatureDemoAiQuote: "三分半那個轉身，值回票價。"
+  signatureRecipeGroupWatching: "看影片時"
+  signatureRecipeGroupReplying: "回覆別人時"
+  signatureRecipeGroupForum: "逛論壇時"
+  signatureRecipeGroupDaily: "每天換一句"
+  signatureRecipeGroupAi: "交給 AI 寫"
+  recipeAuthorTagsName: "作者和標籤"
+  recipeAuthorTagsTemplate: "%author% · %tags%"
+  recipeFloorName: "回某一樓"
+  recipeFloorTemplate: "%floor% 樓路過 · 回 %reply_to%"
+  recipeSectionName: "說清在哪個版塊"
+  recipeSectionTemplate: "來自「%section%」"
+  recipeDailyName: "日期加一言"
+  recipeDailyTemplate: "%date% %weekday% · %hitokoto%"
+  signatureSources: "資料來源"
+  signatureAutoTranslate: "翻譯成我的語言"
+  signatureAutoTranslateDesc: "一言這類資料來源目前只有中文。開著的話，取回來的句子會在送出前先翻譯一遍。"
+  signatureWizardTitle: "接一個資料來源"
+  signatureWizardUrlTitle: "介面網址"
+  signatureWizardUrlHint: "填一個打開後會回傳一句話的網址。點下面的按鈕會真的請求一次，看看它回傳什麼。"
+  signatureWizardFetch: "請求一次"
+  signatureWizardSkipTest: "跳過，只改名稱"
+  signatureWizardPickTitle: "挑一段內容"
+  signatureWizardPickHint: "這是剛才那個介面回傳的東西。點中哪一條，小尾巴裡就顯示哪一條。"
+  signatureWizardPickPlainHint: "這個介面直接回傳了一段文字，整段就是要顯示的內容。"
+  signatureWizardWholeBody: "整段內容"
+  signatureWizardNameTitle: "取個名稱"
+  signatureWizardNameHint: "名稱只是方便你自己辨認。下面那個引用名稱，才是小尾巴裡用來指向它的詞。"
+  signatureWizardNext: "下一步"
+  signatureWizardDone: "完成"
+  signatureWizardStripHtml: "去掉 HTML 標籤"
+  signatureWizardAdvanced: "進階：用正規表示式擷取"
+  signatureWizardExtractHint: "正規表示式，取第一個擷取群組"
+  signatureWizardExtractMissed: "這條規則沒有比對到，先按原樣使用"
+  signatureWizardChooseTitle: "挑一個"
+  signatureWizardChooseHint: "點現成的那幾條就用上了。也可以填自己的介面網址。"
+  signatureWizardCustomSource: "自己填介面網址"
+  signatureWizardWithOrigin: "帶上出處"
+  signatureWizardRandomItem: "每次隨機取一條"
+  signatureWizardSuffixTitle: "再接一段"
+  signatureWizardSuffixNone: "不接"
+  signatureOptFlavor: "內容"
+  signatureOptFlavorAny: "不限"
+  signatureOptFlavorOtaku: "二次元"
+  signatureOptFlavorLiterary: "文學詩詞"
+  signatureOptFlavorMeme: "網路流行"
+  signatureOptLength: "長度"
+  signatureOptLengthAny: "不限"
+  signatureOptLengthShort: "只要短句"
+  signatureRestoreDefault: "恢復預設"
+  signatureSourceHitokoto: "一言"
+  signatureAiSourceName: "AI 一言"
+  signatureEditTextHint: "這是這則留言裡已經寫好的小尾巴——一言、日期這會兒都只是普通文字，隨便改。清空就是不要小尾巴了。"
+  signatureResolving: "正在產生${name}…"
+  signaturePendingValue: "（發送時產生）"
+  signatureAiHint: "由 AI 現寫的一句話，每則留言都是新的，用的是你設定好的 AI 供應商。點開能看到它拿得到哪些資訊，並告訴它要寫什麼。"
+  signatureAiUnavailable: "還沒配 AI 供應商，所以它暫時不會出現在變數面板裡。"
+  signaturePromptReset: "恢復預設"
+  signaturePromptTry: "試一下"
+  signaturePromptEdited: "改過"
+  signatureAiSheetTitle: "AI 一言怎麼寫"
+  signatureAiSeeTitle: "AI 看得到什麼"
+  signatureAiFactUnavailable: "這裡給不出"
+  signatureAiFactTapHint: "點一項就把它插進下面的要求裡。"
+  signatureAiReadReply: "讓它讀對方的原文"
+  signatureAiReadReplyDesc: "回覆別人時，把對方那則留言的內容也給它看。預設關閉：那是別人寫的字。"
+  signatureAiCannotSee: "看不到：${items}"
+  signatureAiCannotSeeDraft: "你正在寫的內容"
+  signatureAiCannotSeeReply: "對方的原文"
+  signatureAiCannotSeeAccount: "你的帳號資訊"
+  signatureAiPrivacy: "看得到的這些只會傳給你在 AI 設定裡配置的供應商。"
+  signatureAiWhatTitle: "你想讓它寫什麼"
+  signatureAiWhatHint: "用你自己的話寫一兩句就好。點上面的標籤能插進來，這個場合給不出的會自己消失。"
+  signatureAiWhatPreview: "代入「${scene}」後"
+  signatureAiDefaultInstruction: "用一句話接著我在看的東西隨口感慨一下，別複述標題。"
+  signatureAiFormatTitle: "格式"
+  signatureAiFormatFixed: "只寫一行 · 不帶引號 · 不帶署名"
+  signatureAiLength: "長短"
+  signatureAiLengthShort: "短 · 約 15 字"
+  signatureAiLengthMedium: "中 · 約 30 字"
+  signatureAiLengthLong: "長 · 約 60 字"
+  signatureAiLanguage: "語言"
+  signatureAiLanguageUi: "跟介面"
+  signatureAiLanguageDraft: "跟內文"
+  signatureAiLanguageDraftHint: "看你這則留言寫的是哪種文字就用哪種。內文本身不會傳給 AI；看不出來時跟介面。"
+  signatureAiAllowEmoji: "允許 emoji"
+  signatureAiRecipesTitle: "玩法"
+  signatureAiRecipesHint: "點一張就換成它的要求，再照著改。下面那句是寫好的示例，想看真的就點「試一下」。"
+  signatureAiExample: "示例"
+  signatureAiRecipeNeedsReply: "要先打開上面的「讓它讀對方的原文」"
+  signatureAiTryTitle: "試一下"
+  signatureAiTryEmpty: "還沒試過。會按「${scene}」的情境寫一句。"
+  signatureAiTryNeedsProvider: "設定好 AI 供應商之後才能試。"
+  signatureAiWireTitle: "這次 AI 實際收到的"
+  signatureAiWireSystem: "系統提示詞（由上面的格式產生）"
+  signatureAiWireUser: "使用者訊息（看得到的 + 你的要求）"
+  signatureDemoReplyText: "這次的運鏡比上一部順多了，燈光是不是也換過了？"
+  aiRecipeFeelName: "一句看後感"
+  aiRecipeFeelInstruction: "寫一句像剛看完《%title%》隨口冒出來的感慨，別複述標題。"
+  aiRecipeFeelExample: "看完才發現，原來夏天也能拍得這麼安靜。"
+  aiRecipeRoastName: "毒舌吐槽標題"
+  aiRecipeRoastInstruction: "毒舌吐槽一下《%title%》這個標題，損一點但別真的刻薄。"
+  aiRecipeRoastExample: "標題取得比內容本身還大膽。"
+  aiRecipePraiseName: "彩虹屁誇作者"
+  aiRecipePraiseInstruction: "用一句彩虹屁誇誇 %author%，誇得具體一點，別直接喊名字。"
+  aiRecipePraiseExample: "這手速跟審美，看起來都不像地球人。"
+  aiRecipeHaikuName: "五七五俳句"
+  aiRecipeHaikuInstruction: "照著《%title%》寫一句五七五節奏的俳句，三段之間用「/」隔開。"
+  aiRecipeHaikuExample: "風扇轉不停 / 螢幕的光落在臉上 / 夜又深一寸"
+  aiRecipeChuuniName: "中二台詞"
+  aiRecipeChuuniInstruction: "寫一句中二動漫角色會喊出來的台詞，和 %tags% 沾點邊。"
+  aiRecipeChuuniExample: "這份熱度，我全部接下了。"
+  aiRecipeAcrosticName: "標籤藏頭"
+  aiRecipeAcrosticInstruction: "把 %tags% 裡的詞依序藏進句子裡，寫成一句通順的話。"
+  aiRecipeAcrosticExample: "夢裡都是這個調調，4K 也裝不下這份心動。"
+  aiRecipeGreetName: "按時段問候"
+  aiRecipeGreetInstruction: "現在是 %time%，按這個時段打個招呼，再順口感慨一句。"
+  aiRecipeGreetExample: "凌晨兩點還在刷，看來今晚又不打算睡了。"
+  aiRecipeEchoName: "接對方的梗"
+  aiRecipeEchoInstruction: "接住 %reply_to% 剛才說的話，順著往下補一句梗。"
+  aiRecipeEchoExample: "你說得對，但我已經循環第三遍了。"
+  signatureVariablesGroup: "內建變數"
+  signatureNeedsNetwork: "需要連網"
+  signatureBuiltinSource: "內建"
+  signatureSourceIdReserved: "這個名稱被內建變數佔用了"
+  signatureSourcesTitle: "自訂資料來源"
+  signatureSourcesHint: "填一個會回傳一句話的介面網址，就能把它接進小尾巴。"
+  signatureSourcesEmpty: "還沒有資料來源"
+  signatureAddSource: "新增"
+  signatureEditSource: "編輯資料來源"
+  signatureSourceName: "名稱"
+  signatureSourceId: "引用名稱"
+  signatureSourceIdHint: "小尾巴裡用這個名稱引用它"
+  signatureSourceUrl: "介面網址"
+  signatureSourcePath: "取值路徑"
+  signatureSourcePathHint: "留空表示整個回傳內容就是那句話；填 data.text 表示取 JSON 裡的那個欄位。"
+  signatureSourceTest: "測試"
+  signatureSourceTestOk: "取到了"
+  signatureSourceTestFailed: "什麼也沒取到"
+  signatureSourceIdInvalid: "引用名稱只能用小寫字母、數字和底線"
+  signatureSourceIdDuplicate: "這個引用名稱已經被用了"
+  signatureSourceUrlRequired: "請填介面網址"
+  exportConfig: "匯出應用配置"
+  exportConfigDesc: "將設定與歷史紀錄（瀏覽紀錄、播放進度、收藏等）匯出為文件，可用於備份或同步到其他裝置。不包含下載任務。"
+  importConfig: "匯入應用配置"
+  importConfigDesc: "從文件匯入應用配置"
+  exportConfigSuccess: "配置匯出成功！"
+  exportConfigFailed: "配置匯出失敗"
+  importConfigSuccess: "配置匯入成功！"
+  importConfigFailed: "配置匯入失敗"
+  exportIncludeSensitive: "包含敏感資訊"
+  exportIncludeSensitiveDesc: "包含 API 金鑰、工作階段權杖與代理位址。僅在備份到自己的裝置時開啟。"
+  importConfigOverwriteWarning: "匯入會覆蓋目前的設定與歷史紀錄（瀏覽紀錄、播放進度、收藏等），確定要繼續嗎？"
+  importConfigRestartTitle: "匯入成功"
+  importConfigRestartContent: "設定已匯入。請完全關閉並重新開啟應用程式，所有變更才會生效。"
+  historyUpdateLogs: "歷代更新日誌"
+  noUpdateLogs: "未獲取到更新日誌"
+  versionLabel: "版本: {version}"
+  releaseDateLabel: "發布日期: {date}"
+  noChanges: "暫無更新內容"
+  interaction: 互動
+  enableVibration: 啟用震動
+  enableVibrationDesc: 啟用應用互動時的震動回饋
+  defaultKeepVideoToolbarVisible: 保持工具列常駐
+  defaultKeepVideoToolbarVisibleDesc: 此設定決定首次進入影片頁面時是否保持工具列常駐顯示。
+  theaterModelHasPerformanceIssuesAndIDontKnowHowToFixItNowIfYouRRuningOnDeskTopYouCanOpenIt: 行動端開啟劇院模式可能會造成性能問題，可酌情開啟。
+  fullscreenOrientation: 豎屏進入全螢幕後的螢幕方向
+  fullscreenOrientationDesc: 此設定決定豎屏進入全螢幕時螢幕的預設方向（僅行動端有效）
+  fullscreenOrientationLeftLandscape: 左側橫螢幕
+  fullscreenOrientationRightLandscape: 右側橫螢幕
+  screenFit: 畫面尺寸
+  screenFitDesc: 選擇視頻畫面在播放區域內的顯示方式。
+  rememberScreenFit: 記住畫面尺寸
+  rememberScreenFitDesc: 開啟後，之後開啟的視頻會沿用目前選擇。
+  screenFitFit: 適應
+  screenFitFitDesc: 保持比例完整顯示畫面
+  screenFitStretch: 拉伸
+  screenFitStretchDesc: 鋪滿播放區域，畫面可能變形
+  screenFitCover: 填充
+  screenFitCoverDesc: 保持比例鋪滿播放區域，超出部分將被裁剪
+  screenFitRatioDesc: 強制按該比例拉伸顯示，畫面可能變形
+  jumpLink: 跳轉連結
+  language: 語言
+  languageNativeName: 繁體中文
+  followSystemLanguage: 跟隨系統
+  languageChangedMessage: 語言切換成功，部分功能需重啟應用生效
+  languageChanged: 語言設定已更改，請重新啟動應用以生效。
+  keybinding:
+    title: 鍵盤快捷鍵
+    entryLabel: 鍵盤快捷鍵
+    entryDesc: 自訂應用的鍵盤快捷鍵（主要用於桌面端）
+    desktopHint: 快捷鍵主要在桌面端鍵盤上生效，行動端通常使用手勢控制。
+    resetAll: 全部恢復預設
+    resetAllConfirm: 確定要將所有快捷鍵恢復為預設設定嗎？
+    resetToDefault: 恢復預設
+    resetScope: 恢復此區域預設
+    notSet: 未設定
+    addShortcut: 新增快捷鍵
+    removeShortcut: 移除此快捷鍵
+    pressNewShortcut: 請按下新的快捷鍵…
+    recordingCancelHint: 按 Esc 取消
+    mouseHint: 也可綁定滑鼠側鍵（後退 / 前進）或中鍵
+    mouseNotSupportedInScope: 此區域不處理滑鼠按鍵，請改用鍵盤
+    capabilityKeyboardOnly: 本區域只接受鍵盤按鍵
+    capabilityKeyboardAndMouse: 本區域接受鍵盤按鍵，以及滑鼠中鍵 / 側鍵
+    capabilityKeyboardAndMouseMobile: 本區域接受鍵盤按鍵，以及滑鼠中鍵 / 前進鍵（後退鍵已被系統用作返回，無法綁定）
+    rejectMultipleButtons: 請一次只按一個滑鼠鍵
+    rejectPlatformBack: 該按鍵已被系統用作「返回」，綁定後會返回兩次
+    detectedLabel: 偵測到
+    reservedKey: 該按鍵為系統保留，無法綁定
+    reservedForGlobalBack: 該按鍵是「${action}」的快捷鍵，本區域保留給它，否則在這裡就退不出去了
+    conflictTitle: 快捷鍵衝突
+    conflictMessage: 該組合已綁定到「${action}」，繼續將解除其原有綁定。
+    conflictContinue: 仍然綁定
+    shadowWarningTitle: 全域快捷鍵重疊
+    shadowWarningMessage: 該組合已全域綁定到「${action}」。在此綁定會在此區域內覆蓋該動作。
+    globalShadowedMessage: 該組合已在「${scope}」中綁定到「${action}」，進入該區域後此全域快捷鍵會被其覆蓋。
+    searchHint: 搜尋快捷鍵…
+    scopeGlobal: 全域
+    scopeGallery: 圖庫
+    scopeVideo: 影片
+    categoryNavigation: 導覽
+    categoryZoom: 縮放
+    categoryPlayback: 播放控制
+    categorySeek: 進度
+    categoryVolume: 音量
+    categoryDisplay: 顯示
+    actionGlobalBack: 返回
+    actionGalleryNext: 下一張
+    actionGalleryPrevious: 上一張
+    actionGalleryZoomIn: 放大
+    actionGalleryZoomOut: 縮小
+    actionGalleryResetZoom: 重置縮放
+    actionGalleryPlayPause: 播放 / 暫停
+    actionGallerySeekBackward: 快退
+    actionGallerySeekForward: 快進
+    actionGalleryToggleMute: 靜音切換
+    actionPlayPause: 播放 / 暫停
+    actionSpeedUp: 加快倍速
+    actionSpeedDown: 減慢倍速
+    actionSeekForward: 快進
+    actionSeekBackward: 快退
+    actionVolumeUp: 增大音量
+    actionVolumeDown: 減小音量
+    actionToggleMute: 靜音切換
+    actionToggleFullscreen: 全螢幕切換
+    seekLongPressHint: 長按快進 / 快退鍵可觸發長按倍速模式
+    zoomSectionTitle: 畫面縮放（固定）
+    zoomFixedNote: 以下快捷鍵為固定，無法修改
+    zoomScaleLabel: 縮放畫面
+    zoomScaleHint: Ctrl + 滾輪
+    zoomRotateLabel: 旋轉畫面
+    zoomRotateHint: Shift + 滾輪
+    zoomPinchGesture: 雙指捏合
+    zoomTwoFingerRotateGesture: 雙指旋轉
+  gestureControl: 手勢控制
+  leftDoubleTapRewind: 左側雙擊後退
+  rightDoubleTapFastForward: 右側雙擊快進
+  doubleTapPause: 雙擊暫停
+  rightVerticalSwipeVolume: 右側上下滑動調整音量（進入新頁面時生效）
+  leftVerticalSwipeBrightness: 左側上下滑動調整亮度（進入新頁面時生效）
+  longPressFastForward: 長按快進
+  enableMouseHoverShowToolbar: 滑鼠懸停時顯示工具列
+  enableMouseHoverShowToolbarInfo: 開啟後，當滑鼠懸停在播放器上移動時會自動顯示工具列，停止移動3秒後自動隱藏
+  enableHorizontalDragSeek: 橫向滑動調整進度
+  enableVideoGestureZoom: 雙指縮放影片畫面
+  enableVideoGestureZoomInfo: 雙指捏合（桌面端為 Ctrl + 滑鼠滾輪）縮放影片畫面，縮放後可拖動移動畫面。
+  showCenterPlayPauseButton: 中央播放/暫停按鈕
+  showCenterPlayPauseButtonDesc: 顯示播放器中央的大號播放/暫停按鈕。
+  # 影音配置相關
+  audioVideoConfig: 影音配置
+  expandBuffer: 擴大緩衝區
+  expandBufferInfo: 開啟後預先載入更多影片，網路不穩時較少卡頓，但會佔用更多記憶體
+  videoSyncMode: 影片同步模式
+  videoSyncModeSubtitle: 影音同步策略
+  hardwareDecodingMode: 硬解模式
+  hardwareDecodingModeSubtitle: 硬體解碼設定
+  enableHardwareAcceleration: 啟用硬體加速
+  enableHardwareAccelerationInfo: 開啟硬體加速可以提高解碼效能，但某些裝置可能不相容
+  # 影片同步選項
+  videoSyncAudio: 音訊同步
+  videoSyncDisplayResample: 顯示重採樣
+  videoSyncDisplayResampleVdrop: 顯示重採樣(丟幀)
+  videoSyncDisplayResampleDesync: 顯示重採樣(去同步)
+  videoSyncDisplayTempo: 顯示節拍
+  videoSyncDisplayVdrop: 顯示丟影片幀
+  videoSyncDisplayAdrop: 顯示丟音訊幀
+  videoSyncDisplayDesync: 顯示去同步
+  videoSyncDesync: 去同步
+  # 論壇頁
+  forumSettings:
+    name: 論壇
+    configureYourForumSettings: 配置您的論壇設定
+  gallerySettings:
+    gallerySettingsTitle: 圖庫設定
+    gallerySettingsSubtitle: 設定圖庫檢視器偏好
+    defaultViewerQuality: 預設清晰度
+    defaultViewerQualityDesc: 開啟圖庫檢視器時預設顯示哪一種清晰度。
+  # 內容封鎖
+  blockSettings:
+    title: 內容封鎖
+    subtitle: 當影片或圖庫的標題命中關鍵字或正規、帶有被封鎖的標籤，或來自被封鎖的使用者時，自動隱藏。所有比對都在本機完成，不會上傳。
+    blocked: 已封鎖
+    reveal: 顯示
+    reblock: 重新封鎖
+    why: 為何被封鎖
+    manageRules: 管理封鎖規則
+    reasonKeyword: '標題包含「${value}」'
+    reasonRegex: '標題符合正規「${value}」'
+    reasonUser: 來自已封鎖的使用者
+    reasonTag: '帶有標籤「${value}」'
+    addRule: 新增規則
+    editRule: 編輯規則
+    deleteRule: 刪除規則
+    ruleType: 規則類型
+    keyword: 關鍵字
+    regex: 正規
+    userId: 使用者
+    tag: 標籤
+    value: 要比對的內容
+    caseSensitive: 區分大小寫
+    regexHint: 例如 預告|花絮
+    valueRequired: 請輸入要比對的內容
+    invalidRegex: 正規表達式格式有誤
+    noRules: 還沒有規則，點右下角的 + 新增
+    blockUser: 封鎖
+    unblockUser: 取消封鎖
+    blockUserConfirm: '確定封鎖「${name}」嗎？TA 的影片和圖庫會在清單和搜尋中被隱藏。'
+    userBlocked: 已封鎖該使用者
+    userUnblocked: 已取消封鎖
+    selectTags: 選擇標籤
+    tagRequired: 請至少選擇一個標籤
+    blockTag: 本機封鎖此標籤
+    unblockTag: 取消封鎖此標籤
+    tagBlocked: 已封鎖該標籤
+    tagUnblocked: 已取消封鎖該標籤
+    exportRules: 匯出
+    importRules: 匯入
+    importExport: 匯入 / 匯出
+    exportSuccess: 規則已匯出
+    exportFailed: 匯出失敗
+    importSuccess: '已匯入 ${count} 條規則'
+    importFailed: 匯入失敗
+    regexHelp: 正規說明
+    regexHelpTitle: 正規表達式參考
+    regexHelpIntro: 正規能比關鍵字更靈活地比對標題。下面是幾個常見寫法：
+    regexHelpTapHint: 點擊範例即可直接填入。
+    regexEx1Pattern: 預告|花絮|彩蛋
+    regexEx1Desc: 用「|」比對其中任一個詞（表示「或」）
+    regexEx2Pattern: ^【.*】
+    regexEx2Desc: 比對以【…】開頭的標題
+    regexEx3Pattern: 合集$
+    regexEx3Desc: 比對以「合集」結尾的標題
+    regexEx4Pattern: 第.話
+    regexEx4Desc: 「.」代表任一個字，可比對「第1話」「第X話」
+    regexEx5Pattern: '\\d{4}'
+    regexEx5Desc: '「\\d」是數字，{4} 表示連續 4 位，可比對年份等'
+    regexEx1Sample: "新作預告搶先看"
+    regexEx2Sample: "【合集】夏日特輯"
+    regexEx3Sample: "夏日泳裝合集"
+    regexEx4Sample: "番外 第3話 上線"
+    regexEx5Sample: "2024 年度精選"
+    regexHelpSampleLabel: "範例標題"
+    regexHelpMatchedTag: "會被封鎖"
+    regexHelpNoMatch: "未命中"
+    regexEx6Pattern: '[完未]結'
+    regexEx6Desc: '「[完未]」表示「完」或「未」其中一個字，可比對 完結 / 未結'
+    regexEx6Sample: '番劇 完結 合集'
+    regexEx7Pattern: '(預告|宣傳)片'
+    regexEx7Desc: '小括號 () 把多個詞歸為一組，可比對 預告片 或 宣傳片'
+    regexEx7Sample: '首部宣傳片公開'
+    regexEx8Pattern: '預告(片)?'
+    regexEx8Desc: '(片)? 表示「片」可有可無，可比對 預告 或 預告片'
+    regexEx8Sample: '新作預告 上線'
+    regexEx9Pattern: '哈+'
+    regexEx9Desc: '「+」表示前一個字一個或多個，可比對 哈、哈哈、哈哈哈'
+    regexEx9Sample: '搞笑 哈哈哈 合集'
+    regexEx10Pattern: '預告.*版'
+    regexEx10Desc: '「.*」比對中間任意內容，可比對「預告…版」'
+    regexEx10Sample: '預告 完整版 公開'
+  # 聊天頁
+  chatSettings:
+    name: 聊天
+    configureYourChatSettings: 配置您的聊天設定
+  # 硬體解碼選項
+  hardwareDecodingAuto: 自動
+  hardwareDecodingAutoCopy: 自動複製
+  hardwareDecodingAutoSafe: 自動安全
+  hardwareDecodingNo: 停用
+  hardwareDecodingYes: 強制啟用
+  # CDN 內容分流策略
+  cdnDistributionStrategy: 內容分流策略
+  cdnDistributionStrategyDesc: 選擇影片來源伺服器的分流方式，可優化載入速度
+  cdnDistributionStrategyLabel: 分流策略
+  cdnDistributionStrategyNoChange: 不更動（使用原本的伺服器）
+  cdnDistributionStrategyAuto: 自動選擇（最快的伺服器）
+  cdnDistributionStrategySpecial: 指定伺服器
+  cdnSpecialServer: 指定伺服器
+  cdnRefreshServerListHint: 請先點選下方按鈕重新整理伺服器清單
+  cdnRefreshButton: 重新整理
+  cdnFastRingServers: 快速環伺服器
+  cdnRefreshServerListTooltip: 重新整理伺服器清單
+  cdnSpeedTestButton: 測速
+  cdnSpeedTestingButton: '測速中 (${count})'
+  cdnNoServerDataHint: 查無伺服器資料，請點選重新整理按鈕
+  cdnTestingStatus: 測速中
+  cdnUnreachableStatus: 無法連線
+  cdnNotTestedStatus: 尚未測速
+  downloadSettings:
+    downloadSettings: 下載設定
+    enableDownloadNotifications: 下載通知
+    enableDownloadNotificationsDescription: 單個下載完成或失敗時彈出系統通知
+    notificationPermissionDenied: 通知權限被拒絕。應用內通知仍可用；如需系統通知請在系統設定中開啟。
+    storagePermissionStatus: 儲存權限狀態
+    accessPublicDirectoryNeedStoragePermission: 訪問公共目錄需要儲存權限
+    checkingPermissionStatus: 檢查權限狀態...
+    storagePermissionGranted: 已授權儲存權限
+    storagePermissionNotGranted: 需要儲存權限
+    storagePermissionGrantSuccess: 儲存權限授權成功
+    storagePermissionGrantFailedButSomeFeaturesMayBeLimited: 儲存權限授權失敗，部分功能可能受限
+    storagePermissionRationale: "為了把檔案下載到你選擇的位置，應用程式需要儲存權限。\n\nAndroid 11 以上需要授予「所有檔案存取權」才能寫入公共目錄；未授予時，檔案會儲存到應用程式專用目錄。"
+    storagePermissionRationaleLegacy: "為了把檔案下載到你選擇的位置，應用程式需要儲存權限。\n\n未授予時，檔案會儲存到應用程式專用目錄。"
+    grantStoragePermission: 授權儲存權限
+    customDownloadPath: 自訂下載位置
+    customDownloadPathDescription: 啟用後可以為下載的檔案選擇自訂儲存位置
+    customDownloadPathTip: 💡 提示：選擇公共目錄（如下載資料夾）需要授予儲存權限，建議優先使用推薦路徑
+    androidWarning: Android提示：避免選擇公共目錄（如下載資料夾），建議使用應用程式專用目錄以確儲存取權限。
+    publicDirectoryPermissionTip: ⚠️ 注意：您選擇的是公共目錄，需要儲存權限才能正常下載檔案
+    permissionRequiredForPublicDirectory: 選擇公共目錄需要儲存權限
+    currentDownloadPath: 目前下載路徑
+    actualDownloadPath: 實際下載路徑
+    defaultAppDirectory: 預設應用程式目錄
+    permissionGranted: 已授權
+    permissionRequired: 需要權限
+    enableCustomDownloadPath: 啟用自訂下載路徑
+    disableCustomDownloadPath: 關閉時使用應用程式預設路徑
+    customDownloadPathLabel: 自訂下載路徑
+    selectDownloadFolder: 選擇下載資料夾
+    recommendedPath: 推薦路徑
+    selectFolder: 選擇資料夾
+    filenameTemplate: 檔案命名範本
+    filenameTemplateDescription: 自訂下載檔案的命名規則，支援變數取代
+    videoFilenameTemplate: 影片檔案命名範本
+    galleryFolderTemplate: 圖庫資料夾範本
+    imageFilenameTemplate: 單張圖片命名範本
+    resetToDefault: 重設為預設值
+    supportedVariables: 支援的變數
+    supportedVariablesDescription: 在檔案命名範本中可以使用以下變數：
+    copyVariable: 複製變數
+    variableCopied: 變數已複製
+    warningPublicDirectory: 警告：選擇的是公共目錄，可能無法存取。建議選擇應用程式專用目錄。
+    downloadPathUpdated: 下載路徑已更新
+    selectPathFailed: 選擇路徑失敗
+    pickerAlreadyActive: 目錄選擇器已在執行
+    unsupportedStorageVolume: 不支援的儲存位置，請選擇裝置儲存空間或 SD 卡中的目錄
+    recommendedPathSet: 已設定為推薦路徑
+    setRecommendedPathFailed: 設定推薦路徑失敗
+    templateResetToDefault: 已重設為預設範本
+    # 下載測試相關
+    functionalTest: 功能測試
+    testInProgress: 測試中...
+    runTest: 執行測試
+    testDownloadPathAndPermissions: 測試下載路徑和權限配置是否正常運作
+    testResults: 測試結果
+    testCompleted: 測試完成
+    testMultisegmentDomain: '值域檢查（多段 / 超段 / 逃逸形狀）'
+    testMultisegmentPaths: '多段結構渲染（issue #126）'
+    testPassed: 項透過
+    testFailed: 測試失敗
+    testStoragePermissionCheck: 儲存權限檢查
+    testStoragePermissionGranted: 已獲得儲存權限
+    testStoragePermissionMissing: 缺少儲存權限，部分功能可能受限
+    testPermissionCheckFailed: 權限檢查失敗
+    testDownloadPathValidation: 下載路徑驗證
+    testPathValidationFailed: 路徑驗證失敗
+    testFilenameTemplateValidation: 檔案命名範本驗證
+    testAllTemplatesValid: 所有範本都有效
+    testSomeTemplatesInvalid: 部分範本包含無效字元
+    testTemplateValidationFailed: 範本驗證失敗
+    testDirectoryOperationTest: 目錄操作測試
+    testDirectoryOperationNormal: 目錄建立和檔案寫入正常
+    testDirectoryOperationFailed: 目錄操作失敗
+    # 測試詳情相關
+    testVideoTemplate: 影片模板
+    testGalleryTemplate: 圖庫模板
+    testImageTemplate: 圖片模板
+    testValid: 有效
+    testInvalid: 無效
+    testSuccess: 成功
+    testCorrect: 正確
+    testError: 錯誤
+    testPath: 測試路徑
+    testBasePath: 基礎路徑
+    testDirectoryCreation: 目錄建立
+    testFileWriting: 檔案寫入
+    testFileContent: 檔案內容
+    # 路徑狀態相關
+    checkingPathStatus: 檢查路徑狀態...
+    unableToGetPathStatus: 無法獲取路徑狀態
+    actualPathDifferentFromSelected: 注意：實際使用路徑與選擇路徑不同
+    grantPermission: 授權權限
+    fixIssue: 修復問題
+    issueFixed: 問題已修復
+    fixFailed: 修復失敗，請手動處理
+    # 下載路徑服務相關
+    lackStoragePermission: 缺少儲存權限
+    cannotAccessPublicDirectory: 無法訪問公共目錄，需要「所有檔案存取權限」
+    cannotCreateDirectory: 無法建立目錄
+    directoryNotWritable: 目錄不可寫入
+    insufficientSpace: 可用空間不足
+    pathValid: 路徑有效
+    validationFailed: 驗證失敗
+    usingDefaultAppDirectory: 使用預設應用程式目錄
+    appPrivateDirectory: 應用程式專用目錄
+    appPrivateDirectoryDesc: 安全可靠，無需額外權限
+    downloadDirectory: 下載目錄
+    downloadDirectoryDesc: 系統預設下載位置，便於管理
+    moviesDirectory: 影片目錄
+    moviesDirectoryDesc: 系統影片目錄，媒體應用程式可識別
+    documentsDirectory: 文件目錄
+    documentsDirectoryDesc: iOS應用程式文件目錄
+    requiresStoragePermission: 需要儲存權限才能存取
+    # 推薦路徑元件相關
+    recommendedPaths: 推薦路徑
+    # 額外的推薦路徑名稱和描述
+    externalAppPrivateDirectory: 外部應用程式專用目錄
+    externalAppPrivateDirectoryDesc: 外部儲存應用程式專用目錄，使用者可存取，空間較大
+    internalAppPrivateDirectory: 內部應用程式專用目錄
+    internalAppPrivateDirectoryDesc: 應用程式內部儲存，無需權限，空間較小
+    appDocumentsDirectory: 應用程式文件目錄
+    appDocumentsDirectoryDesc: 應用程式專用文件目錄，安全可靠
+    downloadsFolder: 下載資料夾
+    downloadsFolderDesc: 系統預設下載目錄
+    selectRecommendedDownloadLocation: 選擇一個推薦的下載位置
+    noRecommendedPaths: 暫無推薦路徑
+    recommended: 推薦
+    requiresPermission: 需要權限
+    authorizeAndSelect: 授權並選擇
+    select: 選擇
+    permissionAuthorizationFailed: 權限授權失敗，無法選擇此路徑
+    pathValidationFailed: 路徑驗證失敗
+    downloadPathSetTo: 下載路徑已設定為
+    setPathFailed: 設定路徑失敗
+    # 檔案命名範本變數
+    variableTitle: 標題
+    variableTitletext: 純文字標題（過濾特殊符號，適用於外置儲存）
+    variableAuthorcache: '作者首見名（作者改名不漂移）'
+    variableAuthor: 作者名稱
+    variableUsername: 作者使用者名稱
+    variableQuality: 影片品質
+    variableFilename: 原始檔案名稱
+    variableId: 內容ID
+    variableCount: 圖庫圖片數量
+    variableDate: 目前日期 (YYYY-MM-DD)
+    variableTime: 目前時間 (HH-MM-SS)
+    variableDatetime: 目前日期時間 (YYYY-MM-DD_HH-MM-SS)
+    # 設定頁面
+    downloadSettingsTitle: 下載設定
+    downloadSettingsSubtitle: 設定下載路徑和檔案命名規則
+    suchAsTitleQuality: '例如: %title_%quality'
+    suchAsTitleId: '例如: %title_%id'
+    suchAsTitleFilename: '例如: %title_%filename'
+    structureSection: '儲存結構與命名'
+    structureSectionDescription: '下載的檔案會依照下方所選方式自動歸入子資料夾。只影響之後的新下載，已下載的不會動。'
+    structureNoticeTitle: '新功能：可按作者自動歸檔'
+    structureNoticeBody: '在下方選擇即可 · 只影響新下載的檔案，已下載的不會動。'
+    presetFlat: '平鋪'
+    presetFlatDesc: '全部檔案直接放在下載根目錄'
+    presetAuthor: '按作者'
+    presetAuthorBadge: '推薦'
+    presetAuthorDesc: '每位作者一個資料夾 · 改名不漂移'
+    presetDate: '按日期'
+    presetDateDesc: '按下載日期歸檔'
+    presetCustomActive: 目前生效
+    structurePreviewLabel: '效果預覽'
+    structurePreviewNote: '彩色段＝組織層級，隨所選方式即時變化。'
+    pathTooLongWarning: '相對路徑超過 200 字元，部分裝置可能無法儲存'
+    pathTemplateEditorEntry: '自訂路徑範本'
+    pathTemplateEditorEntryDesc: '自己決定資料夾怎麼分'
+    pathTemplateEditor:
+      title: '路徑範本'
+      subtitle: '給下載的檔案自動分資料夾'
+      tabVideo: '影片'
+      tabGallery: '圖庫'
+      tabImage: '單張圖片'
+      previewLabel: '預覽 · 清洗後的真實落盤結果'
+      galleryPreviewLabel: '預覽 · 圖庫範本＝資料夾名（內部圖片按 ID 命名）'
+      addFolder: 新增一層資料夾
+      folderCapReached: '已達資料夾層數上限'
+      folderSegmentHint: '%authorcache、變數或固定文字'
+      fileSegmentHint: '如 %title_%quality'
+      videoCapNote: '副檔名（.mp4）會自動加上 · 段內輸入 / 自動拆為兩層 · 最多 ${max} 層資料夾'
+      imageCapNote: '原副檔名會自動加上 · 段內輸入 / 自動拆為兩層 · 最多 ${max} 層資料夾'
+      galleryCapNote: '圖庫範本全部為資料夾段，最多 ${max} 層 · 內部圖片沿用 圖片ID.副檔名'
+      trayHint: '點按插入到目前焦點段 · 長按查看說明'
+      emptySegment: '空段'
+      emptySegmentSaveBlocked: '無法儲存：存在空段，請刪除或填入內容'
+      tooManySegmentsSaveBlocked: '無法儲存：路徑段數超過上限（最多 4 段），請合併或刪減'
+      templateInvalidSaveBlocked: '無法儲存：範本含非法字元或格式無效'
+      variableInserted: '變數已插入'
+      savedToast: '已儲存 · 只影響之後的新下載'
+      trayCategoryContent: '內容'
+      trayCategoryAuthor: '作者'
+      trayCategoryTime: '時間'
+      chipTitletext: 純文字標題
+      chipAuthorcache: '作者名·固定'
+      chipDate: 日期
+      chipTime: 時間
+      chipDatetime: 日期時間
+      chipCount: 序號
+favoriteTags:
+  title: 收藏標籤
+  emptyIwara: 還沒有收藏的 Iwara 標籤
+  emptyOreno3d: 還沒有收藏
+  addIwaraTag: 新增 Iwara 標籤
+  quickPickHint: 收藏的項目會出現在搜尋的快速選擇中。
+  pickerTitle: 選擇 Oreno3D
+  searchHint: 按名稱或原文搜尋
+  worksCount:
+    one: '${n} 作品'
+    other: '${n} 作品'
+  browseEntry: 瀏覽 原作 / 角色 / 標籤
+  favoritesSection: 收藏
+  addFavorite: 新增
+  iwaraTitle: 收藏的 Iwara 標籤
+  oreno3dTitle: 收藏的 Oreno3d 標籤
+  changeTag: 更換標籤
+  switchToText: 文字搜尋
+oreno3d:
+  name: Oreno3D
+  tags: 標籤
+  characters: 角色
+  origin: 原作
+  thirdPartyTagsExplanation: "此處顯示的**標籤**、**角色**和**原作**資訊來自第三方站點 **Oreno3D**，僅供參考。\n\n由於此資訊來源只有日文，目前缺乏國際化適配。\n\n如果你有興趣參與國際化建設，歡迎訪問相關倉庫貢獻你的力量！"
+  sortTypes:
+    hot: 熱門
+    favorites: 高評價
+    latest: 最新
+    popularity: 人氣
+
+  errors:
+    requestFailed: 請求失敗，狀態碼
+    connectionTimeout: 連接超時，請檢查網路連接
+    sendTimeout: 發送請求超時
+    receiveTimeout: 接收響應超時
+    badCertificate: 證書驗證失敗
+    resourceNotFound: 請求的資源不存在
+    accessDenied: 訪問被拒絕，可能需要驗證或權限
+    serverError: 伺服器內部錯誤
+    serviceUnavailable: 服務暫時不可用
+    requestCancelled: 請求已取消
+    connectionError: 網路連接錯誤，請檢查網路設定
+    networkRequestFailed: 網路請求失敗
+    searchVideoError: 搜尋影片時發生未知錯誤
+    getPopularVideoError: 獲取熱門影片時發生未知錯誤
+    getVideoDetailError: 獲取影片詳情時發生未知錯誤
+    parseVideoDetailError: 獲取並解析影片詳情時發生未知錯誤
+    downloadFileError: 下載文件時發生未知錯誤
+
+  loading:
+    gettingVideoInfo: 正在獲取影片資訊...
+    cancel: 取消
+
+  messages:
+    videoNotFoundOrDeleted: 影片不存在或已被刪除
+    unableToGetVideoPlayLink: 無法獲取影片播放連結
+    getVideoDetailFailed: 獲取影片詳情失敗
+
+firstTimeSetup:
+  welcome:
+    title: "歡迎使用"
+    subtitle: "讓我們開始您的個人化設定之旅"
+    description: "只需幾步，即可為您量身打造最佳使用體驗"
+  basic:
+    title: "基礎設定"
+    subtitle: "個人化您的使用體驗"
+    description: "選擇適合您的功能偏好"
+  network:
+    title: "網路設定"
+    subtitle: "配置網路連線選項"
+    description: "根據您的網路環境進行相應配置"
+    tip: "設定成功後需重啟應用才會生效"
+  theme:
+    title: "主題設定"
+    subtitle: "選擇您喜歡的介面主題"
+    description: "個人化您的視覺體驗"
+  player:
+    title: "播放器設定"
+    subtitle: "配置播放控制偏好"
+    description: "您可以在此快速設定常用的播放體驗"
+  spatial:
+    title: "空間播放"
+    subtitle: "頭戴裝置上的播放與瀏覽"
+    description: "在頭戴裝置上，影片與圖庫都會放到空間中呈現，而不是畫在這塊懸浮面板上"
+  completion:
+    title: "完成設定"
+    subtitle: "即將開始您的精彩旅程"
+    description: "請閱讀並同意相關協議"
+    agreementTitle: "使用者協議與社群規則"
+    agreementDesc: "在使用本應用前，請您仔細閱讀並同意我們的使用者協議與社群規則。這些條款有助於維護良好的使用環境。"
+    checkboxTitle: "我已閱讀並同意使用者協議與社群規則"
+    checkboxSubtitle: "不同意將無法使用本應用"
+  common:
+    settingsChangeableTip: "這些設定可在應用設定中隨時修改"
+    previousStep: "上一步"
+    nextStep: "下一步"
+    finishSetup: "完成設定"
+    agreeAgreementSnackbar: "請先同意使用者協議與社群規則"
+
+proxyHelper:
+  systemProxyDetected: "檢測到系統代理"
+  copied: "已複製"
+  copy: "複製"
+signIn:
+  pleaseLoginFirst: 請先登入
+  alreadySignedInToday: 您今天已經簽到過了！
+  youDidNotStickToTheSignIn: 您未能持續簽到。
+  signInSuccess: 簽到成功！
+  signInFailed: 簽到失敗，請稍後再試
+  consecutiveSignIns: 連續簽到天數
+  failureReason: 未能持續簽到的原因
+  selectDateRange: 選擇日期範圍
+  startDate: 開始日期
+  endDate: 結束日期
+  invalidDate: 日期格式錯誤
+  invalidDateRange: 日期範圍無效
+  errorFormatText: 日期格式錯誤
+  errorInvalidText: 日期範圍無效
+  errorInvalidRangeText: 日期範圍無效
+  dateRangeCantBeMoreThanOneYear: 日期範圍不能超過1年
+  signIn: 簽到
+  signInRecord: 簽到紀錄
+  totalSignIns: 總簽到次數
+  pleaseSelectSignInStatus: 請選擇簽到狀態
+
+subscriptions:
+  pleaseLoginFirstToViewYourSubscriptions: 請登入以查看您的訂閱內容。
+  selectUser: 選擇使用者
+  noSubscribedUsers: 尚無已訂閱使用者
+  showAllSubscribedUsersContent: 顯示所有已訂閱使用者的內容
+
+videoDetail:
+  pipMode: 畫中畫模式
+  pipUnsupported: "裝置不支援畫中畫"
+  pipEnterFailed: "進入畫中畫失敗"
+  pipEnterOnLeaveHint: "系統暫時沒讓小窗彈出，回到桌面即可進入小窗"
+  resumeFromLastPosition: '從上次播放位置繼續播放: ${position}'
+  resumedFromHistoryTip: '已從 ${position} 繼續播放'
+  restartFromBeginning: 從頭播放
+  dismissResumeTip: 知道了
+  localInfo:
+    videoInfo: 影片資訊
+    currentQuality: 目前清晰度
+    duration: 時長
+    resolution: 解析度
+    frameRate: "影格率"
+    frameRateValue: "${fps} 幀/秒"
+    frameRateInterpolated: "${fps} 幀/秒（補幀版，原片 ${from} 幀/秒）"
+    frameRateHasInterpolated: "${fps} 幀/秒（原片，已有 ${to} 幀/秒補幀版）"
+    fileInfo: 檔案資訊
+    fileName: 檔案名稱
+    fileSize: 檔案大小
+    filePath: 檔案路徑
+    copyPath: 複製路徑
+    openFolder: 開啟資料夾
+    pathCopiedToClipboard: 路徑已複製到剪貼簿
+    openFolderFailed: 開啟資料夾失敗
+  videoIdIsEmpty: 影片ID為空
+  videoInfoIsEmpty: 影片資訊為空
+  thisIsAPrivateVideo: 這是私密影片
+  getVideoInfoFailed: '取得影片資訊失敗，請稍後再試'
+  noVideoSourceFound: 未找到對應的影片來源
+  sourceFileMissingOnServer: '影片檔案在 Iwara 伺服器上不存在（HTTP 404），網頁端同樣無法播放。可能是伺服器故障，請稍後再試。'
+  qualityFileMissingOnServer: '「${quality}」這一檔的影片檔案在伺服器上不存在（HTTP 404），可以在畫質選單裡換一檔。'
+  playbackRetryExhausted: '影片連續多次無法開啟，已停止自動重試。可以稍後點重試。'
+  tagCopiedToClipboard: '標籤 "${tagId}" 已複製到剪貼簿'
+  errorLoadingVideo: 載入影片時出錯
+  play: 播放
+  pause: 暫停
+  exitAppFullscreen: 退出應用全螢幕
+  enterAppFullscreen: 應用全螢幕
+  exitSystemFullscreen: 退出系統全螢幕
+  enterSystemFullscreen: 系統全螢幕
+  seekTo: 跳轉到指定時間
+  switchResolution: 切換解析度
+  switchPlaybackSpeed: 切換播放倍速
+  rewindSeconds: '快退 ${num} 秒'
+  fastForwardSeconds: '快進 ${num} 秒'
+  playbackSpeedIng: '正在以 ${rate} 倍速播放'
+  brightness: 亮度
+  brightnessLowest: 亮度已最低
+  volume: 音量
+  volumeMuted: 音量已靜音
+  restoreDefaultZoom: 還原
+  gestureGuide:
+    sampleVideo: 範例影片
+    title: 手勢與互動指引
+    viewGuide: 檢視手勢與互動指引
+    firstTimeIntro: 花幾秒了解播放器手勢，之後可隨時在播放器設定裡再次檢視。
+    startWatching: 知道了，開始觀看
+    basicTitle: 基礎操作
+    zoomTitle: 縮放 / 旋轉 / 平移
+    restoreTip: 點擊右下角「還原」按鈕可復位縮放、旋轉與位置。
+    mTap: '單擊：顯示 / 隱藏控制列'
+    mDoubleTap: '雙擊：左側後退 / 中央暫停 / 右側快進'
+    mHorizontalDrag: '橫向滑動：調整進度'
+    mVerticalDrag: '垂直滑動：左側亮度 / 右側音量'
+    mLongPress: '長按：臨時倍速播放'
+    mPinch: '雙指捏合：縮放畫面'
+    mRotate: '雙指旋轉：旋轉畫面'
+    dTap: '單擊：顯示 / 隱藏控制列'
+    dDoubleTap: '雙擊：左側後退 / 中央暫停 / 右側快進'
+    dKeys: '快退 / 快進鍵：單擊瞬間跳轉，長按進入倍速播放；調速鍵：常速播放時逐檔調整倍速；空白鍵：播放 / 暫停'
+    dTrackpadPinch: '觸控板捏合：縮放畫面'
+    dTrackpadRotate: '觸控板旋轉：旋轉畫面'
+    dCtrlWheel: 'Ctrl + 滾輪：以游標為中心縮放'
+    dShiftWheel: 'Shift + 滾輪：以游標為中心旋轉'
+    quest:
+      title: "熟悉你的 Quest 操作"
+      intro: "看看控制器上的哪個鍵會做什麼，再回到你的空間裡試一試。"
+      videoTab: "空間影片"
+      galleryTab: "空間圖庫"
+      scopeNote: "適用於 Quest 空間中的幕布與視窗。可隨時從播放器設定重新開啟。"
+      catalog: "選擇一個操作"
+      lessonCount: "${current} / ${total}"
+      previous: "上一個"
+      next: "下一個操作"
+      replay: "重播示範"
+      pauseDemo: "暫停示範"
+      resumeDemo: "繼續示範"
+      looping: "操作示範"
+      still: "靜態示意"
+      done: "知道了，繼續"
+      leftController: "左手"
+      rightController: "右手"
+      trigger: "食指扳機"
+      grip: "側握鍵"
+      bothGrips: "雙手側握鍵"
+      stick: "搖桿"
+      handTracking: "手勢追蹤"
+      ready: "準備"
+      press: "按下"
+      hold: "保持"
+      release: "放開"
+      result: "查看效果"
+      pinch: "捏合"
+      selectTitle: "用射線點選"
+      selectBody: "將射線對準按鈕，輕扣並放開食指扳機即可選擇。控制面板上的播放、設定和滑桿都可以這樣操作。"
+      selectHint: "食指扳機在圓盤背面；控制器內側的側握鍵用於抓取視窗。"
+      panelTitle: "喚出或收起面板"
+      panelBody: "將射線移到控制面板外，輕扣並放開食指扳機，切換面板的顯示狀態。用手時，在面板外輕捏一下也可以。"
+      panelHint: "短按後放開即可。按住拖動是在操作畫面或視窗，不會切換面板。"
+      playTitle: "播放與暫停"
+      playBody: "射線離開控制面板後，按右手 A 或左手 X，切換影片播放與暫停。也可以直接點控制面板上的播放按鈕。"
+      playHint: "這是預設快捷鍵，可在空間播放器設定中關閉。射線停在面板上時，按鍵優先操作面板。"
+      seekTitle: "用搖桿調整進度"
+      seekBody: "任一搖桿向左或向右輕撥一次，後退或快進 5 秒。持續推住會逐漸加速，預覽目標時間，放開搖桿後才跳轉。"
+      seekHint: "操作這隻搖桿時，讓它的射線離開控制面板；指向面板時搖桿會捲動面板。"
+      browseTitle: "用搖桿翻閱圖庫"
+      browseBody: "任一搖桿向左或向右撥動，查看上一項或下一項，按住可連續翻閱。也可以用射線點選膠片列中的縮圖。"
+      browseHint: "圖庫中的影片也按「項」翻閱。射線指向控制面板時，搖桿用於捲動面板。"
+      swipeTitle: "按住畫面，橫拖翻頁"
+      swipeBody: "對準大圖，按住食指扳機向左拖動，出現翻頁提示後放開，進入下一項；向右拖則返回上一項。捏合拖動也可以。"
+      swipeHint: "圖片在 1× 時才能橫拖翻頁，圖庫裡的影片也支援。拖動時舞台保持原位，放開才換圖。"
+      zoomTitle: "放大圖片細節"
+      zoomBody: "對準圖片中想看的位置，按住食指扳機，再向上推搖桿放大，向下推縮小。縮放以射線按下的位置為中心。"
+      zoomHint: "只放大圖片內容，視窗大小不變。未按住圖片時，搖桿上下調整的是觀看距離。"
+      panTitle: "移動細節與還原"
+      panBody: "圖片放大後，按住食指扳機拖動可查看其他部分。連按兩下圖片可在 2.5× 放大和還原之間切換，手勢追蹤下也可快速捏合兩次。"
+      panHint: "放大狀態下，拖動用於平移；還原到 1× 後，橫拖才會翻頁。"
+      slideshowTitle: "自動播放圖庫"
+      slideshowBody: "看圖片時，按 A / X 開始或暫停幻燈片；在控制面板中選擇 3、5、10 或 20 秒的間隔，也可切換標準畫質或原圖。"
+      slideshowHint: "遇到圖庫中的影片時，A / X 控制這段影片的播放與暫停。快捷鍵需在設定中保持開啟。"
+      moveTitle: "抓起並移動幕布"
+      moveBody: "按住控制器內側的側握鍵，移動控制器，把幕布放到舒服的位置，再放開。觀看時不必瞄準幕布即可抓起它。"
+      moveHint: "瞄準應用視窗或控制面板時，會優先抓取那塊視窗。全景影片用抓握調整朝向。"
+      scaleTitle: "雙手改變幕布大小"
+      scaleBody: "同時按住兩隻控制器的側握鍵，雙手拉開放大，靠攏縮小。手勢追蹤時，也可雙手同時捏住後拉開或靠攏。"
+      scaleHint: "適用於平面或弧形幕布，圖庫舞台也支援。讓射線離開控制面板；這會改變整塊幕布的大小。"
+      distanceTitle: "調整觀看距離"
+      distanceBody: "搖桿向上推遠，向下拉近。抓著某塊視窗時，搖桿上下會調整那塊視窗的距離。音量請在控制面板中調整。"
+      distanceHint: "射線要離開控制面板。圖庫中按住圖片再推搖桿會改為縮放細節；全景影片調整的是觀看視野。"
+      resizeTitle: "拖動窗邊與窗角"
+      resizeBody: "射線靠近窗邊時會亮起邊框。對準邊緣，按住扳機或捏合可移動視窗；對準角落，按住拖動可改變大小。"
+      resizeHint: "應用視窗、控制面板和幕布使用同一套操作。應用視窗可調整寬高，幕布保持畫面比例。"
+      navigationTitle: "返回與空間設定"
+      navigationBody: "B / Y 每次返回一層：先關閉浮層或返回面板首頁，再收起面板，最後回到應用。左手 Menu 鍵可直接喚出空間設定。"
+      navigationHint: "右手 Meta 鍵由系統處理。使用系統重新置中可把視線前方設為中心，保留幕布大小和距離。"
+      handsTitle: "放下控制器，用手操作"
+      handsBody: "開啟手勢追蹤後，用系統射線瞄準按鈕，食指與拇指捏合並放開即可選擇。播放、進度和圖庫翻頁都可透過控制面板操作。"
+      handsHint: "輕捏面板外可切換面板顯隱；捏住窗邊可移動，捏住窗角可縮放，雙手捏住拉開可放大幕布。"
+  home: 首頁
+  videoPlayer: 影片播放器
+  videoPlayerInfo: 播放器資訊
+  moreSettings: 更多設定
+  videoPlayerFeatureInfo: 播放器功能介紹
+  autoRewind: 自動重播
+  rewindAndFastForward: 左右雙擊快進或快退
+  volumeAndBrightness: 左右滑動調整音量、亮度
+  centerAreaDoubleTapPauseOrPlay: 中央區域雙擊暫停或播放
+  showVerticalVideoInFullScreen: 在全螢幕時顯示直向影片
+  keepLastVolumeAndBrightness: 保持最後調整的音量、亮度
+  setProxy: 設定代理
+  moreFeaturesToBeDiscovered: 更多功能待發掘...
+  videoPlayerSettings: 播放器設定
+  commentCount: '評論 ${num} 則'
+  writeYourCommentHere: 請寫下您的評論...
+  authorOtherVideos: 作者的其他影片
+  relatedVideos: 相關影片
+  privateVideo: 這是一個私密影片
+  externalVideo: 這是一個站外影片
+  openInBrowser: 在瀏覽器中打開
+  resourceDeleted: 這個影片好像被刪除了 :/
+  noDownloadUrl: 沒有下載連結
+  startDownloading: 開始下載
+  downloadFailed: 下載失敗，請稍後再試
+  downloadSuccess: 下載成功
+  download: 下載
+  downloadManager: 下載管理
+  videoLoadError: 影片載入錯誤
+  resourceNotFound: 資源未找到
+  authorNoOtherVideos: 作者暫無其他影片
+  noRelatedVideos: 暫無相關影片
+  player:
+    errorWhileLoadingVideoSource: 在載入影片來源時出現了錯誤
+    errorWhileSettingUpListeners: 在設定監聽器時出現了錯誤
+    serverFaultDetectedAutoSwitched: 檢測到伺服器故障，已自動切換線路並重試
+  skeleton:
+    fetchingVideoInfo: 取得影片資訊中...
+    fetchingVideoSources: 取得影片來源中...
+    loadingVideo: 正在載入影片...
+    applyingSolution: 正在應用此解析度...
+    addingListeners: 正在連接影片伺服器...
+    successFecthVideoDurationInfo: 成功獲取影片資源，開始載入影片...
+    successFecthVideoHeightInfo: 載入完成
+  # 投影
+  cast:
+    dlnaCast: 投影
+    unableToStartCastingSearch: '啟動投影搜尋失敗: ${error}'
+    startCastingTo: '開始投影到 ${deviceName}'
+    castFailed: '投影失敗: ${error}\n請嘗試重新搜尋裝置或切換網路'
+    castStopped: '已停止投影'
+    deviceTypes:
+      mediaRenderer: 媒體播放器
+      mediaServer: 媒體伺服器
+      internetGatewayDevice: 路由器
+      basicDevice: 基礎裝置
+      dimmableLight: 智慧燈
+      wlanAccessPoint: 無線接入點
+      wlanConnectionDevice: 無線連接裝置
+      printer: 印表機
+      scanner: 掃描器
+      digitalSecurityCamera: 攝影機
+      unknownDevice: 未知裝置
+    currentPlatformNotSupported: '目前平台不支援投影功能'
+    unableToGetVideoUrl: '無法獲取影片網址，請稍後重試'
+    stopCasting: '停止投影'
+    # DLNA投影元件
+    dlnaCastSheet:
+      title: 遠端投影
+      close: 關閉
+      searchingDevices: 正在搜尋裝置...
+      searchPrompt: 點擊搜尋按鈕重新搜尋投影裝置
+      searching: 搜尋中
+      searchAgain: 重新搜尋
+      noDevicesFound: '未發現投影裝置\n請確保裝置在同一網路下'
+      searchingDevicesPrompt: 正在搜尋裝置，請稍候...
+      cast: 投影
+      connectedTo: '已連接到: ${deviceName}'
+      notConnected: 未連接裝置
+      stopCasting: 停止投影
+      searchFinished: '搜尋完成，找到 ${count} 台裝置'
+      protocolDlna: 'DLNA'
+      protocolGoogleCast: 'Google Cast'
+      addByIp: '手動新增'
+      addByIpTitle: '手動新增裝置'
+      addByIpDesc: '輸入電視或機上盒的 IP 位址。通常可在電視的「設定 → 網路 → 網路狀態」中找到。'
+      addByIpHint: '例如 192.168.1.20'
+      addByIpAction: '尋找'
+      addByIpInvalid: '位址格式不正確，請輸入類似 192.168.1.20 的 IPv4 位址'
+      addByIpNotFound: '在 ${host} 上找不到投放裝置'
+      troubleshootTitle: '找不到你的裝置？'
+      troubleshoot: '· 手機（電腦）和電視要連同一個 Wi-Fi；訪客網路、路由器開啟「AP 隔離」都會搜不到\n· 開著 VPN／代理軟體時可能搜不到，請先關閉再試\n· 支援 DLNA 和 Google Cast（Chromecast）；不支援 Apple TV（AirPlay）與部分品牌的私有投放協定，電視需開啟 DLNA／多螢幕互動功能\n· 仍然沒有？點「手動新增」輸入電視的 IP'
+      failure:
+        unreachable: '連不上裝置，請確認在同一個 Wi-Fi，並暫時關閉 VPN'
+        timeout: '裝置沒有回應'
+        mediaRejected: '裝置無法播放這部影片（格式不支援或網址無法開啟）'
+        deviceRejected: '裝置拒絕了投放指令'
+  # 按讚頭像元件
+  likeAvatars:
+    dialogTitle: 誰悄悄地喜歡
+    dialogDescription: 好奇他們是誰？來翻翻這本「按讚相簿」吧～
+    closeTooltip: 關閉
+    retry: 重試
+    noLikesYet: 還沒有人出現在這裡，來當第一個吧！
+    pageInfo: '第 ${page} / ${totalPages} 頁 · 共 ${totalCount} 人'
+    prevPage: 上一頁
+    nextPage: 下一頁
+share:
+  sharePlayList: 分享播放列表
+  wowDidYouSeeThis: 哇哦，你看過這個嗎？
+  nameIs: 名字叫做
+  clickLinkToView: 點擊連結查看
+  iReallyLikeThis: 我真的是太喜歡這個了，你也來看看吧！
+  shareFailed: 分享失敗，請稍後再試
+  share: 分享
+  shareAsImage: 分享為圖片
+  shareAsText: 分享為文字
+  shareAsImageDesc: 將影片封面分享為圖片
+  shareAsTextDesc: 將影片詳情分享為文字
+  shareAsImageFailed: 分享影片封面為圖片失敗，請稍後再試
+  shareAsTextFailed: 分享影片詳情為文字失敗，請稍後再試
+  shareVideo: 分享影片
+  authorIs: 作者是
+  shareGallery: 分享圖庫
+  galleryTitleIs: 圖庫名字叫做
+  galleryAuthorIs: 圖庫作者是
+  shareUser: 分享使用者
+  userNameIs: 使用者名稱字叫做
+  userAuthorIs: 使用者作者是
+  comments: 評論
+  shareThread: 分享帖子
+  views: 瀏覽
+  sharePost: 分享投稿
+  postTitleIs: 投稿名字叫做
+  postAuthorIs: 投稿作者是
+
+markdown:
+  markdownSyntax: Markdown 語法
+  iwaraSpecialMarkdownSyntax: Iwara 專用語法
+  internalLink: 站內連結
+  supportAutoConvertLinkBelow: '支援自動轉換以下類型的連結：'
+  mentionUser: 提及使用者
+  mentionUserDescription: '輸入@後跟使用者名稱，將自動轉換為使用者連結'
+  markdownBasicSyntax: Markdown 基本語法
+  paragraphAndLineBreak: 段落與換行
+  paragraphAndLineBreakDescription: '段落之間空一行，行末加兩個空格實現換行'
+  paragraphAndLineBreakSyntax: '這是第一段文字\n\n這是第二段文字\n這一行後面加兩個空格  \n就能換行了'
+  textStyle: 文字樣式
+  textStyleDescription: '使用特殊符號包圍文本來改變樣式'
+  textStyleSyntax: '**粗體文字**\n*斜體文字*\n~~刪除線文字~~\n`程式碼文字`'
+  quote: 引用
+  quoteDescription: '使用 > 符號建立引用，多個 > 建立多級引用'
+  quoteSyntax: '> 這是一級引用\n>> 這是二級引用'
+  list: 列表
+  listDescription: '使用數字+點號建立有序列表，使用 - 建立無序列表'
+  listSyntax: '1. 第一項\n2. 第二項\n\n- 無序項\n  - 子項\n  - 另一個子項'
+  linkAndImage: 連結與圖片
+  linkAndImageDescription: '連結格式：[文字](URL)\n圖片格式：![描述](URL)'
+  linkAndImageSyntax: '[連結文字](${link})\n![圖片描述](${imgUrl})'
+  title: 標題
+  titleDescription: '使用 # 號建立標題，數量表示級別'
+  titleSyntax: '# 一級標題\n## 二級標題\n### 三級標題'
+  separator: 分隔線
+  separatorDescription: '使用三個或更多 - 號建立分隔線'
+  separatorSyntax: '---'
+  syntax: 語法
+
+forum:
+  attachQuote: '攜帶引用'
+  replyToFloor: '回覆 #${floor} @${username}'
+  removeQuote: '移除引用'
+  recent: 最近
+  category: 分類
+  lastReply: 最終回覆
+  sitewide:
+    badge: 全站
+    title: 全站公告
+    readMore: 查看全文
+  errors:
+    pleaseSelectCategory: 請選擇分類
+    threadLocked: 該主題已鎖定，無法回覆
+  createPost: 建立帖子
+  title: 標題
+  enterTitle: 輸入標題
+  content: 內容
+  enterContent: 輸入內容
+  writeYourContentHere: 在此輸入內容...
+  posts: 帖子
+  threads: 主題
+  forum: 論壇
+  createThread: 建立主題
+  selectCategory: 選擇分類
+  cooldownRemaining: '冷卻剩餘時間 ${minutes} 分 ${seconds} 秒'
+  groups:
+    administration: 管理
+    global: 全球
+    chinese: 中文
+    japanese: 日語
+    korean: 韓語
+    other: 其他
+  leafNames:
+    announcements: 公告
+    feedback: 回饋
+    support: 幫助
+    general: 一般
+    guides: 指南
+    questions: 問題
+    requests: 請求
+    sharing: 分享
+    'general_zh': 一般
+    'questions_zh': 問題
+    'requests_zh': 請求
+    'support_zh': 幫助
+    'general_ja': 一般
+    'questions_ja': 問題
+    'requests_ja': 請求
+    'support_ja': 幫助
+    korean: 韓語
+    other: 其他
+  leafDescriptions:
+    announcements: 官方重要通知和公告
+    feedback: 對網站功能和服務的回饋
+    support: 幫助解決網站相關問題
+    general: 討論任何話題
+    guides: 分享你的經驗和教學
+    questions: 提出你的疑問
+    requests: 發布你的請求
+    sharing: 分享有趣的內容
+    'general_zh': 討論任何話題
+    'questions_zh': 提出你的疑問
+    'requests_zh': 發布你的請求
+    'support_zh': 幫助解決網站相關問題
+    'general_ja': 討論任何話題
+    'questions_ja': 提出你的疑問
+    'requests_ja': 發布你的請求
+    'support_ja': 幫助解決網站相關問題
+    korean: 韓語相關討論
+    other: 其他未分類的內容
+  reply: 回覆
+  pendingReview: 審核中
+  floorNotFound: '該樓層不存在或已被刪除'
+  floorNotLoadedYet: '該樓層在更早的位置，繼續向上載入後才能跳轉'
+  editedAt: 編輯時間
+  copySuccess: 已複製到剪貼簿
+  copySuccessForMessage: '已複製到剪貼簿: ${str}'
+  editReply: 編輯回覆
+  editTitle: 編輯標題
+  submit: 提交
+
+notifications:
+  errors:
+    unsupportedNotificationType: 暫不支援的通知類型
+    unknownUser: 未知使用者
+    unsupportedNotificationTypeWithType: '暫不支援的通知類型: ${type}'
+    unknownNotificationType: 未知通知類型
+  notifications: 通知
+  profile: 個人首頁
+  postedNewComment: 發表了評論
+  inYour: 在您的
+  video: 影片
+  repliedYourVideoComment: 回覆了您的影片評論
+  copyInfoToClipboard: 複製通知資訊到剪貼簿
+  copySuccess: 已複製到剪貼簿
+  copySuccessForMessage: '已複製到剪貼簿: ${str}'
+  markAllAsRead: 全部標記已讀
+  markAllAsReadSuccess: 所有通知已標記為已讀
+  markAllAsReadFailed: 全部標記已讀失敗
+  markSelectedAsRead: 標記已讀
+  markSelectedAsReadSuccess: 已標記為已讀
+  markSelectedAsReadFailed: 標記已讀失敗
+  markAsRead: 標記已讀
+  markAsReadSuccess: 已標記為已讀
+  markAsReadFailed: 標記已讀失敗
+  notificationTypeHelp: 通知類型幫助
+  dueToLackOfNotificationTypeDetails: 通知類型的詳細資訊不足，目前支援的類型可能沒有覆蓋到您目前收到的消息
+  helpUsImproveNotificationTypeSupport: 如果您願意幫助我們完善通知類型的支援：
+  helpUsImproveNotificationTypeSupportLongText: '1. 📋 複製通知資訊\n2. 🐞 前往項目倉庫提交 issue\n\n⚠️ 注意：通知資訊可能包含個人隱私，如果你不想公開，也可以透過郵件發送給項目作者。'
+  goToRepository: 前往項目倉庫
+  copy: 複製
+  commentApproved: 評論已透過
+  repliedYourProfileComment: 回覆了您的個人首頁評論
+  kReplied: 回覆了您在
+  kCommented: 評論了您的
+  kVideo: 影片
+  kGallery: 圖庫
+  kProfile: 首頁
+  kThread: 主題
+  kPost: 投稿
+  kCommentSection: 下的評論
+  kApprovedComment: 評論已透過
+  kApprovedVideo: 影片已透過
+  kApprovedGallery: 圖庫已透過
+  kApprovedThread: 主題已審核
+  kApprovedPost: 投稿已審核
+  kApprovedForumPost: 論壇發言審核透過
+  kRejectedContent: 內容審核被拒絕
+  kWarning: "收到站點警告"
+  kWarningHint: "站方對你的帳號發出了警告，請留意社群規範。詳情請在網頁端查看。"
+  kUnknownType: 未知通知類型
+
+conversation:
+  errors:
+    pleaseSelectAUser: 請選擇一個使用者
+    pleaseEnterATitle: 請輸入標題
+    clickToSelectAUser: 點擊選擇使用者
+    loadFailedClickToRetry: 載入失敗,點擊重試
+    loadFailed: 載入失敗
+    clickToRetry: 點擊重試
+    noMoreConversations: 沒有更多消息了
+  conversation: 工作階段
+  startConversation: 發起工作階段
+  noConversation: 暫無工作階段
+  selectFromLeftListAndStartConversation: 從左側列表選擇一個工作階段開始聊天
+  title: 標題
+  body: 內容
+  selectAUser: 選擇使用者
+  searchUsers: 搜尋使用者...
+  tmpNoConversions: 暫無工作階段
+  deleteThisMessage: 刪除此消息
+  deleteThisMessageSubtitle: 此操作不可復原
+  writeMessageHere: 在此處輸入消息
+  lastMessageFromMe: "我："
+  sendMessage: 發送消息
+
+splash:
+  errors:
+    initializationFailed: 初始化失敗，請重啟應用
+  preparing: 準備中...
+  initializing: 初始化中...
+  loading: 載入中...
+  ready: 準備完成
+  initializingMessageService: 初始化消息服務中...
+
+download:
+  errors:
+    imageModelNotFound: 圖庫資訊不存在
+    downloadFailed: 下載失敗
+    videoInfoNotFound: 影片資訊不存在
+    unknown: 未知
+    downloadTaskAlreadyExists: 下載任務已存在
+    downloadTaskSavePathConflict: 該儲存路徑已被其他任務佔用
+    videoAlreadyDownloaded: 該影片已下載
+    downloadFailedForMessage: '添加下載任務失敗: ${errorInfo}'
+    userPausedDownload: 使用者暫停下載
+    fileSystemError: '文件系統錯誤: ${errorInfo}'
+    unknownError: '未知錯誤: ${errorInfo}'
+    writeFileFailedForMessage: '寫入檔案失敗: ${errorInfo}'
+    connectionTimeout: 連接超時
+    sendTimeout: 發送超時
+    receiveTimeout: 接收超時
+    serverError: '伺服器錯誤: ${errorInfo}'
+    unknownNetworkError: 未知網路錯誤
+    sslHandshakeFailed: SSL握手失敗，請檢查網路環境
+    connectionFailed: 連接失敗，請檢查網路
+    serviceIsClosing: 下載服務正在關閉
+    partialDownloadFailed: 部分內容下載失敗
+    noDownloadTask: 暫無下載任務
+    taskNotFoundOrDataError: 任務不存在或資料錯誤
+    copyDownloadUrlFailed: '複製下載連結失敗'
+    fileNotFound: '文件不存在'
+    openFolderFailed: '打開資料夾失敗'
+    openFolderFailedWithMessage: '打開資料夾失敗: ${message}'
+    directoryNotFound: '目錄不存在'
+    copyFailed: '複製失敗'
+    openFileFailed: '打開文件失敗'
+    openFileFailedWithMessage: '打開文件失敗: ${message}'
+    playLocallyFailed: '本地播放失敗'
+    playLocallyFailedWithMessage: '本地播放失敗: ${message}'
+    noDownloadSource: 沒有下載源
+    noDownloadSourceNowPleaseWaitInfoLoaded: 暫無下載源，請等待資訊載入完成後重試
+    noActiveDownloadTask: 暫無正在下載的任務
+    noFailedDownloadTask: 暫無失敗的任務
+    noCompletedDownloadTask: 暫無已完成的任務
+    taskAlreadyCompletedDoNotAdd: 任務已完成，請勿重複添加
+    linkExpiredTryAgain: 連結已過期，正在重新獲取下載連結
+    linkExpiredTryAgainSuccess: 連結已過期，正在重新獲取下載連結成功
+    linkExpiredTryAgainFailed: 連結已過期，正在重新獲取下載連結失敗
+    taskDeleted: 任務已刪除
+    unsupportedImageFormat: '不支援的圖片格式: ${format}'
+    deleteFileError: '文件刪除失敗，可能是因為文件被占用'
+    deleteTaskError: '任務刪除失敗'
+    taskNotFound: '任務未找到'
+    canNotRefreshVideoTask: '無法重新整理影片任務'
+    videoRemovedCanNotRefresh: '影片已被刪除或不存在，無法重新取得下載連結'
+    videoInaccessibleCanNotRefresh: '影片無法存取，可能已設為私密或需要重新登入'
+    videoQualityGone: '該畫質已不再提供，請重新加入下載'
+    refreshLinkNetworkFailed: '網路異常，暫時無法重新取得下載連結，請稍後再試'
+    taskAlreadyProcessing: '任務已處理中'
+    failedToLoadTasks: '載入任務失敗'
+    partialDownloadFailedWithMessage: '部分下載失敗: ${message}'
+    pleaseTryOtherViewer: '請嘗試使用其他查看器打開'
+    unsupportedImageFormatWithMessage: '不支援的圖片格式: ${extension}, 可以嘗試下載到裝置上查看'
+    imageLoadFailed: '圖片載入失敗'
+  downloadList: 下載列表
+  viewDownloadList: 查看下載列表
+  download: 下載
+  selectDownloadTitle: 選擇下載
+  qualitySectionLabel: 清晰度
+  categorySectionLabel: '分類'
+  saveToPreviewLabel: '將儲存到'
+  saveToPreviewSuggested: '建議檔名：${name}（可在系統對話框修改）'
+  saveToPreviewChange: 更改…
+  lastUsedBadge: 上次選擇
+  pickedBadge: 已選擇
+  forceDeleteTask: 強制刪除任務
+  startDownloading: 開始下載...
+  clearAllFailedTasks: 清除全部失敗任務
+  clearAllFailedTasksConfirmation: '確定要清除所有失敗的下載任務嗎？\n這些任務的文件也會被刪除。'
+  clearAllFailedTasksSuccess: 已清除所有失敗任務
+  clearAllFailedTasksError: 清除失敗任務時出錯
+  downloadStatus: 下載狀態
+  imageList: 圖片列表
+  retryDownload: 重試下載
+  notDownloaded: 未下載
+  downloaded: 已下載
+  waitingForDownload: 等待下載...
+  downloadingProgressForImageProgress: '下載中 (${downloaded}/${total}張 ${progress}%)'
+  downloadingSingleImageProgress: '下載中 (${downloaded}張)'
+  pausedProgressForImageProgress: '已暫停 (${downloaded}/${total}張 ${progress}%)'
+  pausedSingleImageProgress: '已暫停 (已下載${downloaded}張)'
+  downloadedProgressForImageProgress: '下載完成 (共${total}張)'
+  viewVideoDetail: 查看影片詳情
+  viewGalleryDetail: 查看圖庫詳情
+  moreOptions: 更多操作
+  openFile: 打開文件
+  playLocally: 本地播放
+  pause: 暫停
+  resume: 繼續
+  copyDownloadUrl: 複製下載連結
+  showInFolder: 在資料夾中顯示
+  deleteTask: 刪除任務
+  deleteTaskConfirmation: '確定要刪除這個下載任務嗎？\n任務的文件也會被刪除。'
+  forceDeleteTaskConfirmation: '確定要強制刪除這個下載任務嗎？\n任務的文件也會被刪除，即使文件被佔用也會嘗試刪除。'
+  downloadingProgressForVideoTask: '下載中 ${downloaded}/${total} (${progress}%) • ${speed}MB/s'
+  downloadingOnlyDownloadedAndSpeed: '下載中 ${downloaded} • ${speed}MB/s'
+  pausedForDownloadedAndTotal: '已暫停 • ${downloaded}/${total} (${progress}%)'
+  pausedAndDownloaded: '已暫停 • 已下載 ${downloaded}'
+  downloadedWithSize: '下載完成 • ${size}'
+  copyDownloadUrlSuccess: '已複製下載連結'
+  totalImageNums: '${num}張'
+  downloadingDownloadedTotalProgressSpeed: '下載中 ${downloaded}/${total} (${progress}%) • ${speed}MB/s'
+  downloading: 下載中
+  failed: 失敗
+  completed: 已完成
+  downloadDetail: 下載詳情
+  copy: 複製
+  copySuccess: 已複製
+  waiting: 等待中
+  paused: 暫停中
+  downloadingOnlyDownloaded: '下載中 ${downloaded}'
+  galleryDownloadCompletedWithName: '圖庫下載完成: ${galleryName}'
+  downloadCompletedWithName: '下載完成: ${fileName}'
+  searchTasks: 搜尋下載任務...
+  statusLabel: '狀態: ${label}'
+  allStatus: 所有狀態
+  typeLabel: '類型: ${label}'
+  allTypes: 所有類型
+  taskType: 類型
+  video: 影片
+  gallery: 圖庫
+  other: 其他
+  clearFilters: 清除篩選
+  pauseAll: 全部暫停
+  resumeAll: 全部開始
+  remainingTime: "剩 ${time}"
+  timeline:
+    today: "今天"
+    yesterday: "昨天"
+    thisWeek: "本週"
+    thisMonth: "本月"
+  errorTypes:
+    network: 網路異常，可重試
+    serverRejected: 伺服器拒絕，可能需要重新登入
+    notFound: 資源已失效或被刪除
+    diskFull: 儲存空間不足
+    fileInUse: 檔案被其他程式佔用
+    permission: 沒有寫入權限
+    cancelled: 已取消
+    unknown: 未知錯誤
+  errorDetailCopied: 已複製錯誤詳情
+  errorDetailCopyHint: 長按複製錯誤詳情
+  restoredPaused:
+    banner: '上次離開時有 ${num} 個任務未完成，已暫停'
+    resume: 全部繼續
+    dismiss: 忽略
+  actions:
+    open: 開啟
+    play: 播放
+    openWith: 用其他應用程式開啟
+    redownload: 重新下載
+    relocate: 移動檔案到…
+    categorize: 歸類到…
+    viewOnline: 查看線上頁面
+    delete: 刪除…
+    redownloadStarted: '已開始重新下載 ${count} 項'
+    redownloadNone: 沒有可重新下載的項目
+    deleteTitle: '刪除 ${count} 項下載？'
+    deleteSummary: '共 ${count} 項 · ${size}'
+    deleteSummaryNoSize: '共 ${count} 項'
+    deleteGalleryNote: '其中 ${count} 個圖庫的大小未計入'
+    deleteFiles: 同時刪除磁碟檔案
+    deleteFilesDesc: 關閉後只移除列表記錄，檔案留在原處
+    deleteFilesAllMissing: 檔案已經不在了，只會移除記錄
+    deleteDone: '已刪除 ${count} 項'
+    deletePartial: '${failed} 項的檔案刪不掉（可能正被佔用），記錄已保留'
+    removeRecordAnyway: 仍移除記錄
+    fileMissing: 檔案已不在
+    filePending: 暫時找不到檔案，可能還能找回
+    statusActive: 進行中
+    statusCompleted: 已完成
+    needsAttention: 需處理
+    needsAttentionCount: '需處理 · ${count}'
+    organize: 整理
+    checkIntegrity: 檢查檔案完整性…
+    migrateToCurrent: 遷移到目前下載目錄…
+    migrateNone: 所有已下載內容都在目前下載目錄裡
+  notice:
+    failed: '${count} 個任務下載失敗'
+    retryAll: 全部重試
+    view: 查看
+    missing: '${count} 項已下載內容的檔案不見了'
+    handle: 處理…
+    outside: '舊下載目錄裡還有 ${count} 項'
+    migrate: 遷移
+    dismiss: 忽略
+  emptyTaskList: 暫無下載任務
+  noMatchingTasks: 沒有符合的任務
+  deleteByDate:
+    menuTitle: 依日期刪除
+    dialogTitle: 依日期刪除
+    description: 依建立日期批次刪除下載任務。被佔用的檔案會略過；檔案已不存在的任務會一併清理。
+    modeRange: 日期區間
+    modeDays: 多少天以前
+    startDate: 開始日期
+    endDate: 結束日期
+    notSet: 未設定
+    daysUnit: 天
+    olderThanDaysHint: 刪除 ${days} 天以前建立的任務
+    noMatch: 沒有符合條件的任務
+    invalidRange: 開始日期不能晚於結束日期
+    confirmTitle: 確認刪除
+    confirmContent: 確定刪除這 ${count} 個下載任務及其檔案嗎？此操作無法復原。
+    deleting: 正在刪除 ${done}/${total}…
+    resultSuccess: 已刪除 ${count} 個任務
+    resultPartial: 已刪除 ${deleted} 個任務，略過 ${skipped} 個（被佔用）
+  relocation:
+    moveFiles: 移動檔案
+    moveFilesEllipsis: 移動檔案…
+    chooseDestination: 把檔案移動到
+    currentDownloadDir: 目前下載目錄
+    otherFolder: 選擇其他資料夾…
+    pickerUnsupported: 此裝置無法選擇資料夾，下載內容只能留在應用程式自己的目錄中。
+    planning: 正在檢查檔案…
+    confirmTitle: 移動檔案？
+    confirmNote: 會實際在磁碟上移動檔案，觀看進度、VR 設定和收藏會一起跟過去。
+    nothingToMove: 所選內容都無法移動，每一項的原因見下方。
+    move: 移動
+    moving: '正在移動 ${done}/${total}'
+    stop: 停止
+    stopping: 目前這一項完成後停止…
+    resultTitle: 移動完成
+    resultMoved: '已移動 ${count} 項'
+    cancelled: 已停止。已移動的項目都是完整的。
+    alreadyRunning: 已有一個移動工作在進行
+    destination: 目標位置
+    statMove: 將移動
+    statSkip: 略過
+    statRenamed: 改名
+    statMoved: 已移動
+    statFailed: 未移動
+    statLeftover: 殘留
+    sectionMove: 將移動
+    sectionSkip: 將略過
+    sectionMoved: 已移動
+    sectionFailed: 未移動（仍在原處）
+    sectionLeftover: 沒刪乾淨的舊資料夾
+    leftoverHint: 新位置的那份是完整的，這些殘留可以放心刪除。
+    from: 從
+    to: 到
+    renamedBadge: '目標處已有同名項目，將另存為「${name}」'
+    showPaths: 顯示路徑
+    hidePaths: 收起路徑
+    revealInFolder: 在資料夾中顯示
+    copyPath: 複製路徑
+    pathCopied: 已複製路徑
+    stateDownloading: '下載中 ${percent}%'
+    statePending: 等待下載
+    statePaused: '已暫停於 ${percent}%'
+    stateFailed: 下載失敗
+    skipAlreadyThere: 已經在這個資料夾中
+    skipInsideSource: 目標資料夾就在這個圖庫自己的資料夾裡面
+    reasonBusy: 正在進行其他操作（刪除或移動）
+    reasonSourceLocked: 檔案正被占用（如正在播放），舊位置刪不掉，本項已撤回，什麼都沒改。
+    reasonNoSpace: 目標位置空間不足，其餘的已全部停止。
+    reasonVerifyFailed: 複製出的檔案與原檔大小不一致，複製件已丟棄。
+    reasonIoError: 讀寫檔案出錯，什麼都沒改。
+    systemMessage: '系統訊息：${message}'
+    outsideTitle: '有 ${count} 項已下載內容不在這個目錄中'
+    outsideSubtitle: 它們在原位置照樣能播放。移到這裡可以把內容集中在一處。
+    moveHere: 移到這裡
+    missingTitle: 找不到檔案
+    recordedLocation: 記錄的位置
+    legendExists: 仍然存在
+    legendMissing: 已不存在
+    diagVolume: '儲存空間「${volume}」目前無法使用，記憶卡或外接硬碟可能沒有連接。'
+    diagVolumeShort: '儲存空間「${volume}」未連接'
+    diagContainer: 應用程式更新後，系統移動了應用程式的儲存位置。檔案還在這裡：
+    diagContainerShort: 應用程式更新後儲存位置變了
+    diagNoAccess: 應用程式沒有讀取這個位置的權限。授予「所有檔案存取權」後再檢查一次。
+    diagNoAccessShort: 沒有讀取該位置的權限
+    diagFolder: '資料夾「${folder}」已經不存在了。'
+    diagFolderShort: '資料夾「${folder}」已不存在'
+    diagFile: '資料夾還在，但裡面沒有「${name}」。'
+    diagFileShort: 原資料夾裡沒有它
+    diagCandidates: 在那個資料夾裡找到了像是它的（可能被改了名）：
+    diagNoCandidates: 那個資料夾裡沒有大小相同的檔案。
+    useThis: 就是它
+    fixPath: 修復路徑
+    checkAgain: 再檢查一次
+    grantPermission: 授予權限
+    locate: 去其他資料夾找…
+    deleteRecord: 刪除記錄
+    locateNotFound: 那個資料夾裡沒有這項下載的檔案
+    located: 已找到，記錄已指向新位置
+    stillMissing: 仍然找不到
+    downloadedOn: '下載於 ${date}'
+    galleryImages: '${count} 張圖'
+    unfinishedDownloading: '下載中 ${percent}%：先暫停，已下的部分一起搬，搬完自動繼續'
+    unfinishedPending: '等待下載：搬完重新排隊'
+    unfinishedPaused: '已暫停於 ${percent}%：已下的部分一起搬，搬完仍保持暫停'
+    unfinishedFailed: '下載失敗：已下的部分一起搬'
+    noDataYet: '還沒有下載任何內容，只改儲存位置'
+    missingGroup: '找不到檔案的 ${count} 項'
+    missingSkip: '不處理'
+    missingRedownload: '重新下載到目標位置'
+    missingRemove: '移除記錄'
+    missingRemoveVolumeNote: '其中 ${count} 項所在的儲存空間未連接，不會被移除'
+    failedGroup: '下載失敗的 ${count} 項'
+    failedMoveOnly: '只移動'
+    failedMoveAndRetry: '移動後重新下載'
+    failedRemove: '移除任務'
+    failedRemoveNote: '會一併刪除已下載的半截檔案'
+    execute: '執行'
+    actionWillRedownload: '將重新下載到目標位置'
+    actionWillRemove: '將移除這條記錄'
+    actionWillKeep: '儲存空間未連接，保留不移除'
+    actionWillRetry: '移動後重新下載'
+    actionWillRemoveTask: '將移除任務'
+    statRedownload: '重新下載'
+    statRemoved: '已移除'
+    sectionRedownloaded: '已開始重新下載'
+    sectionRedownloadFailed: '沒能開始重新下載'
+    redownloadFailedHint: '多半是下載連結已失效（作品被刪除或設為私密），可以稍後在下載列表中重試。'
+    sectionRemoved: '已移除'
+    sectionKept: '保留（儲存空間未連接）'
+    redownload: '重新下載'
+    redownloadStarted: '已開始重新下載'
+    redownloadNotStarted: '沒能開始重新下載'
+    diagFileShortWithCandidates: '原資料夾裡有大小相同的檔案，可能被改了名'
+    cleanupMenu: '清理失效記錄…'
+    cleanupScanning: '正在檢查 ${done}/${total}'
+    cleanupTitle: '清理失效記錄'
+    cleanupNone: '檢查了 ${count} 項已完成的下載，檔案都在。'
+    statChecked: '已檢查'
+    statMissing: '找不到'
+    statKeep: '建議保留'
+    cleanupGroupGone: '檔案已不在'
+    cleanupGroupRecoverable: '可能還能找回'
+    cleanupRecoverableHint: '儲存空間未連接、沒有權限、或可能被改了名，預設不選。點開單項可查看詳情並找回。'
+    selectAll: '全選'
+    selectNone: '全不選'
+    removeSelected: '移除所選（${count}）'
+    redownloadSelected: '重新下載所選（${count}）'
+    processing: '正在處理 ${done}/${total}'
+    cleanupRemoved: '已移除 ${count} 條記錄'
+    cleanupRedownloaded: '已開始重新下載 ${count} 項'
+    tapForDetail: '查看詳情'
+    deleteRecordFailed: '刪除記錄失敗，請稍後再試'
+    sectionNotAttempted: '未處理（已停止，原樣未動）'
+    unexpectedError: '中途出錯停止：${message}。已移動的項目都是完整的。'
+  category:
+    manageTitle: 管理分類
+    label: 分類
+    uncategorized: 未分類
+    manage: 管理
+    createShortcut: 新建
+    newCategoryHint: 新分類名稱
+    createSuccess: 分類已建立
+    createFailed: 建立分類失敗
+    nameEmpty: 分類名稱不能為空
+    emptyHint: 還沒有分類，新建一個來整理你的下載。
+    moveTo: 移至分類
+    moveToWithCount: '移動 ${count} 項到…'
+    moveSuccess: '已移至「${title}」'
+    moveToUncategorizedSuccess: 已移至「未分類」
+    moveFailed: 移動失敗
+    renameTitle: 重新命名分類
+    renameHint: 輸入分類名稱
+    renameSuccess: 已重新命名
+    renameFailed: 重新命名失敗
+    deleteTitle: 刪除分類
+    deleteConfirm: '刪除分類「${title}」？該分類下的 ${count} 項內容將移到「未分類」，檔案不會被刪除。'
+    deleteSuccess: 分類已刪除
+    deleteFailed: 刪除分類失敗
+  location:
+    sectionTitle: 儲存位置
+    behaviorSection: 下載行為
+    namingSection: 檔案命名
+    advancedSection: 進階
+    advancedSubtitle: 寫入診斷等工具
+    volumeInternal: 內部儲存空間
+    volumeSdCard: SD 卡
+    volumeExternalDrive: 外接磁碟
+    appSpace: 應用程式專屬空間
+    downloadsFolder: 下載
+    askEveryTime: 每次詢問
+    askEveryTimeDesc: '每次下載時選擇儲存位置；批次下載存到 ${location}'
+    firstDownloadNotice: '已開始下載，檔案存到「${location}」，可在下載設定中更改'
+    freeSpace: '剩餘 ${size}'
+    statusWritable: 可寫入
+    statusNeedsPermission: 需要授權
+    statusFallback: 已暫時改存
+    statusLowSpace: 空間不足
+    statusChecking: 檢查中
+    grant: 授權
+    fix: 修復
+    changeLocation: 變更位置
+    openInFileManager: 在檔案管理器中開啟
+    moreActions: 更多
+    copyPath: 複製路徑
+    pathCopied: 已複製路徑
+    manualInput: 手動輸入路徑（進階）
+    restoreDefault: 還原預設
+    runDiagnostics: 執行診斷
+    restoredDefault: 已還原預設位置
+    sheetTitle: 選擇下載位置
+    chooseOtherFolder: 選擇其他資料夾…
+    chooseOtherFolderDesc: 用系統檔案選擇器挑一個
+    optionRecommendedDesc: 推薦 · 無需授權
+    optionRecommendedLegacyDesc: 推薦 · 需要儲存權限
+    optionAppPrivateDesc: 解除安裝時刪除 · 相簿看不到
+    optionRemovableDesc: 需要「所有檔案存取權」
+    optionDesktopDownloadsDesc: 推薦 · 系統的下載資料夾
+    optionAskEveryTimeDesc: 每次下載時挑一個資料夾
+    current: 目前
+    fallbackBanner: 上次下載暫時存到了應用程式空間，因為選定的資料夾暫時無法使用。
+    fallbackReasonPermission: 缺少儲存權限
+    fallbackReasonVolumeMissing: 儲存裝置沒有連接
+    fallbackReasonCannotCreate: 無法建立資料夾
+    fallbackReasonNotWritable: 資料夾無法寫入
+    fallbackDetail: '已暫時改存：${reason}'
+    errorUnresolvable: 這個位置來自雲端硬碟或其他 App，無法直接寫入。請選擇手機儲存空間或 SD 卡裡的資料夾。
+    errorNotWritable: 這個資料夾無法寫入（唯讀、受系統保護或已中斷連線），位置沒有變更。
+    errorVolumeMissing: 找不到這個儲存裝置（已移除或沒有連接），位置沒有變更。
+    permissionTitle: 需要授權
+    permissionAllFiles: 要寫到這個資料夾需開啟「所有檔案存取權」，不想開可改用「下載 › LoveIwara」。
+    permissionLegacy: 要寫到這個資料夾需要儲存權限，不想開可改用應用程式專屬空間。
+    useDownloadsInstead: 改用 下載 › LoveIwara
+    useAppSpaceInstead: 改用應用程式專屬空間
+    goToSettings: 去授權
+    permissionDenied: 沒有取得權限，位置沒有變更。
+    checking: 正在檢查這個位置…
+    confirmTitle: 改用這個位置？
+    confirmFree: '剩餘空間 ${size}'
+    confirmOutside: '有 ${count} 項已下載內容還在舊位置'
+    confirmOutsideDesc: 之後的下載會存到新位置。已經下載的內容要怎麼處理？
+    moveThem: 搬過去
+    keepThem: 保留在原處
+    decideLater: 之後再說
+    useThisLocation: 使用這個位置
+    locationChanged: 下載位置已變更
+    manualTitle: 手動輸入路徑
+    manualLabel: 資料夾路徑
+    manualHint: '例如 /storage/emulated/0/Download/LoveIwara'
+    manualSubmit: 檢查並使用
+    manualEmpty: 請輸入路徑
+    manualNotAbsolute: 請輸入完整的絕對路徑
+    fixStillFailing: 這個位置仍然無法使用，請換一個。
+    fixed: 位置已恢復正常
+  maxConcurrentDownloads: 最大同時下載數
+  maxConcurrentDownloadsDesc: '同時進行下載的任務數量（1-5）'
+  stillInDevelopment: 開發中
+  saveToAppDirectory: 儲存到應用程式目錄
+  alreadyDownloadedWithQuality: '已有相同清晰度的任務，是否繼續下載？'
+  alreadyDownloadedWithQualities: '此視頻已有${qualities}清晰度的任務，是否繼續下載？'
+  otherQualities: 其他清晰度
+  batchDownload:
+    title: 批量下載
+    downloadTaskAlreadyRunning: 任務正在運行中，請稍候
+    userCancelled: 用戶取消
+    failedToGetVideoInfo: 無法獲取影片資訊
+    failedToGetVideoSource: 無法獲取影片源
+    failedToGetGalleryInfo: 無法獲取圖庫資訊
+    galleryNoImages: 圖庫中沒有圖片
+    failedToGetSavePath: 無法獲取保存路徑
+    batchDownloadFailedWithException(exception): '批量下載失敗: ${exception}'
+    selectQuality: 選擇清晰度
+    downloading: 下載中
+    downloadResult: 下載結果
+    selectedVideosCount(count): '已選擇 ${count} 個影片'
+    selectedGalleriesCount(count): '已選擇 ${count} 個圖庫'
+    qualityNote: 如果所選清晰度不可用，將使用最佳可用清晰度
+    progress(current, total): '處理中 ${current}/${total}'
+    queued: 已入隊
+    success: 成功
+    skipped: 跳過
+    failed: 失敗
+    failureDetails: 失敗詳情
+    reasonPrivateVideo: 私人影片
+    reasonAlreadyExists: 任務已存在
+    reasonNoSource: 無下載源
+    reasonNoSavePath: 無法取得儲存路徑
+    reasonOther: 其他錯誤
+    startDownload: 開始下載
+
+downloadNotifications:
+  completedTitle: 下載完成
+  failedTitle: 下載失敗
+  completedBody: '${name} 下載成功'
+  failedBody: '${name} 下載失敗'
+  completedToast: '${name} 已下載完成'
+  failedToast: '${name} 下載失敗'
+  savedToFolder: '已儲存到 ${dir}'
+  savedAsRenamed: '已儲存為 ${name}（原位置已有同名檔案）'
+  savedToAppFolder: '已儲存到應用程式資料夾 — 無法寫入 ${target}（${reason}）'
+  viewFolder: '查看資料夾'
+  fixInSettings: '前往設定修復'
+  channelName: 下載狀態
+  channelDescription: 下載完成與失敗的通知
+  progressChannelName: '下載進度'
+  progressChannelDescription: '有下載在進行時常駐顯示，確保關閉螢幕或切到其他應用時下載不中斷'
+  ongoingTitle: '正在下載 ${count} 項'
+  ongoingQueued: '${count} 項等待中'
+
+favorite:
+  errors:
+    addFailed: 追加失敗
+    addSuccess: 追加成功
+    deleteFolderFailed: 刪除資料夾失敗
+    deleteFolderSuccess: 刪除資料夾成功
+    folderNameCannotBeEmpty: 資料夾名稱不能為空
+  add: 追加
+  addSuccess: 追加成功
+  addFailed: 追加失敗
+  remove: 刪除
+  removeSuccess: 刪除成功
+  removeFailed: 刪除失敗
+  removeConfirmation: '確定要刪除這個項目嗎？'
+  removeConfirmationSuccess: '項目已從收藏夾中刪除'
+  removeConfirmationFailed: '刪除項目失敗'
+  createFolderSuccess: '資料夾建立成功'
+  createFolderFailed: '建立資料夾失敗'
+  createFolder: 建立資料夾
+  enterFolderName: 輸入資料夾名稱
+  enterFolderNameHere: 在此輸入資料夾名稱...
+  create: 建立
+  items: 項目
+  newFolderName: 新資料夾
+  searchFolders: 搜尋資料夾...
+  searchItems: 搜尋項目...
+  createdAt: 建立時間
+  myFavorites: 我的收藏
+  deleteFolderTitle: 刪除資料夾
+  deleteFolderConfirmWithTitle: '確定要刪除 ${title} 資料夾嗎？'
+  removeItemTitle: 刪除項目
+  removeItemConfirmWithTitle: '確定要刪除 ${title} 項目嗎？'
+  removeItemSuccess: 項目已從收藏夾中刪除
+  removeItemFailed: 刪除項目失敗
+  localizeFavorite: 本機收藏
+  editFolderTitle: 編輯資料夾
+  editFolderSuccess: 資料夾更新成功
+  editFolderFailed: 資料夾更新失敗
+  searchTags: 搜尋標籤
+  noTagsInFolder: 本收藏夾內的作品還沒有標籤
+  tagFilterMatchAll: 僅顯示同時包含全部所選標籤的作品
+  clearSelectedTags: 清除已選標籤
+  selectedTagCount: "已選 ${count} 個"
+  noMatchingTags: 沒有符合的標籤
+
+translation:
+  currentService: 目前服務
+  testConnection: 測試連接
+  testConnectionSuccess: 測試連線成功
+  testConnectionFailed: 測試連線失敗
+  testConnectionFailedWithMessage: '測試連線失敗: ${message}'
+  translation: 翻譯
+  needVerification: 需要驗證
+  needVerificationContent: 請先透過連接測試才能啟用AI翻譯
+  confirm: 確定
+  disclaimer: 使用須知
+  riskWarning: 風險提示
+  dureToRisk1: '由於評論等文字為使用者生成，可能包含違反AI服務商內容政策的內容'
+  dureToRisk2: '不當內容可能導致API金鑰封禁或服務終止'
+  operationSuggestion: 操作建議
+  operationSuggestion1: '1. 使用前請嚴格審核待翻譯內容'
+  operationSuggestion2: '2. 避免翻譯涉及暴力、成人等敏感內容'
+  apiConfig: API設定
+  modifyConfigWillAutoCloseAITranslation: '修改配置將自動關閉AI翻譯，需重新測試後打開'
+  apiAddress: API地址
+  modelName: 模型名稱
+  modelNameHintText: '例如：gpt-4-turbo'
+  maxTokens: 最大Token數
+  maxTokensHintText: '例如：32000'
+  temperature: 溫度係數
+  temperatureHintText: '0.0-2.0'
+  clickTestButtonToVerifyAPIConnection: '點擊測試按鈕驗證API連接有效性'
+  requestPreview: 請求預覽
+  enableAITranslation: AI翻譯
+  enabled: 已啟用
+  disabled: 已停用
+  testing: 測試中...
+  testNow: 立即測試
+  connectionStatus: 連接狀態
+  success: 成功
+  failed: 失敗
+  information: 資訊
+  viewRawResponse: 查看原始響應
+  pleaseCheckInputParametersFormat: 請檢查輸入參數格式
+  pleaseFillInAPIAddressModelNameAndKey: 請填寫API地址、模型名稱和金鑰
+  pleaseFillInValidConfigurationParameters: 請填寫有效的配置參數
+  pleaseCompleteConnectionTest: 請完成連接測試
+  notConfigured: 未配置
+  apiEndpoint: API端點
+  configuredKey: 已配置金鑰
+  notConfiguredKey: 未配置金鑰
+  authenticationStatus: 認證狀態
+  thisFieldCannotBeEmpty: 此欄位不能為空
+  apiKey: API金鑰
+  apiKeyCannotBeEmpty: API金鑰不能為空
+  range: 範圍
+  pleaseEnterValidNumber: 請輸入有效數字
+  mustBeGreaterThan: 必須大於
+  invalidAPIResponse: 無效的API響應
+  connectionFailedForMessage: '連線失敗: ${message}'
+  aiTranslationNotEnabledHint: AI翻譯未啟用，請在設定中啟用
+  goToSettings: 前往設定
+  disableAITranslation: 停用AI翻譯
+  currentValue: 現在值
+  configureTranslationStrategy: 配置翻譯策略
+  advancedSettings: "高級設定"
+  translationPrompt: "翻譯提示詞"
+  promptHint: "請輸入翻譯提示詞,使用[TL]作為目標語言的占位符"
+  promptHelperText: "提示詞必須包含[TL]作為目標語言的占位符"
+  promptMustContainTargetLang: "提示詞必須包含[TL]占位符"
+  aiTranslationWillBeDisabled: "AI翻譯將被自動關閉"
+  aiTranslationWillBeDisabledDueToConfigChange: "由於修改了基礎配置,AI翻譯將被自動關閉"
+  aiTranslationWillBeDisabledDueToPromptChange: "由於修改了翻譯提示詞,AI翻譯將被自動關閉"
+  aiTranslationWillBeDisabledDueToParamChange: "由於修改了參數配置,AI翻譯將被自動關閉"
+  onlyOpenAIAPISupported: "目前僅支援OpenAI相容的API格式（application/json請求體格式）"
+  streamingTranslation: "流式翻譯"
+  streamingTranslationSupported: "支援流式翻譯"
+  streamingTranslationNotSupported: "不支援流式翻譯"
+  streamingTranslationDescription: "流式翻譯可以在翻譯過程中即時顯示結果，提供更好的使用者體驗"
+  baseUrlInputHelperText: "當以#結尾時，將以輸入的URL作為實際請求地址"
+  usingFullUrlWithHash: "使用完整URL（以#結尾）"
+  currentActualUrl: "目前實際URL: ${url}"
+  urlEndingWithHashTip: "URL以#結尾時，將以輸入的URL作為實際請求地址"
+  streamingTranslationWarning: "注意：此功能需要API服務支援流式傳輸，部分模型可能不支援"
+  # Translation Service Selection
+  translationService: 翻譯服務
+  translationServiceDescription: 選擇您偏好的翻譯服務
+  googleTranslation: Google 翻譯
+  googleTranslationDescription: 免費的線上翻譯服務，支援多種語言
+  aiTranslation: AI 翻譯
+  aiTranslationDescription: 基於大語言模型的智慧翻譯服務
+  deeplxTranslation: DeepLX 翻譯
+  deeplxTranslationDescription: DeepL 翻譯的開源實現，提供高品質翻譯
+  # Google Translation
+  googleTranslationFeatures: 特性
+  freeToUse: 免費使用
+  freeToUseDescription: 無需配置，開箱即用
+  fastResponse: 快速響應
+  fastResponseDescription: 翻譯速度快，延遲低
+  stableAndReliable: 穩定可靠
+  stableAndReliableDescription: 基於Google官方API
+  enabledDefaultService: 已啟用 - 預設翻譯服務
+  notEnabled: 未啟用
+  # DeepLX Translation
+  deeplxTranslationService: DeepLX 翻譯服務
+  deeplxDescription: DeepLX 是 DeepL 翻譯的開源實現，支援 Free、Pro 和 Official 三種端點模式
+  serverAddress: 伺服器地址
+  serverAddressHint: https://api.deeplx.org
+  serverAddressHelperText: DeepLX 伺服器的基礎地址
+  endpointType: 端點類型
+  freeEndpoint: Free - 免費端點，可能有頻率限制
+  proEndpoint: Pro - 需要 dl_session，更穩定
+  officialEndpoint: Official - 官方 API 格式
+  finalRequestUrl: 最終請求URL
+  apiKeyOptional: API Key (可選)
+  apiKeyOptionalHint: 用於訪問受保護的 DeepLX 服務
+  apiKeyOptionalHelperText: 某些 DeepLX 服務需要 API Key 進行身份驗證
+  dlSession: DL Session
+  dlSessionHint: Pro 模式需要的 dl_session 參數
+  dlSessionHelperText: Pro 端點必需的工作階段參數，從 DeepL Pro 帳戶獲取
+  proModeRequiresDlSession: Pro 模式需要填寫 dl_session
+  clickTestButtonToVerifyDeepLXAPI: 點擊測試按鈕驗證 DeepLX API 連接
+  enableDeepLXTranslation: 啟用 DeepLX 翻譯
+  deepLXTranslationWillBeDisabled: DeepLX翻譯將因配置更改而被停用
+  translatedResult: 翻譯結果
+  # Translation Service Messages
+  testSuccess: 測試成功
+  pleaseFillInDeepLXServerAddress: 請填寫DeepLX伺服器地址
+  invalidAPIResponseFormat: 無效的API響應格式
+  translationServiceReturnedError: 翻譯服務返回錯誤或空結果
+  connectionFailed: 連線失敗
+  # Translation Service Log Messages
+  translationFailed: 翻譯失敗
+  aiTranslationFailed: AI翻譯失敗
+  deeplxTranslationFailed: DeepLX翻譯失敗
+  aiTranslationTestFailed: AI翻譯測試失敗
+  deeplxTranslationTestFailed: DeepLX翻譯測試失敗
+  streamingTranslationTimeout: 流式翻譯超時，強制關閉資源
+  translationRequestTimeout: 翻譯請求超時
+  streamingTranslationDataTimeout: 流式翻譯接收資料超時
+  dataReceptionTimeout: 接收資料超時
+  streamDataParseError: 解析流資料時出錯
+  streamingTranslationFailed: 流式翻譯失敗
+  fallbackTranslationFailed: 降級到普通翻譯也失敗
+  translationSettings: 翻譯設定
+  enableGoogleTranslation: 啟用 Google 翻譯
+  # 現代 AI 適配
+  thinking: 思考中…
+  thoughtProcess: 思考過程
+  modelCompatibility: 模型相容性
+  modelCompatibilityDescription: 為推理模型(o1/o3、DeepSeek-R1、QwQ 等)等當代模型適配請求參數
+  reasoningModel: 推理模型
+  reasoningModelDescription: 適用於 o1/o3、DeepSeek-R1、QwQ 等：將提示詞併入使用者訊息、不下發 temperature、改用 max_completion_tokens
+  useMaxCompletionTokens: 使用 max_completion_tokens
+  useMaxCompletionTokensDescription: 新版 OpenAI 端點已棄用 max_tokens，需改用 max_completion_tokens
+  sendTemperature: 下發 temperature
+  sendTemperatureDescription: 對於拒絕 temperature 參數的模型(多數推理模型)請關閉
+  showReasoningProcess: 顯示思考過程
+  showReasoningProcessDescription: 在翻譯彈窗中以可折疊形式展示推理模型的思考過程
+  provider: 服務商
+  providerOpenAI: OpenAI（及相容端點）
+  providerAnthropic: Anthropic（Claude）
+  providerGoogle: Google（Gemini）
+  multiProviderHint: "透過 dartantic_ai SDK 支援 OpenAI（及一切 OpenAI 相容端點）、Anthropic 與 Google"
+  baseUrlOptionalHelperText: "可選。留空使用該服務商預設端點；OpenAI 相容端點/中轉請填寫"
+  defaultEndpoint: 預設端點
+  providerPreset: 服務商預設
+  selectProviderPreset: 選擇預設
+  presetCustom: 自訂
+  presetApplied: '已套用預設：${name}'
+  presetNames:
+    openai: OpenAI (GPT-4o / GPT-4.1)
+    openaiReasoning: OpenAI 推理 (o1 / o3 / o4)
+    anthropic: Anthropic Claude
+    anthropicReasoning: Anthropic Claude 推理 (extended thinking)
+    gemini: Google Gemini (原生)
+    geminiReasoning: Google Gemini 推理 (thinking)
+    deepseek: DeepSeek (deepseek-chat)
+    deepseekReasoner: DeepSeek 推理 (deepseek-reasoner / R1)
+    siliconflow: SiliconFlow 矽基流動
+    zhipu: 智譜 GLM
+  fetchModelList: 取得模型清單
+  fetchingModels: 取得中…
+  selectModel: 選擇模型
+  searchModel: 搜尋模型
+  noModelsFound: 未找到模型
+
+# 媒體播放器元件
+mediaPlayer:
+  # 影片播放器元件
+  videoPlayerError: "影片播放器錯誤"
+  videoLoadFailed: "影片載入失敗"
+  videoCodecNotSupported: "影片編解碼器不支援"
+  networkConnectionIssue: "網路連線問題"
+  insufficientPermission: "權限不足"
+  unsupportedVideoFormat: "不支援的影片格式"
+  retry: "重試"
+  externalPlayer: "外部播放器"
+  detailedErrorInfo: "詳細錯誤資訊"
+  format: "格式"
+  suggestion: "建議"
+  androidWebmCompatibilityIssue: "Android裝置對WEBM格式支援有限，建議使用外部播放器或下載支援WEBM的播放器應用"
+  currentDeviceCodecNotSupported: "目前裝置不支援此影片格式的編解碼器"
+  checkNetworkConnection: "請檢查網路連線後重試"
+  appMayLackMediaPermission: "應用可能缺少必要的媒體播放權限"
+  tryOtherVideoPlayer: "請嘗試使用其他影片播放器"
+  unrecognizedVideoFormat: "無法識別的影片檔案"
+  unrecognizedVideoFormatSuggestion: "可能是連結已失效，或回傳的根本不是影片。請重試，或用其他應用程式開啟。"
+  accessDenied: "伺服器拒絕了這次存取（403）"
+  accessDeniedSuggestion: "播放連結多半已經過期。點「重試」重新取一次，或用其他應用程式開啟。"
+  mute: "靜音"
+  unmute: "取消靜音"
+  video: "影片"
+  # CDN 伺服器選擇
+  serverSelector: CDN 伺服器選擇
+  serverSelectorDescription: 選擇延遲最低的伺服器以獲得最佳播放體驗
+  retestSpeed: 重新測速
+  waitingForSpeedTest: 等待測速
+  testingSpeed: 測速中...
+  testFailed: 測速失敗
+  loadingServerList: 正在加載伺服器列表...
+  noAvailableServers: 暫無可用伺服器
+  refreshServerList: 刷新伺服器列表
+  cannotGetSource: 無法獲取當前播放源
+  switchedToServer: "已切換到伺服器: ${serverName}"
+  serverCount: "共 ${count} 個伺服器"
+  statusCode: "狀態碼: ${code}"
+  connectionFailed: 連接失敗
+  connectionTimeout: 連接超時
+  networkError: 網絡錯誤
+  sslError: SSL證書錯誤
+  testCompleted: 測速完成
+  # 本地影片播放
+  local: "本地"
+  unknown: "未知"
+  localVideoPathEmpty: "本地影片路徑為空"
+  localVideoFileNotExists: "本地影片檔案不存在: ${path}"
+  unableToPlayLocalVideo: "無法播放本地影片: ${error}"
+  unableToPlayNasVideo: "無法播放 NAS 上的影片：${error}"
+  # 檔案拖放
+  dropVideoFileHere: "拖放影片檔案至此處播放"
+  supportedFormats: "支援格式: MP4, MKV, AVI, MOV, WEBM 等"
+  noSupportedVideoFile: "未找到支援的影片檔案"
+
+  # 圖片元件
+  imageLoadFailed: "圖片載入失敗"
+  unsupportedImageFormat: "不支援的圖片格式"
+  tryOtherViewer: "請嘗試使用其他檢視器"
+
+  # 執行期自訂提示
+  retryingOpenVideoLink: "影片連結開啟失敗，重試中"
+  decoderOpenFailedWithSuggestion: "無法載入解碼器: ${event}，可在播放器設定切換為軟解，並重新進入頁面嘗試"
+  videoLoadErrorWithDetail: "影片載入錯誤: ${event}"
+  playbackFailureDiagnosticsHint: "多次播放失敗，建議前往 設定 > 診斷與回饋 匯出日誌回報"
+  openSettingsAction: "查看"
+
+  # 播放器提示列與問題清單
+  notice:
+    semanticsPrefix: "播放提示：${message}"
+    networkUnstable: "請檢查網路，播放可能卡頓"
+    audioTrackUnavailable: "無法播放聲音，畫面繼續播放"
+    hardwareDecodeFellBack: "已切換為軟體解碼，可能更耗電"
+    videoDecodeProblem: "可嘗試切換畫質，畫面可能破圖"
+    repeatedPlaybackProblems: "匯出日誌回報：播放多次出錯"
+    issuesSheetTitle: "播放問題"
+    issueOccurrences: "出現 ${count} 次"
+    issueAtPosition: "位於 ${position}"
+    noIssuesRecorded: "暫無問題記錄"
+    exportLogsAction: "匯出日誌"
+
+diagnostics:
+  infoSectionTitle: "診斷資訊"
+  appVersionLabel: "應用版本"
+  memoryUsage: "記憶體使用量: ${memMB}MB"
+  deviceInfoUnavailable: "無法取得裝置資訊"
+  secureStorageLabel: "安全儲存"
+  secureStorageHealthy: "可用"
+  secureStorageRecovered: "已自癒重置（歷史資料已清除）"
+  secureStorageUnavailable: "不可用（登入狀態使用降級加密保存）"
+  secureStoragePlatformOptOut: "依平台策略使用本機加密（macOS 不使用系統鑰匙圈）"
+  secureStorageDualWrite: "（雙寫保護已啟用）"
+  schemaHealthLabel: "資料庫結構"
+  schemaHealthOk: "正常"
+  schemaHealthRepairedNow: "本次啟動被安全網補建（遷移未生效）"
+  schemaHealthRepairedBefore: "曾被安全網補建"
+  logPolicySectionTitle: "日誌策略"
+  configServiceUnavailable: "設定服務未初始化，無法調整日誌策略"
+  enableLoggingTitle: "啟用日誌記錄"
+  enableLoggingSubtitle: "關閉後將停止新增日誌記錄"
+  enableLogPersistenceTitle: "啟用日誌持久化"
+  enableLogPersistenceSubtitle: "關閉後僅保留記憶體日誌，不再寫入磁碟"
+  minLogLevelTitle: "最小記錄層級"
+  minLogLevelSubtitle: "低於此層級的日誌將被過濾"
+  maxFileSizeTitle: "單檔大小上限"
+  maxFileSizeSubtitle: "達到門檻後執行輪轉"
+  rotatedFileCountTitle: "主日誌輪轉檔案數"
+  rotatedFileCountSubtitle: "包含目前檔案之外的保留份數"
+  hangFileSizeTitle: "卡頓日誌大小上限"
+  hangFileSizeSubtitle: "控制 hang_events 檔案成長"
+  hangRotatedFileCountTitle: "卡頓日誌輪轉檔案數"
+  hangRotatedFileCountSubtitle: "控制 hang_events 歷史保留份數"
+  healthSectionTitle: "日誌健康"
+  refreshMetrics: "重新整理指標"
+  toolsSectionTitle: "工具"
+  privacyNotice: "日誌可能包含帳號、請求參數等敏感資訊。請勿直接公開附加到 Issue，建議檢查後透過郵件傳送。"
+  exportLogsTitle: "匯出日誌"
+  exportLogsSubtitle: "匯出後請先檢查隱私，再傳送給開發者"
+  viewLogsTitle: "查看日誌"
+  viewLogsSubtitle: "即時查看應用執行日誌"
+  copySupportEmailTitle: "複製日誌信箱"
+  reportIssueTitle: "回報問題"
+  reportIssueSubtitle: "在 GitHub 提供重現步驟（請勿附完整日誌）"
+  healthSummaryUnavailable: "暫無日誌健康資料"
+  healthMetricsUnavailable: "尚未採集到健康指標"
+  healthNoRiskIndicators: "目前未發現風險指標"
+  healthAlert:
+    flushFailureTitle: "寫入失敗"
+    sinkDegradedTitle: "日誌寫入已降級"
+    sinkDegradedDetail: "檔案 sink 處於 degraded 狀態"
+    queueBacklogTitle: "寫入佇列積壓"
+    queueBacklogDetail: "queueDepth=${queueDepth} (門檻=${threshold}, 可能增加記憶體占用)"
+    highFlushLatencyTitle: "落盤延遲偏高"
+    droppedTooManyTitle: "日誌丟棄較多"
+    droppedTooManyDetail: "droppedCount=${droppedCount} (門檻=${threshold})"
+    rateLimitedTitle: "觸發限流"
+    exportFailedTitle: "日誌匯出失敗"
+    fileNearLimitTitle: "日誌檔案接近上限"
+    fileNearLimitDetail: "currentFileUsage=${usagePercent}% (IO 輪轉壓力增加)"
+  toast:
+    logServiceNotInitialized: "日誌服務未初始化"
+    exportSuccess: "日誌已匯出，請檢查隱私後再透過郵件傳送"
+    exportFailed: "匯出失敗: ${error}"
+    supportEmailCopied: "信箱已複製，請貼到郵件客戶端並附上日誌"
+  shareSubject: "LoveIwara 診斷日誌（含隱私資訊，請謹慎分享）"
+
+logViewer:
+  title: "日誌檢視器"
+  searchHint: "搜尋日誌..."
+  emptyState: "暫無日誌"
+  copiedToClipboard: "已複製到剪貼簿"
+
+crashRecoveryDialog:
+  title: "應用異常退出"
+  description: "我們偵測到應用上次異常退出。請依提示匯出診斷日誌並郵件傳送給開發者，幫助我們修復問題。"
+  previousVersion: "上次版本: ${version}"
+  previousStart: "上次啟動: ${time}"
+  lastException: "最後異常: ${message}"
+  lastHangRecovered: "上次偵測到介面卡頓，已自動恢復"
+  lastHangStalled: "上次偵測到介面可能假死，持續約 ${stalledMs}ms"
+  exportGuide: "請前往 設定 > 診斷與回饋 > 匯出日誌。"
+  privacyHint: "日誌可能包含隱私資訊，請先檢查後再透過郵件傳送至："
+  issueWarning: "請勿將完整日誌直接公開附加在 Issue 中"
+  acknowledge: "我知道了"
+  supportEmailCopied: "信箱已複製"
+
+linkInputDialog:
+  title: "輸入連結"
+  supportedLinksHint: "支援智慧識別多個${webName}連結，並快速跳轉到應用內對應頁面(連結與其他文字之間用空格隔開)"
+  inputHint: "請輸入${webName}連結"
+  validatorEmptyLink: "請輸入連結"
+  validatorNoIwaraLink: "未檢測到有效的${webName}連結"
+  multipleLinksDetected: "檢測到多個連結，請選擇一個："
+  notIwaraLink: "不是有效的${webName}連結"
+  linkParseError: "連結解析出錯: ${error}"
+  unsupportedLinkDialogTitle: "不支援的連結"
+  unsupportedLinkDialogContent: "該連結類型目前應用無法直接打開，需要使用外部瀏覽器訪問。\n\n是否使用瀏覽器打開此連結？"
+  openInBrowser: "用瀏覽器打開"
+  confirmOpenBrowserDialogTitle: "確認打開瀏覽器"
+  confirmOpenBrowserDialogContent: "即將使用外部瀏覽器打開以下連結："
+  confirmContinueBrowserOpen: "確定要繼續嗎？"
+  browserOpenFailed: "無法打開連結"
+  unsupportedLink: "不支援的連結"
+  cancel: "取消"
+  confirm: "用瀏覽器打開"
+
+
+log:
+  logManagement: 日誌管理
+  enableLogPersistence: 持久化日誌
+  enableLogPersistenceDesc: 將日誌儲存到資料庫以便於分析問題
+  logDatabaseSizeLimit: 日誌資料庫大小上限
+  logDatabaseSizeLimitDesc: '目前: ${size}'
+  exportCurrentLogs: 匯出目前日誌
+  exportCurrentLogsDesc: 匯出當天應用日誌以幫助開發者診斷問題
+  exportHistoryLogs: 匯出歷史日誌
+  exportHistoryLogsDesc: 匯出指定日期範圍內的日誌
+  exportMergedLogs: 匯出合併日誌
+  exportMergedLogsDesc: 匯出指定日期範圍內的合併日誌
+  showLogStats: 顯示日誌統計資訊
+  logExportSuccess: 日誌匯出成功
+  logExportFailed: '日誌匯出失敗: ${error}'
+  showLogStatsDesc: 查看各種類型日誌的統計資料
+  logExtractFailed: '獲取日誌統計失敗: ${error}'
+  clearAllLogs: 清理所有日誌
+  clearAllLogsDesc: 清理所有日誌資料
+  confirmClearAllLogs: 確認清理
+  confirmClearAllLogsDesc: 確定要清理所有日誌資料嗎？此操作不可復原。
+  clearAllLogsSuccess: 日誌清理成功
+  clearAllLogsFailed: '清理日誌失敗: ${error}'
+  unableToGetLogSizeInfo: 無法獲取日誌大小資訊
+  currentLogSize: '目前日誌大小:'
+  logCount: '日誌數量:'
+  logCountUnit: '條'
+  logSizeLimit: '大小上限:'
+  usageRate: '使用率:'
+  exceedLimit: '超出限制'
+  remaining: '剩餘'
+  currentLogSizeExceededPleaseCleanOldLogsOrIncreaseLogSizeLimit: '日誌空間已超出限制，建議立即清理舊日誌或增加空間限制'
+  currentLogSizeAlmostExceededPleaseCleanOldLogs: '日誌空間即將用盡，建議清理舊日誌'
+  cleaningOldLogs: '正在自動清理舊日誌...'
+  logCleaningCompleted: '日誌清理完成'
+  logCleaningProcessMayNotBeCompleted: '日誌清理過程可能未完成'
+  cleanExceededLogs: '清理超出限制的日誌'
+  noLogsToExport: '沒有可匯出的日誌資料'
+  exportingLogs: '正在匯出日誌...'
+  noHistoryLogsToExport: '尚無可匯出的歷史日誌，請先使用應用一段時間再嘗試'
+  selectLogDate: '選擇日誌日期'
+  today: '今天'
+  selectMergeRange: '選擇合併範圍'
+  selectMergeRangeHint: '請選擇要合併的日誌時間範圍'
+  selectMergeRangeDays: '最近 ${days} 天'
+  logStats: '日誌統計資訊'
+  todayLogs: '今日日誌: ${count} 條'
+  recent7DaysLogs: '最近7天: ${count} 條'
+  totalLogs: '總計日誌: ${count} 條'
+  setLogDatabaseSizeLimit: '設定日誌資料庫大小上限'
+  currentLogSizeWithSize: '目前日誌大小: ${size}'
+  warning: '警告'
+  newSizeLimit: '新的大小限制: ${size}'
+  confirmToContinue: '確定要繼續嗎？'
+  logSizeLimitSetSuccess: '日誌大小上限已設定為 ${size}'
+
+emoji:
+  recentlyUsed: '最近使用'
+  insertedCount: '已插入 ${count} 個'
+  name: 表情
+  size: 大小
+  small: 小
+  medium: 中
+  large: 大
+  extraLarge: 超大
+  copyEmojiLinkSuccess: '表情包連結已複製'
+  preview: 表情包預覽
+  library: 表情包庫
+  noEmojis: 暫無表情包
+  clickToAddEmojis: 點擊右上角按鈕添加表情包
+  addEmojis: 添加表情包
+  imagePreview: 圖片預覽
+  imageLoadFailed: 圖片載入失敗
+  loading: 載入中...
+  delete: 刪除
+  close: 關閉
+  deleteImage: 刪除圖片
+  confirmDeleteImage: 確定要刪除這張圖片嗎？
+  cancel: 取消
+  batchDelete: 批次刪除
+  confirmBatchDelete: '確定要刪除選中的${count}張圖片嗎？此操作不可復原。'
+  deleteSuccess: 成功刪除
+  addImage: 添加圖片
+  addImageByUrl: 透過URL添加
+  addImageUrl: 添加圖片URL
+  imageUrl: 圖片URL
+  enterImageUrl: 請輸入圖片URL
+  add: 添加
+  batchImport: 批次匯入
+  enterJsonUrlArray: "請輸入JSON格式的URL陣列:"
+  formatExample: '格式範例:\n["url1", "url2", "url3"]'
+  pasteJsonUrlArray: 請貼上JSON格式的URL陣列
+  import: 匯入
+  importSuccess: '成功匯入${count}張圖片'
+  jsonFormatError: JSON格式錯誤，請檢查輸入
+  createGroup: 建立表情包分組
+  groupName: 分組名稱
+  enterGroupName: 請輸入分組名稱
+  create: 建立
+  editGroupName: 編輯分組名稱
+  save: 儲存
+  deleteGroup: 刪除分組
+  confirmDeleteGroup: 確定要刪除這個表情包分組嗎？分組內的所有圖片也會被刪除。
+  imageCount: '${count}張圖片'
+  selectEmoji: 選擇表情包
+  noEmojisInGroup: 該分組暫無表情包
+  goToSettingsToAddEmojis: 前往設定添加表情包
+  emojiManagement: 表情包管理
+  manageEmojiGroupsAndImages: 管理表情包分組和圖片
+  uploadLocalImages: 上傳本機圖片
+  uploadingImages: 正在上傳圖片
+  uploadingImagesProgress: '正在上傳 ${count} 張圖片，請稍候...'
+  doNotCloseDialog: 請不要關閉此對話框
+  uploadSuccess: '成功上傳 ${count} 張圖片'
+  uploadFailed: '失敗 ${count} 張'
+  uploadFailedMessage: 圖片上傳失敗，請檢查網路連接或檔案格式
+  uploadErrorMessage: '上傳過程中發生錯誤: ${error}'
+
+# 顯示設定
+displaySettings:
+  title: 顯示設定
+  layoutSettings: 版面配置設定
+  layoutSettingsDesc: 自訂欄數和斷點配置
+  gridLayout: 網格版面配置
+  navigationOrderSettings: 導航排序設定
+  customNavigationOrder: 自訂導航順序
+  customNavigationOrderDesc: 調整底部導航欄和側邊欄中頁面的顯示順序
+  mediaCardSettings: '媒體卡片'
+  followingMarkTitle: '標記已關注的作者'
+  followingMarkDesc: '關注的人頭像右下角帶一枚勾勾，特別關注是星星；訂閱頁只顯示星星，作者頁不標作者本人'
+
+# 版面配置設定
+layoutSettings:
+  title: 版面配置設定
+  descriptionTitle: 版面配置說明
+  descriptionContent: 這裡的配置將決定影片、圖庫列表頁面中顯示的欄數。您可以選擇自動模式讓系統根據螢幕寬度自動調整，或選擇手動模式固定欄數。
+  layoutMode: 版面配置模式
+  reset: 重設
+  autoMode: 自動模式
+  autoModeDesc: 根據螢幕寬度自動調整
+  manualMode: 手動模式
+  manualModeDesc: 使用固定欄數
+  manualSettings: 手動設定
+  fixedColumns: 固定欄數
+  columns: 欄
+  breakpointConfig: 斷點配置
+  add: 新增
+  defaultColumns: 預設欄數
+  defaultColumnsDesc: 大螢幕預設顯示
+  previewEffect: 預覽效果
+  screenWidth: 螢幕寬度
+  addBreakpoint: 新增斷點
+  editBreakpoint: 編輯斷點
+  deleteBreakpoint: 刪除斷點
+  screenWidthLabel: 螢幕寬度
+  screenWidthHint: 600
+  columnsLabel: 欄數
+  columnsHint: 3
+  enterWidth: 請輸入寬度
+  enterValidWidth: 請輸入有效寬度
+  widthCannotExceed9999: 寬度不能超過9999
+  breakpointAlreadyExists: 斷點已存在
+  enterColumns: 請輸入欄數
+  enterValidColumns: 請輸入有效欄數
+  columnsCannotExceed12: 欄數不能超過12
+  breakpointConflict: 斷點已存在
+  confirmResetLayoutSettings: 重設版面配置設定
+  confirmResetLayoutSettingsDesc: 確定要重設所有版面配置設定到預設值嗎？\n\n將復原為：\n• 自動模式\n• 預設斷點配置
+  resetToDefaults: 重設為預設值
+  confirmDeleteBreakpoint: 刪除斷點
+  confirmDeleteBreakpointDesc: 確定要刪除 ${width}px 斷點嗎？
+  noCustomBreakpoints: 暫無自訂斷點，使用預設欄數
+  breakpointRange: 斷點區間
+  breakpointRangeDesc: '${range}px'
+  breakpointRangeDescFirst: '≤${width}px'
+  breakpointRangeDescMiddle: '${start}-${end}px'
+  edit: 編輯
+  delete: 刪除
+  cancel: 取消
+  save: 儲存
+
+# 導航排序設定
+bottomNav:
+  # ⛔ 底欄/側欄專用的**短**標籤，不要複用 common.* ——那些字樣全站到處在用，
+  # 改一處會波及無關頁面。這裡只服務導航欄那一格的寬度上限（見
+  # glass_floating_tab_bar.dart 的 _labelMaxWidth / _BarMetrics）：
+  # 320dp 螢幕 5 格時每格標籤只有約 35.6dp，上限是 3 個漢字 / 6 個拉丁字元。
+  video: 影片
+  gallery: 圖庫
+  subscription: 訂閱
+  community: 社區
+  localMedia: 本機
+
+navigationOrderSettings:
+  title: 導航排序設定
+  customNavigationOrder: 自訂導航順序
+  customNavigationOrderDesc: 拖曳調整底部導航欄和側邊欄中各個頁面的顯示順序
+  restartRequired: 需重啟應用生效
+  navigationItemSorting: 導航項目排序
+  done: 完成
+  edit: 編輯
+  reset: 重設
+  previewEffect: 預覽效果
+  bottomNavigationPreview: "底部導航欄預覽："
+  sidebarPreview: "側邊欄預覽："
+  confirmResetNavigationOrder: 確認重設導航順序
+  confirmResetNavigationOrderDesc: 確定要將導航順序重設為預設設定嗎？
+  cancel: 取消
+  show: 顯示
+  hide: 隱藏
+  hidden: 已隱藏
+  hideHint: 點擊眼睛圖示可顯示或隱藏社區和本機檔案
+  # 導航項目描述
+  videoDescription: 瀏覽熱門影片內容
+  galleryDescription: 瀏覽圖片和畫廊
+  subscriptionDescription: 查看追蹤使用者的最新內容
+  forumDescription: 參與社群討論
+
+  newsDescription: 瀏覽官方新聞、文章與公告廣播
+  communityDescription: 論壇討論與官方新聞、文章、公告廣播
+  localMediaDescription: 瀏覽這台裝置上的影片與圖片
+
+news:
+  title: 新聞
+  newsUpdates: 最新動態
+  articles: 文章
+  broadcast: 廣播
+  openInBrowser: 在瀏覽器中開啟
+
+# 搜尋過濾器配置
+searchFilter:
+  # 過濾器構建器元件
+  selectField: "選擇欄位"
+  add: "新增"
+  clear: "清空"
+  clearAll: "清空全部"
+  generatedQuery: "產生的查詢"
+  copyToClipboard: "複製到剪貼簿"
+  copied: "已複製"
+  filterCount: "${count} 個過濾器"
+
+  # 過濾器按鈕元件
+  filterSettings: "篩選項設定"
+
+  # 過濾器行元件
+  field: "欄位"
+  operator: "運算子"
+  language: "語言"
+  value: "值"
+  dateRange: "日期範圍"
+  numberRange: "數值範圍"
+  from: "從"
+  to: "到"
+  date: "日期"
+  number: "數值"
+  boolean: "布林值"
+  tags: "標籤"
+  select: "選擇"
+  clickToSelectDate: "點擊選擇日期"
+  pleaseEnterValidNumber: "請輸入有效的數值"
+  pleaseEnterValidDate: "請輸入有效的日期格式 (YYYY-MM-DD)"
+  startValueMustBeLessThanEndValue: "起始值必須小於結束值"
+  startDateMustBeBeforeEndDate: "起始日期必須早於結束日期"
+  pleaseFillStartValue: "請填寫起始值"
+  pleaseFillEndValue: "請填寫結束值"
+  rangeValueFormatError: "範圍值格式錯誤"
+
+  # 過濾器運算子
+  contains: "包含"
+  equals: "等於"
+  notEquals: "不等於"
+  greaterThan: ">"
+  greaterEqual: ">="
+  lessThan: "<"
+  lessEqual: "<="
+  range: "範圍"
+  in: "包含任意一項"
+  notIn: "不包含任意一項"
+
+  # 過濾器欄位類型
+  username: "使用者名稱"
+  nickname: "暱稱"
+  registrationDate: "註冊日期"
+  description: "描述"
+  title: "標題"
+  body: "內容"
+  author: "作者"
+  publishDate: "發布日期"
+  private: "私密"
+  duration: "時長(秒)"
+  likes: "讚數"
+  views: "觀看數"
+  comments: "評論數"
+  rating: "評級"
+  imageCount: "圖片數量"
+  videoCount: "影片數量"
+  createDate: "建立日期"
+  content: "內容"
+
+  # 評級選項
+  all: "全部的"
+  adult: "成人的"
+  general: "大眾的"
+
+  # 布林值
+  yes: "是"
+  no: "否"
+
+  # 內容類型
+  users: "使用者"
+  videos: "影片"
+  images: "圖片"
+  posts: "貼文"
+  forumThreads: "論壇主題"
+  forumPosts: "論壇貼文"
+  playlists: "播放清單"
+
+  # 通用搜尋的排序類型
+  sortTypes:
+    relevance: "相關性"
+    latest: "最新"
+    views: "觀看次數"
+    likes: "按讚數"
+  # 篩選抽屜
+  drawerSubtitle: "變更即時生效"
+
+# 標籤選擇器元件
+tagSelector:
+  selectTags: "選擇標籤"
+  clickToSelectTags: "點擊選擇標籤"
+  addTag: "新增標籤"
+  removeTag: "移除標籤"
+  deleteTag: "刪除標籤"
+  usageInstructions: "需先新增標籤，然後再從已有的標籤中點擊選中"
+  usageInstructionsTooltip: "使用說明"
+  addTagTooltip: "新增標籤"
+  removeTagTooltip: "刪除標籤"
+  cancelSelection: "取消選擇"
+  selectAll: "全選"
+  cancelSelectAll: "取消全選"
+  delete: "刪除"
+
+# Anime4K 設定
+anime4k:
+  realTimeVideoUpscalingAndDenoising: "Anime4K 即時影片上採樣和降噪，提升動畫影片品質"
+  settings: "Anime4K 設定"
+  preset: "Anime4K 預設"
+  disable: "關閉 Anime4K"
+  disableDescription: "停用影片增強效果"
+  highQualityPresets: "高品質預設"
+  fastPresets: "快速預設"
+  litePresets: "輕量級預設"
+  moreLitePresets: "更多輕量級預設"
+  customPresets: "自訂預設"
+  presetGroups:
+    highQuality: "高品質"
+    fast: "快速"
+    lite: "輕量級"
+    moreLite: "更多輕量級"
+    custom: "自訂"
+  presetDescriptions:
+    mode_a_hq: "適用於大多數1080p動漫，特別是處理模糊、重採樣和壓縮瑕疵。提供最高的感知品質。"
+    mode_b_hq: "適用於輕微模糊或因縮放產生的振鈴效應的動漫。可以有效減少振鈴和鋸齒。"
+    mode_c_hq: "適用於幾乎沒有瑕疵的高品質片源（如原生1080p的動畫電影或桌布）。降噪並提供最高的PSNR。"
+    mode_a_a_hq: "Mode A的強化版，提供極致的感知品質，能重建幾乎所有退化的線條。可能產生過度銳化或振鈴。"
+    mode_b_b_hq: "Mode B的強化版，提供更高的感知品質，進一步最佳化線條和減少瑕疵。"
+    mode_c_a_hq: "Mode C的感知品質增強版，在保持高PSNR的同時嘗試重建一些線條細節。"
+    mode_a_fast: "Mode A的快速版本，平衡了品質與性能，適用於大多數1080p動漫。"
+    mode_b_fast: "Mode B的快速版本，用於處理輕微瑕疵和振鈴，性能開銷較低。"
+    mode_c_fast: "Mode C的快速版本，適用於高品質片源的快速降噪和放大。"
+    mode_a_a_fast: "Mode A+A的快速版本，在性能有限的裝置上追求更高的感知品質。"
+    mode_b_b_fast: "Mode B+B的快速版本，為性能有限的裝置提供增強的線條修復和瑕疵處理。"
+    mode_c_a_fast: "Mode C+A的快速版本，在快速處理高品質片源的同時，進行輕度的線條修復。"
+    upscale_only_s: "僅使用最快的CNN模型進行x2放大，無修復和降噪，性能開銷最低。"
+    upscale_deblur_fast: "使用快速的非CNN演算法進行放大和去模糊，效果優於傳統演算法，性能開銷很低。"
+    restore_s_only: "僅使用最快的CNN模型修復畫面瑕疵，不進行放大。適用於原生解析度播放，但希望改善畫質的情況。"
+    denoise_bilateral_fast: "使用傳統的雙邊濾波器進行降噪，速度極快，適用於處理輕微噪點。"
+    upscale_non_cnn: "使用快速的傳統演算法進行放大，性能開銷極低，效果優於播放器內建演算法。"
+    mode_a_fast_darken: "Mode A (Fast) + 線條加深，在快速模式A的基礎上增加線條加深效果，使線條更突出，風格化處理。"
+    mode_a_hq_thin: "Mode A (HQ) + 線條細化，在高品質模式A的基礎上增加線條細化效果，讓畫面看起來更精緻。"
+  presetNames:
+    mode_a_hq: "Mode A (HQ)"
+    mode_b_hq: "Mode B (HQ)"
+    mode_c_hq: "Mode C (HQ)"
+    mode_a_a_hq: "Mode A+A (HQ)"
+    mode_b_b_hq: "Mode B+B (HQ)"
+    mode_c_a_hq: "Mode C+A (HQ)"
+    mode_a_fast: "Mode A (Fast)"
+    mode_b_fast: "Mode B (Fast)"
+    mode_c_fast: "Mode C (Fast)"
+    mode_a_a_fast: "Mode A+A (Fast)"
+    mode_b_b_fast: "Mode B+B (Fast)"
+    mode_c_a_fast: "Mode C+A (Fast)"
+    upscale_only_s: "CNN放大 (超快)"
+    upscale_deblur_fast: "放大 & 去模糊 (快速)"
+    restore_s_only: "修復 (超快)"
+    denoise_bilateral_fast: "雙邊降噪 (極快)"
+    upscale_non_cnn: "非CNN放大 (極快)"
+    mode_a_fast_darken: "Mode A (Fast) + 線條加深"
+    mode_a_hq_thin: "Mode A (HQ) + 線條細化"
+  performanceTip: "💡 提示：根據裝置性能選擇合適的預設，低端裝置建議選擇輕量級預設。"
+  compatibilityTip: "⚠️ 部分行動裝置 GPU（如麒麟 980 / Mali-G76）無法渲染任何自訂著色器。若開啟後出現「有聲音但畫面全黑」，請在此關閉 Anime4K。"
+  autoDisabledOnRenderFailure: "目前裝置 GPU 無法渲染 Anime4K 著色器，已自動關閉。"
+
+siteMode:
+  title: 站點模式
+  mainSite: 主站
+  aiSite: AI站
+  drawerSubtitle: '目前 ${currentSite} · 點擊切換到 ${nextSite}'
+  dialogTitle: 切換站點模式
+  dialogDescription: 切換後會重新整理整個應用，並重設先前已載入的清單與頁面狀態。
+  chooseLinkTargetTitle: 選擇連結目標站點
+  chooseLinkTargetDescription: 此連結未包含網域，請選擇要前往主站還是 AI 站。
+  chooseLinkTargetHint: 進入後，此頁面及其後續詳情請求會沿用你選擇的站點。
+  alreadyUsing: 目前已是此站點模式。
+  openInSite: '開啟到 ${site}'
+  confirmUsing: '確認後，後續請求將統一使用 ${site} 模式。'
+  switched: '已切換到 ${site}，應用已重新整理。'
+savedSearchConfig:
+  title: 已儲存篩選
+  empty: 還沒有儲存的篩選設定
+  saveTooltip: 儲存目前篩選
+  namePromptTitle: 儲存篩選設定
+  nameLabel: 名稱
+  nameHint: 請輸入名稱
+  saveSuccess: 已儲存篩選設定
+  deleteSuccess: 已刪除篩選設定
+  addCurrent: 儲存目前篩選
+  reorderHint: 長按拖曳可調整順序
+  rename: 重新命名
+  unnamed: 未命名
+  noConditions: 全部內容（無篩選）
+  tagsCount: '${count} 個標籤'
+savedSearch:
+  title: 已儲存搜尋
+  empty: 還沒有儲存的搜尋
+  saveTooltip: 儲存目前搜尋
+  namePromptTitle: 儲存搜尋
+  nameLabel: 名稱
+  nameHint: 請輸入名稱
+  saveSuccess: 已儲存搜尋
+  deleteSuccess: 已刪除搜尋
+  addCurrent: 儲存目前搜尋
+  reorderHint: 長按拖曳可調整順序
+  rename: 重新命名
+  noKeyword: （無關鍵字）
+  filtersCount: '${count} 個篩選'
+
+defaultBlacklistReminder:
+  title: 偵測到網站預設標籤黑名單
+  content: 你的帳號目前仍在使用網站為每個新使用者自動設定的預設標籤黑名單。是否前往黑名單管理頁查看並調整？
+  goManage: 去管理
+  dismiss: 暫不處理
+
+# 「隐藏敏感内容」开关（账号设置，与标签黑名单无关）
+hideSensitiveReminder:
+  contentFilter: "內容過濾"
+  desc: "開啟後，所有帶敏感標籤的影片和圖片都不會出現在搜尋和列表裡。這和標籤黑名單無關：即使黑名單裡沒有這些標籤，也照樣看不到。與 iwara 網站的帳號設定同步。"
+  blacklistHint: "只隱藏你自己加進去的標籤"
+  turnedOff: "已關閉「隱藏敏感內容」，重新整理列表後生效"
+  turnedOn: "已開啟「隱藏敏感內容」"
+  updateFailed: "更新「隱藏敏感內容」失敗：${error}"
+  reminderTitle: "「隱藏敏感內容」是開著的"
+  reminderContent: "你的 iwara 帳號開著「隱藏敏感內容」，它會把所有帶敏感標籤的影片和圖片從搜尋和列表裡整個藏起來。這和標籤黑名單是兩回事：就算黑名單裡沒有這些標籤，開著它也照樣搜不到、看不到。\n\n只提醒這一次，之後可以在標籤黑名單頁或個人資料頁隨時開關。"
+  keepOn: "保持開啟"
+  goSettings: "前往設定"
+  turnOff: "關閉它"
+
+# 色覺輔助（色盲濾鏡）
+colorVisionAssist:
+  title: "色覺輔助"
+  description: "為色覺障礙使用者矯正影片畫面色彩，可與 Anime4K 同時開啟"
+  galleryDescription: "為色覺障礙使用者矯正圖庫圖片色彩（與播放器開關相互獨立）"
+  galleryDescriptionSpatial: "為色覺障礙使用者矯正圖庫圖片色彩。僅作用於這塊面板裡的 2D 大圖頁——空間幕布上的畫面由原生渲染，不套這個濾鏡"
+  disable: "關閉"
+  disableDescription: "不進行色彩矯正"
+  protanopia: "紅色覺輔助"
+  protanopiaDescription: "適用於紅色覺異常（難以分辨紅色）"
+  deuteranopia: "綠色覺輔助"
+  deuteranopiaDescription: "適用於綠色覺異常（難以分辨綠色）"
+  tritanopia: "藍色覺輔助"
+  tritanopiaDescription: "適用於藍色覺異常（難以分辨藍色與黃色）"
+  appliedToast: "已套用${filterName}，畫面即時生效"
+  disabledToast: "已關閉色覺輔助濾鏡"
+externalPlayer:
+  title: "用其他應用程式開啟"
+  description: "把目前影片交給本機的其它播放器，例如 VR 頭顯上的 Skybox、Pigasus，手機上的 MX Player、VLC"
+  openWithOtherApp: "選擇其他應用程式開啟"
+  openWithOtherAppDescription: "彈出系統選擇器，挑一個播放器接手"
+  openWithSystemPlayer: "用系統預設播放器開啟"
+  openWithSystemPlayerDescription: "交給系統關聯的預設影片程式"
+  copyLink: "複製影片連結"
+  copyLinkDescription: "給只能貼上連結的播放器用，例如 Skybox、DeoVR"
+  linkCopied: "影片連結已複製"
+  sourceLocal: "本機檔案"
+  sourceOnline: "線上直連"
+  sourceOnlineWithQuality: '線上直連 · ${quality}'
+  onlineLinkExpiryHint: "線上直連有時效，外部播放器可能播到一半失效；先下載再轉交最穩"
+  vrPlayerHint: "VR 播放器沒出現在選擇器裡的話，用「複製影片連結」再到播放器內貼上開啟"
+  noHandler: "找不到能開啟影片的應用程式"
+  handoffFailed: '轉交失敗：${message}'
+  handoffFailedUnknown: "轉交失敗"
+  sourceUnavailable: "拿不到目前影片的位址，請稍後重試"
+  localFileMissing: "本機檔案不存在，可能已被刪除"
+  handedOff: "已交給外部播放器"
+  desktopSectionTitle: "外部播放器"
+  managePlayers: "管理外部播放器"
+  # 說明按平台分檔：三個平台要選的東西根本不是一回事，舉的例子也只在各自平台上存在
+  managePlayersDescWindows: "HereSphere、DeoVR、Whirligig 這類 PCVR 播放器不是系統預設關聯程式，指定它們的 .exe 之後，就能從播放器裡把目前影片直接轉交過去"
+  managePlayersDescMac: "指定 IINA、VLC、mpv 這類播放器的應用程式，之後就能從播放器裡把目前影片直接轉交過去"
+  managePlayersDescLinux: "指定 mpv、VLC、Celluloid 這類播放器的可執行檔，之後就能從播放器裡把目前影片直接轉交過去"
+  pickExecutableHintWindows: "選播放器安裝目錄裡的 .exe 主程式，例如 HereSphere.exe、vlc.exe。桌面捷徑（.lnk）不行"
+  pickExecutableHintMac: "在「應用程式」裡選播放器的 .app，例如 IINA.app；裡面真正的可執行檔會自動定位"
+  pickExecutableHintLinux: "選播放器的可執行檔，例如 /usr/bin/mpv；用 which mpv 就能查到它在哪裡"
+  emptyStateGuide: '設定好之後，播放頁的「用其他應用程式開啟」裡會直接多出對應的項目。常見的有：${examples}'
+  detectNothingFoundGuide: "沒偵測到已安裝的播放器。裝在自訂目錄、或者是免安裝的綠色版都偵測不到，用「新增播放器」手動指定即可"
+  detectNothingNew: "沒有發現新的播放器，裝了的都已經在清單裡了"
+  detectFailed: "偵測失敗，可以改用「新增播放器」手動指定"
+  advancedOptions: "進階選項"
+  playerNameHint: "留空就用檔名"
+  executablePathRequired: "請先選擇播放器的可執行檔"
+  playerCount: '已設定 ${count} 個'
+  noPlayerConfigured: "還沒有設定任何外部播放器"
+  autoDetect: "自動偵測"
+  detecting: "偵測中…"
+  detectFound: '偵測到 ${count} 個播放器'
+  detectNothingFound: "沒有偵測到新的播放器，可以手動新增"
+  autoDetectedTag: "自動偵測"
+  addPlayer: "新增播放器"
+  editPlayer: "編輯播放器"
+  playerName: "名稱"
+  executablePath: "可執行檔"
+  browse: "瀏覽"
+  argumentTemplate: "啟動參數"
+  argumentTemplateHint: "用 {input} 代表影片路徑或連結；留空就是把它當唯一參數傳給播放器"
+  nameAndPathRequired: "名稱和可執行檔都不能為空"
+  testLaunch: "測試啟動"
+  testLaunched: "播放器已啟動"
+  testFailed: "啟動失敗，請檢查可執行檔路徑"
+  executableMissing: "可執行檔不存在"
+  openWithNamed: '用 ${name} 開啟'
+  managePlayersEntry: "管理外部播放器…"
+watchLater:
+  title: 稍後再看
+  addToWatchLater: 稍後再看
+  removeFromWatchLater: 移出稍後再看
+  addedToWatchLater: 已加入稍後再看
+  alreadyInWatchLater: 已經在稍後再看裡了
+  removedFromWatchLater: 已移出稍後再看
+  removedCount: 已移出 ${count} 筆
+  viewWatchLaterList: 檢視清單
+  addFailed: 加入稍後再看失敗
+  invalidItem: 已失效
+  clearWatched: 清除已看完
+  watchedCleared: 已清除 ${count} 筆看完的內容
+  noWatchedToClear: 沒有已看完的內容
+  emptyVideo: 還沒有加入稍後再看的影片
+  emptyGallery: 還沒有加入稍後再看的圖庫
+  filterAll: 全部
+  filterUnwatched: 未看完
+  sortRecentlyAdded: 最近加入
+  sortEarliestAdded: 最早加入
+  watched: 已看完
+  playlistLoadFailed: 播放清單載入失敗
+  noPlaylists: 還沒有播放清單
+  undo: 復原
+  clearWatchedConfirm: 要清除這個分類下所有已看完的內容嗎？此操作無法復原。
+  emptyUnwatchedVideo: 沒有未看完的影片
+  emptyUnwatchedGallery: 沒有未看完的圖庫
+  queueLoadFailed: 載入失敗，點擊重試
+mediaMenu:
+  like: 按讚
+  unlike: 取消按讚
+  viewAuthor: 檢視作者主頁
+  inFolders: ${count} 個收藏夾
+  inPlaylists: ${count} 個播放清單
+  downloaded: 已下載
+mediaPreview:
+  preview: 預覽
+  openDetail: 開啟
+  moreActions: 更多操作
+  previousImage: 上一張
+  nextImage: 下一張
+playbackQueue:
+  galleryImageCount: '${count} 張'
+  upNext: 接著看
+  sourceTab: 來源
+  emptyQueue: 這個池裡沒有可播的影片
+  emptyGalleryQueue: 這個池裡沒有可看的圖庫
+  nowPlaying: 正在播放
+  myPlaylists: 我的播放清單
+  authorPlaylists: 作者的播放清單
+  openQueue: 接著看
+  continueInQueue: 在目前影片池內續播
+  continueInQueueSubtitle: 一部播完自動播池裡的下一部；開啟後「播放結束重播」不再生效
+  repeatDisabledByQueue: 已開啟「池內續播」，重播不再生效
+  playNext: 下一部
+  queueEnded: 已經是這個池裡的最後一部了
+  playNextHint: 點擊播放下一部，長按開啟「接著看」
+  authorVideos: 作者的影片
+  authorGalleries: 作者的圖庫
+  favoriteFolders: 收藏夾
+  localFiles: 本機檔案
+  currentFolder: 目前檔案所在資料夾
+  playThisFolder: 查看本資料夾下的影片池
+  browseThisFolder: 查看本資料夾下的圖庫池
+  downloads: 已下載
+  otherPlaylists: 他人的播放清單
+  nothingHere: 暫無內容
+
+vrFormat:
+  playInSpace: 在空間播放器中播放
+  handingOff: 正在交給空間…
+  title: 播放模式
+  spatialSectionTitle: 空間播放
+  spatialSectionDesc: 頭戴裝置上的影片不會畫在這塊面板裡，而是交給空間播放器呈現在幕布上。
+  spatialPanelEntry: 空間控制面板
+  spatialPanelEntryDesc: 幕布的遠近、大小、曲率、背景環境，以及倍速、循環、面板自動隱藏，都在空間控制面板裡調。
+  spatialGuideEntry: 頭戴裝置操作指引
+  spatialGuideEntryDesc: 控制器按鍵、抓取移動幕布、搖桿快轉與翻頁
+  spatialFlatOmitted: 觸控手勢、畫質增強與音視訊參數只對 2D 播放器生效；空間播放器用的是另一套引擎，因此不在這裡列出。
+  spatialGallerySectionTitle: 空間畫廊
+  spatialGalleryPanelDesc: 幻燈片間隔、短片單條循環、幕布曲率都在空間控制面板裡調。
+  autoEnterGallery: 點開圖庫圖片自動進入空間畫廊
+  autoEnterGalleryDesc: 在 Quest 上，點一張圖就把整本圖庫放到空間中的幕布上瀏覽：縮圖膠卷、幻燈片、搖桿翻頁，而不是在這塊面板裡開大圖頁。
+  panelSettings: 面板與背景
+  panelSettingsDesc: 這塊應用面板放多遠，背後透出多少真實房間
+  panelDistance: 面板距離
+  panelDistanceValue: '${meters} 公尺'
+  panelResetPlacement: 重設位置
+  panelResetBackground: 恢復預設
+  panelBackground: 背景不透明度
+  panelBackgroundHint: '0%：純黑環境，只剩畫面 · 100%：環境光下的真實房間'
+  panelUnavailable: 面板此刻不在場，稍後再試
+  desc: 選擇這部影片的畫面要按什麼幾何來放。網站不提供這項資訊，自動辨識只給一個預設檔，最終以你的選擇為準。
+  sectionFlat: 平面
+  sectionStereo: 平面立體
+  sectionPanorama: VR 全景
+  flat: 一般影片
+  flatDesc: 不做任何處理，按原樣播放
+  flatSideBySide: 左右 3D
+  flatSideBySideDesc: 一幀裡左右各一隻眼，只顯示左眼並還原比例
+  flatTopBottom: 上下 3D
+  flatTopBottomDesc: 一幀裡上下各一隻眼，只顯示上半幅並還原比例
+  vr180SideBySide: VR180 左右
+  vr180SideBySideDesc: 半球全景 + 左右雙眼，最常見的 VR 片源
+  vr180Mono: VR180 單目
+  vr180MonoDesc: 半球全景，整幀只有一隻眼
+  vr360Mono: VR360 單目
+  vr360MonoDesc: 環繞一圈的全景，整幀只有一隻眼
+  vr360TopBottom: VR360 上下
+  vr360TopBottomDesc: 環繞一圈的全景 + 上下雙眼
+  resetView: 重設視角
+  resetViewDesc: 把環視方向與視野角復位到正前方
+  resetToAuto: 恢復自動辨識
+  resetToAutoDesc: 忘掉這部影片的手動選擇，交回給自動判斷
+  manualBadge: 已手動指定
+  panoramaHint: 拖曳畫面即可環視，捏合改變視野
+  gyroControl: "重力感應控制視角"
+  gyroControlDesc: "VR 全景播放時轉動手機即可環視，拖動畫面仍可微調"
+  gyroPromptTitle: "開啟重力感應？"
+  gyroPromptBody: "是否開啟重力感應，獲得更好的 VR 模擬體驗？此功能可以在設定中關閉。"
+  gyroPromptEnable: "開啟"
+  gyroPromptDecline: "不用了"
+  panoramaGestureNotice: 環視時畫面區的拖曳用於轉頭，快轉請用進度條
+  shaderUnsupported: 本機不支援即時環視，已退回單眼顯示
+  handoffTooltip: 換個方式播放
+  suggestedBadge: 建議
+  suggestedEntryDesc: '可能是 ${format}，點這裡切過去'
+  suggestionTitle: '這可能是 VR 影片（${format}）'
+  suggestionTitleShort: 這可能是 VR 影片
+  suggestionAction: 以 VR 播放
+  suggestionDismiss: 不再提示
+localMedia:
+  # 目錄瀏覽（本機檔案 tab）。「常用目錄」= 使用者置頂的資料夾。
+  browse:
+    pinnedSection: 常用目錄
+    sourcesSection: 資料夾
+    pin: 設為常用
+    unpin: 取消常用
+    pinned: 已設為常用目錄
+    unpinned: 已取消常用
+    folderCount: "${count} 個資料夾"
+    videoCount: "${count} 部影片"
+    imageCount: "${count} 張圖片"
+    emptyFolder: 這個資料夾是空的
+    videosSection: 影片
+    imagesSection: 圖片
+    galleriesSection: 圖庫
+    filterAll: 全部
+    searchInFolder: 在這個資料夾裡搜尋
+    searchHint: 依名稱搜尋
+    clearSearch: 清除搜尋
+    searchNoResult: '沒有符合「${query}」的內容'
+    viewAllFolders: "查看全部 ${count} 個資料夾"
+    viewAllVideos: "查看全部 ${count} 個影片"
+    viewAllImages: "查看全部 ${count} 張圖片"
+    viewAllGalleries: "查看全部 ${count} 個圖庫"
+    location: 位置
+    sourceMissing: 這個來源已經不在了
+    notScannedYet: 還沒掃描過這個資料夾
+    scanning: 正在讀取這個資料夾…
+    deleteFileTitle: 刪除這個檔案？
+    deleteFileBody: '「${name}」會從這台裝置上真的被刪除，無法復原。'
+    hideFolder: 隱藏此資料夾
+    unhideFolder: 取消隱藏
+    showHiddenFolders: 顯示隱藏的資料夾
+    includeDotFolders: "掃描 . 開頭的資料夾"
+    dotFoldersIncluded: "開始掃描 . 開頭的資料夾"
+    dotFoldersExcluded: "不再掃描 . 開頭的資料夾"
+    showDotFolders: "顯示 . 開頭的資料夾"
+    dotFoldersSkipped: "這裡還有 ${count} 個以 . 開頭的資料夾沒有掃描"
+    scanDotFoldersAction: "為此來源開啟"
+    otherAppsPrivateNotice: "Android 11 起，系統不允許任何應用程式讀取其他應用程式在 Android/data、Android/obb 裡的檔案，本應用程式也無法繞過。請在原應用程式裡把影片下載或匯出到 Download 等公共目錄，再把那個資料夾加進來。邊看邊快取的資料通常是分片，即使讀到也無法播放。"
+    folderHidden: 已隱藏，掃描也會跳過它
+    folderUnhidden: 已取消隱藏
+    hiddenFolderBadge: 已隱藏
+    deleteFolder: 刪除資料夾
+    deleteFolderTitle: 刪除這個資料夾？
+    deleteFolderBody: '「${name}」連同裡面的所有內容都會從這台裝置上真的被刪除，無法復原。'
+    deleteFolderIncludesOthers: 裡面的其它檔案也會一併刪除
+    folderDeleted: 已刪除資料夾
+    deleteFolderFailed: 刪除失敗，可能沒有權限，或裡面的檔案正被占用
+    deleteGalleryTitle: 刪除這個圖庫？
+    deleteGalleryBody: '「${name}」的下載記錄和本地圖片文件都會被刪除，無法復原。'
+    galleryResourceMissing: 本地資源已不存在，已清理該記錄
+    viewDownloadDetail: 查看下載詳情
+    viewOnlineGallery: 在網頁中查看
+    pickFolderTitle: 選擇資料夾
+    useThisFolder: 使用這個資料夾
+    noSubfolders: 這裡沒有子資料夾
+    storageRoot: 裝置儲存空間
+    homeFolder: 個人資料夾
+    filesystemRoot: 根目錄
+    folderUnreadable: 這個資料夾讀不動
+    setCover: 設定封面
+    setAsFolderCover: 設為資料夾封面
+    folderCoverSet: 已設為資料夾封面
+    setFolderCoverPick: 設為封面…
+    restoreAutoCover: 恢復自動封面
+    autoCoverRestored: 已恢復自動封面
+    rescanFolder: 重新掃描此目錄
+    coverPickerTitle: 挑一幀做封面
+    folderCoverPickerTitle: 選擇封面
+    coverPickerEmpty: 這個目錄裡還沒有可用的圖片。影片的縮圖可能還在背景產生，稍後再來看看。
+    coverSaved: 封面已更新
+    coverSaveFailed: 封面儲存失敗
+    coverUnavailable: 這個檔案讀不出畫面
+    deleted: 已刪除
+    deleteFailed: 刪除失敗，檔案可能正被占用或沒有權限
+    openFolder: 開啟
+    favorite: 精選
+    unfavorite: 取消精選
+    favorited: 已加入精選
+    unfavorited: 已取消精選
+    sortBy: 排序方式
+    sortAscending: 升序
+    sortDescending: 降序
+    sortFieldName: 檔名
+    sortFieldModified: 修改日期
+    sortFieldDuration: 時長
+    sortFieldSize: 檔案大小
+    sortFieldResolution: 解析度
+    sortFieldFileType: 檔案類型
+    sortFieldFps: 幀率
+    sortFieldFavorited: 精選時間
+    emptyAllVideos: 還沒有掃描到影片。到「檔案目錄」裡新增一個資料夾試試。
+    emptyAllImages: 還沒有掃描到圖片。到「檔案目錄」裡新增一個資料夾試試。
+    emptyFavorites: 還沒有精選。在影片的「⋮」選單裡可以把它加進來。
+    emptyPinned: 還沒有常用資料夾。在「檔案目錄」裡長按一個資料夾，選「設為常用」。
+    emptyDownloadedVideos: 還沒有下載完成的影片。
+    emptyDownloadedGalleries: 還沒有下載完成的圖庫。
+    folderInfo: 資料夾資訊
+    folderInfoName: 名稱
+    folderInfoPath: 路徑
+    folderInfoSource: 所屬來源
+    folderInfoContents: 內容
+    folderInfoSize: 佔用空間
+    folderInfoScannedAt: 最近掃描
+    folderInfoNeverScanned: 還沒掃描過
+    folderInfoNoPath: 這個來源沒有可開啟的目錄
+    copyPath: 複製路徑
+    pathCopied: 路徑已複製
+  tabFolders: 檔案目錄
+  tabFavoriteVideos: 精選影片
+  tabAllVideos: 所有影片
+  tabAllImages: 所有圖片
+  tabDownloadedVideos: 下載完成影片
+  tabDownloadedGalleries: 下載完成圖庫
+  title: 本機檔案
+  sourceOnline: Iwara 線上
+  manageSources: 管理來源
+  moveToCategory: 移到分類
+  manageCategories: 管理分類
+  suggestedFolders: 偵測到含有影片的資料夾
+  sortRecentlyAdded: 最近加入
+  sortRecentlyPlayed: 最近播放
+  sortName: 名稱
+  sortDuration: 時長
+  sortSize: 大小
+  sortFolder: 資料夾
+  sortRecentlyModified: 最近修改
+  sortCount: 數量
+  folderCardItemCount: "${count} 張"
+  downloadsSource: 已下載
+  builtInSourceHint: 「已下載」由下載模組自動維護
+  filterByCategory: 依分類篩選
+  longPressToCategorize: 長按可移到分類
+  uncategorized: 未分類
+  setCategoryFailed: 設定分類失敗
+  categoryUpdated: 已更新分類
+  addFolder: 新增資料夾
+  addDeviceVideos: 掃描裝置影片
+  mediaStoreSourceName: 裝置影片
+  scanQueued: "排隊等待掃描"
+  itemInfo: "檔案資訊"
+  revealInFolder: "在資料夾中顯示"
+  rescanAll: "全部重新掃描"
+  rescanAllStarted: "開始重新掃描 ${count} 個來源"
+  searchLibrary: "搜尋"
+  searchIncludeSubfolders: "含子資料夾"
+  searchThisFolderOnly: "僅此資料夾"
+  searchResultCount: "找到 ${count} 項"
+  savedServers: "已儲存的 NAS"
+  newServer: "連接新的 NAS"
+  itemInfoLabels:
+    size: "大小"
+    resolution: "解析度"
+    duration: "時長"
+    modified: "修改時間"
+    lastPlayed: "上次播放"
+    neverPlayed: "還沒看過"
+    completed: "已看完"
+  addSource: "新增來源"
+  addSourceKinds: "資料夾 · NAS"
+  openSettings: "去設定開啟"
+  removeSourceLoses: "以下內容會一起清除，重新新增也找不回來：${items}"
+  loseProgress: "${count} 筆觀看進度"
+  loseFavorites: "${count} 個精選"
+  losePinned: "${count} 個常用目錄"
+  loseHidden: "${count} 個隱藏設定"
+  loseCovers: "${count} 張手選封面"
+  renameSource: "重新命名"
+  renameSourceTitle: "重新命名來源"
+  renameSourceLabel: "名稱"
+  renamed: "已重新命名"
+  nasAggregateHint: "NAS 上的內容只收錄開啟過的資料夾。沒開啟過的資料夾，裡面的影片和圖片不會出現在這裡。"
+  rescanDone: "「${name}」已更新"
+  unknownSourceHint: 這個來源需要更新版本的應用才能使用
+  missing:
+    title: "找不到這個檔案"
+    rescanFolder: "重新掃描資料夾"
+    relistNas: "重新列出這個資料夾"
+    removeFromList: "從列表移除"
+    removed: "已從列表移除，磁碟上的檔案沒有變動"
+    found: "找到了"
+    nasGone: "NAS 上已經找不到「${name}」：可能被刪除、移動或改了名。重新列一遍這個資料夾，就能看到它現在的樣子。"
+  webdav:
+    addNas: "連接 NAS（WebDAV）"
+    connectTitle: "連接 NAS"
+    editTitle: "重新登入 NAS"
+    hint: "在 NAS 管理頁開啟 WebDAV 服務後，填入它的位址和帳號。"
+    address: "位址"
+    addressHint: "例如 192.168.1.10:5005"
+    username: "使用者名稱"
+    password: "密碼"
+    displayName: "名稱（可選）"
+    connect: "連接"
+    invalidAddress: "位址格式不對"
+    errorAuth: "使用者名稱或密碼不對"
+    errorUnreachable: "連不上伺服器：檢查位址和連接埠，以及裝置和 NAS 是否在同一網路"
+    errorNotWebdav: "這個位址不是 WebDAV 服務"
+    errorGeneric: "連接失敗（${code}）"
+    errorCredUnreadable: "讀取已儲存的密碼失敗，請稍後重試"
+    certTitle: "信任這個伺服器？"
+    certBody: "伺服器的憑證不受系統信任（NAS 自簽憑證常見這種情況）。請確認下面的指紋與 NAS 管理頁顯示的一致："
+    certChangedBody: "這個伺服器的憑證和上次信任的不一樣。如果你沒有更換過 NAS 的憑證，可能有人在冒充它，請不要繼續。"
+    trust: "信任"
+    pickRootTitle: "選擇要加入的資料夾"
+    serverRoot: "根目錄"
+    alreadyAdded: "這個 NAS 資料夾已經加入過了"
+    relogin: "重新登入"
+    stateAuthFailed: "需要重新登入"
+    stateCertUntrusted: "伺服器憑證已變更"
+    stateUnreachable: "連不上 NAS"
+    stateCredUnreadable: "讀取密碼失敗"
+    connected: "已連接"
+    errorForbidden: "這個帳號沒有 WebDAV 存取權限：請在 NAS 的 WebDAV 設定裡為它開啟權限"
+    errorTls: "安全連線失敗：檢查位址開頭的 http:// 或 https:// 是否與 NAS 設定一致"
+    errorTryHttps: "如果 NAS 只開了 HTTPS，請在位址前加上 https://"
+    previousStep: "上一步"
+    bannerUnreachable: "連不上 NAS，下面是上次看到的內容"
+    bannerAuthFailed: "登入已失效，重新登入後才能看到最新內容"
+    bannerCertUntrusted: "NAS 的憑證變了，確認之後才能繼續"
+    bannerCredUnreadable: "讀取儲存的密碼失敗，重新登入一次即可"
+  mediaStoreUnavailable: 裝置媒體索引僅在 Android 上可用
+  mediaStorePermissionDenied: 未授予影片存取權限
+  mediaStorePermissionNeeded: 需要授權才能讀取裝置影片
+  mediaStoreGrantAction: 授權
+  rescan: 重新掃描
+  scanning: "掃描中… 已找到 ${count} 個"
+  scanFailed: "掃描失敗：${reason}"
+  scanTruncated: "這個資料夾太大了，只收了前 ${count} 個檔案。"
+  sourceOverlaps: "已被資料夾「${name}」涵蓋"
+  addedAsPinnedFolder: "「${name}」在「${source}」裡面，已加到常用資料夾"
+  alreadyPinnedFolder: "「${name}」已經在常用資料夾裡了"
+  sourceAlreadyAdded: "已經新增過「${name}」"
+  sourceContainsExisting: "裡面已經有新增過的資料夾「${name}」，暫時不能再新增它的上層資料夾"
+  addSourceFailed: 新增資料夾失敗
+  fileMissing: 這個檔案已經不在磁碟上了
+  permissionDenied: "未授予檔案存取權限，新增資料夾前需要先開啟"
+  noVideosFound: 這個資料夾裡沒有影片
+  emptyTitle: "新增資料夾或連接 NAS，看你已有的影片"
+  emptyPrivacyNote: 只在本機讀取，不上傳任何東西。
+  removeSourceTitle: "移除「${name}」？"
+  removeSourceBody: "檔案本身一個不動，只是把它從本機媒體庫移出去。"
+  remove: 移除
+  removeFolder: "移除來源"
+  removeFolderSelectTitle: "選擇要移除的來源"
+  longPressToRemove: 長按可移除這個資料夾
+  clearProgress: 清除本機觀看記錄
+  clearProgressCount: "共 ${count} 筆"
+  clearProgressEmpty: 還沒有任何本機觀看記錄
+  clearProgressTitle: 清除本機觀看記錄？
+  clearProgressBody: 只刪觀看進度和「已看完」標記，磁碟上的檔案和已加入的資料夾一個不動。
+  clearProgressDone: "已清除 ${count} 筆本機觀看記錄"
+  clearAction: 清除
+  iosManualRescanNotice: iOS 不會自動發現新檔案，新增或刪除檔案後需要手動重新掃描。
+historyPage:
+  removeFromHistory: "從歷史中刪除"
+  removed: "已從歷史中刪除"
+  watchedTo: "看到 ${time}"
+  finished: "已看完"
+  clearTabTitle: "清空「${tab}」"
+  clearTabConfirm: "將刪除「${tab}」中的全部歷史記錄，以及對應影片的觀看進度。此操作無法復原。"
+  rangeByLastViewed: "依最後瀏覽時間篩選"
+
+ai:
+  title: "AI"
+  providers: "供應商"
+  providersHint: "新增一個或多個 AI 供應商，再為每項功能指定用哪一個。"
+  addProvider: "新增供應商"
+  noProviders: "還沒有供應商。新增一個之後，翻譯、搜尋和小尾巴才能用上 AI。"
+  pickPreset: "選擇供應商"
+  providerNameLabel: "名稱"
+  apiKey: "API 金鑰"
+  baseUrl: "端點位址"
+  model: "模型"
+  modelPick: "選擇模型"
+  modelEmpty: "沒抓到模型列表，直接填模型名也可以"
+  advanced: "進階"
+  reasoning: "推理模型"
+  streaming: "串流輸出"
+  structuredOutput: "結構化輸出"
+  structuredOutputHint: "AI 搜尋要用它。不少中轉端點並不支援，搜尋老是失敗就關掉。"
+  temperature: "溫度"
+  maxTokens: "輸出上限（token）"
+  maxTokensAuto: "自動（模型上限）"
+  test: "測試"
+  testOk: "連線正常"
+  deleteProvider: "刪除供應商"
+  usedBy: "正在用於"
+  taskBindings: "功能分配"
+  taskBindingsHint: "每項功能可以指定不同的供應商。"
+  taskTranslate: "翻譯"
+  taskSearch: "AI 搜尋"
+  taskSignature: "小尾巴"
+  taskAuto: "自動"
+  usage: "用量"
+  usageCalls: "呼叫"
+  usageTokens: "token"
+  usageFailures: "失敗"
+  usageReset: "清空統計"
+  usageEmpty: "還沒有呼叫紀錄"
+  openSettings: "前往 AI 設定"
+  notConfigured: "未設定"
+  searchTitle: "AI 搜尋"
+  searchHint: "用一句話描述你想找什麼，AI 會替你填好搜尋詞和篩選條件。"
+  searchPlaceholder: "例如：播放量破萬的最新 MMD"
+  searchApply: "用這些條件搜尋"
+  searchEmpty: "沒能從這句話裡解析出搜尋條件，換個說法試試"
+  searchFilters: "篩選條件"
+  searchSwitchSegment: "切換到「${segment}」"
+  searchGenerating: "正在理解…"
+  searchRetrying: "上一次失敗了，正在重試…"
+  searchRetryReason: "失敗原因：${reason}"
+  searchStageWaiting: "已送出請求，等待回應…"
+  searchStageThinkingNext: "正在繼續思考…"
+  searchStageReasoning: "正在推理…"
+  searchStageTool: "正在試搜…"
+  searchStageDrafting: "正在寫答案 · 已 ${chars} 字"
+  searchStageParsing: "正在整理結果…"
+  searchThinking: "思考過程"
+  searchKeywordNeedsQuotes: "這個關鍵詞沒加引號，iwara 會把它拆碎了鬆散匹配——按這個排序，第一頁多半與它無關。給它加上英文雙引號，或者改成按相關度排序。"
+  searchToolProbing: "試搜 ${query}"
+  searchToolFound: "約 ${count} 筆 · ${titles}"
+  searchToolFailed: "試搜失敗：${reason}"
+  searchToolFilterCount: "${count} 個篩選"
+  searchToolExpanded: "按 ${tags} 補搜"
+  searchToolLookupTags: "查標籤 ${terms}"
+  searchToolTagMissing: "詞庫裡沒有"
+  searchToolFindUser: "查作者 ${name}"
+  searchToolUsersFound: "${count} 位 · ${users}"
+  searchPlanTitle: "搜尋方案"
+  searchPlanEstimate: "約 ${count} 筆"
+  searchToolCount: "查了 ${count} 次"
+  searchWillExpandTags: "會自動按標籤補搜"
+  searchTraceReasoning: "推理"
+  searchFiltersDropped: "已移除 ${count} 條本板塊沒有的篩選。"
+  revealKey: "顯示"
+  hideKey: "隱藏"
+  connection: "連線"
+  providerEnabled: "啟用"
+  providerEnabledHint: "關掉之後設定還在，只是不再用這一家。"
+  providerModelCount: "${count} 個模型"
+  noModels: "沒有模型"
+  noModelsHint: "還沒有模型。從伺服器拉一張清單，或者直接填模型名。"
+  missingApiKey: "缺少金鑰"
+  providerGone: "這家供應商已經不在了。"
+  deleteProviderConfirm: "刪除這家供應商？它底下的模型和功能分配會一起消失。"
+  getApiKey: "去拿一個金鑰"
+  providerDocs: "文件"
+  models: "模型"
+  fetchModels: "從伺服器拉取"
+  fetchModelsHint: "從這個端點真有的模型裡挑，不用猜名字。"
+  addModel: "手填模型名"
+  deleteModel: "移除模型"
+  modelUnknown: "目錄裡沒有這條，能力未知"
+  serverDefaultModel: "伺服器預設模型"
+  resetToDefault: "重設為預設"
+  contextWindow: "上下文 ${tokens}"
+  capFunctionCall: "函式呼叫"
+  capReasoning: "推理"
+  capStructuredOutput: "JSON 輸出"
+  capVision: "看圖"
+  capFileInput: "讀檔案"
+  triOn: "開"
+  triOff: "關"
+  triAutoOn: "自動（開）"
+  triAutoOff: "自動（關）"
+  triAutoUnknown: "自動（未知）"
+  endpointPreview: "實際會請求 ${url}"
+  endpointTrailingSlash: "結尾這個斜線會讓路徑裡多出一個 //。"
+  endpointMissingVersion: "沒有版本段——多數 OpenAI 相容端點要帶 /v1。"
+  modelOverrideHint: "下面每一項都可以不填。不動它就跟著模型自己的能力和內建目錄走。"
+  followCatalog: "跟隨目錄：${value}"
+  userOverride: "你改過了"
+  sendTemperature: "下發 temperature"
+  sendTemperatureHint: "有的端點收到這個參數會直接拒絕請求。"
+  maxTokensFromCatalog: "目錄裡寫的是 ${tokens}"
+  contextWindowLabel: "上下文長度"
+  contextWindowUnknown: "目錄裡沒記，照模型文件填"
+  maxTokensHint: "留空＝跟隨目錄。填 0 ＝ 根本不發這個參數，由伺服器用該模型自己的上限。"
+  catalogVersion: "供應商目錄 ${version}"
+  catalogMissing: "供應商目錄還沒就緒。"
+  searchModel: "搜尋模型"
+  searchProvider: "搜尋供應商"
+  customProvider: "自訂（OpenAI 相容端點）"
+  customProviderHint: "清單裡沒有的中轉或自建閘道走這條。"
+  wizardNext: "下一步"
+  wizardApiKeyTitle: "填金鑰"
+  wizardModelsTitle: "選模型"
+  wizardVerifyTitle: "驗證"
+  wizardModelsHint: "這些是端點自己報上來的，挑你想用的。"
+  wizardModelsFallbackHint: "沒拉到清單，這些是這一家常見的模型。"
+  wizardNoModels: "拿不到清單。跳過這一步，回頭手填模型名也行——模型名留空同樣能用，伺服器會挑它的預設模型。"
+  wizardVerifyHint: "真發一次請求。清單裡有的模型不一定能用，而這家端點認不認 JSON schema，也只有發一次才知道。"
+  wizardCheckChat: "發一條測試訊息"
+  wizardCheckSchema: "偵測 JSON 輸出支援"
+  wizardCheckSchemaWarn: "這家端點會忽略 JSON schema。AI 搜尋仍然能用（走提示詞契約那條路），只是慢一點。"
+  unsavedBadge: "Unsaved changes"
+  unsavedTitle: "Unsaved changes"
+  unsavedBody: "This page has changes you haven't saved yet. Leaving now discards them."
+  saveAndLeave: "Save and leave"
+  discardChanges: "Discard"
+  savedToast: "Saved"
+
+followSearch:
+  scopeLoaded: "已載入"
+  scopeAll: "整個清單"
+  hint: "搜尋暱稱或 @使用者名稱"
+  loaded: "已載入資料"
+  all: "全量搜尋"
+  loadedCount: "已載入 ${count} / ${total}"
+  noLoadedMatches: "已載入資料中沒有符合的結果，可嘗試全量搜尋。"
+  noAllMatches: "完整清單中沒有符合的結果。"
+  noLocalMatches: "沒有符合的特別關注。"
+  probing: "正在探測介面支援的最大分頁大小…"
+  complete: "全量資料已就緒：${count} 位使用者 · 每頁 ${size} 筆 · 共 ${rounds} 次請求"
+  incomplete: "全量資料尚未載入完整，仍可搜尋已載入結果。"
+  progress: "${current} / ${total} 位使用者 · 每頁 ${size} 筆 · 請求 ${done} / 約 ${rounds} 輪 · 預計還需 ${time}"
+  longWait: "清單較大時可能需要等待很久。預估已增加等待餘裕，並會依實際請求速度更新。"
+  failed: "載入未完成，可搜尋已載入結果或重試。"
+  cancelled: "已取消載入，已取得的資料會保留。"
+  seconds: "${value} 秒"
+  minutes: "${value} 分鐘"
+  continueSearch: "繼續載入"
+pagedSearch:
+  mediaHint: "搜尋標題或作者"
+  authorWorksHint: "搜尋該作者的作品"
+  nameHint: "搜尋名稱"
+  noMatches: "沒有符合的結果。"
+  scopeLoaded: "已載入"
+  scopeAll: "整個清單"
+  all: "全量搜尋"
+  loadedCount: "已載入 ${count} / ${total}"
+  noLoadedMatches: "已載入資料中沒有符合的結果，可嘗試全量搜尋。"
+  noAllMatches: "完整清單中沒有符合的結果。"
+  probing: "正在探測介面支援的最大分頁大小…"
+  complete: "全量資料已就緒：${count} 項 · 每頁 ${size} 筆 · 共 ${rounds} 次請求"
+  incomplete: "全量資料尚未載入完整，仍可搜尋已載入結果。"
+  progress: "${current} / ${total} 項 · 每頁 ${size} 筆 · 請求 ${done} / 約 ${rounds} 輪 · 預計還需 ${time}"
+  longWait: "清單較大時可能需要等待很久。預估已增加等待餘裕，並會依實際請求速度更新。"
+  failed: "載入未完成，可搜尋已載入結果或重試。"
+  cancelled: "已取消載入，已取得的資料會保留。"
+  seconds: "${value} 秒"
+  minutes: "${value} 分鐘"
+  continueSearch: "繼續載入"
+poll:
+  title: "投票"
+  chooseThenVote: "選一個選項，再點「投票」"
+  vote: "投票"
+  voteIrreversible: "投出後無法修改"
+  youVoted: "你已投票"
+  totalVotes: "共 ${count} 票"
+  loginToVote: "登入後投票"
+  notFound: "這個投票已被刪除"
+  loadFailed: "投票載入失敗"
+  alreadyVoted: "你已經投過這個投票了"
+  voteFailed: "投票未能送出"
+  copyLink: "複製投票連結"
+  translateFailed: "投票翻譯失敗"
+frameInterp:
+  title: "補幀任務"
+  action: "補幀（產生 2 倍幀率版本）"
+  playInterpolated: "播放補幀版本"
+  playOriginal: "播放原影片"
+  deleteInterpolated: "同時刪除補幀版本"
+  deleteInterpolatedDesc: "補幀後的影片檔案和它的任務紀錄一起刪除"
+  deleteInterpolatedOnly: "刪除補幀版本"
+  deleteInterpolatedOnlyTitle: "刪除補幀版本？"
+  deleteInterpolatedOnlyBody: "只刪除補幀後的影片檔案和它的任務紀錄，原影片保留不動。之後還可以重新補幀。"
+  interpolatedDeleted: "已刪除補幀版本"
+  deleteInterpolatedFailed: "補幀版本沒有刪掉，檔案可能正被佔用或沒有權限"
+  viewTasks: "查看補幀任務"
+  badge: "補幀"
+  fpsBadge: "${fps} 幀"
+  specLine: "${width}×${height} · ${from} → ${to} fps"
+  runningDetail: "${percent}% · ${speed} fps"
+  preparing: "準備中…"
+  outputMissing: "補幀檔案已不存在"
+  empty: "還沒有補幀任務"
+  emptyHint: "在「本機檔案」或「下載列表」中對影片選擇「補幀」。"
+  clearFinished: "清除已結束的記錄"
+  status:
+    pending: "排隊中"
+    running: "處理中"
+    completed: "已完成"
+    failed: "失敗"
+    cancelled: "已取消"
+  actions:
+    play: "播放"
+    cancel: "取消"
+    retry: "重試"
+    delete: "刪除記錄"
+    revealInFolder: "在資料夾中顯示"
+  confirm:
+    cancelTitle: "取消這個任務？"
+    cancelContent: "已處理的進度會遺失，之後可以從頭重試。"
+    deleteTitle: "刪除這筆記錄？"
+    deleteContent: "原始影片不會受到影響。"
+    deleteOutput: "同時刪除補幀檔案"
+    clearTitle: "清除已結束的記錄？"
+    clearContent: "補幀檔案會保留在磁碟上，只會移除記錄。"
+    enqueueTitle: "加入補幀？"
+    enqueueAction: "開始補幀"
+    fpsUnit: "幀/秒"
+    saveNote: "另存為新檔案，原影片保留不動"
+    resetTitle: "暫不支援斷點續傳，以下情況會從頭開始："
+    resetBackground: "切到其他 App 或鎖定螢幕"
+    resetClosed: "關閉 App，或 App 被系統清理"
+  toast:
+    queued: "已加入補幀佇列"
+    completed: "補幀完成：${title}"
+    failed: "補幀失敗：${title}"
+  reject:
+    sourceMissing: "影片檔案已不存在"
+    alreadyInterpolated: "這已經是補幀後的影片"
+    alreadyQueued: "此影片已在補幀佇列中"
+    alreadyDone: "此影片已有補幀版本"
+    hdr: "目前不支援 HDR 影片"
+    resolutionTooLarge: "解析度過高，無法補幀"
+    unreadable: "無法讀取此影片"
+    noGpu: "找不到可用的顯示卡（需要支援 Vulkan）"
+  error:
+    unknown: "發生了一點問題"
+    openInput: "無法開啟影片"
+    noVideo: "檔案中沒有影片軌"
+    decoder: "影片解碼失敗"
+    hdrUnsupported: "目前不支援 HDR 影片"
+    noGpu: "找不到可用的顯示卡"
+    model: "補幀模型載入失敗，可嘗試重新安裝元件"
+    encoder: "沒有可用的影片編碼器"
+    openOutput: "無法建立輸出檔案"
+    write: "寫入失敗，可能是磁碟空間不足"
+    interpolate: "處理失敗，可能是顯示記憶體不足"
+    componentUnavailable: "補幀元件無法使用"
+    interrupted: "應用程式關閉導致任務中斷"
+    finalizeFailed: "成品檔案儲存失敗"
+    sourceMissing: "影片檔案已不存在"
+    backgrounded: "應用程式切到了背景，回到前景後會自動重新開始"
+    remoteUnreachable: "連不上處理補幀的電腦"
+    remoteUnauthorized: "電腦已撤銷配對，請重新配對"
+    remoteRejected: "電腦沒能處理這部影片"
+    remoteCancelled: "在電腦上被取消了"
+  notification:
+    title: "正在補幀"
+    titleWithQueue: "正在補幀 · ${count} 個排隊"
+    waiting: "等待開始"
+  component:
+    unsupported: "此裝置暫不支援補幀"
+  remote:
+    entry: "交給電腦補幀"
+    title: "區域網路補幀"
+    preferRemote: "補幀交給電腦"
+    unpair: "取消配對"
+    unpairConfirm: "取消與「${name}」的配對？之後的補幀會在本機處理。"
+    myComputer: "我的電腦"
+    address: "位址"
+    nearby: "附近的電腦"
+    manualAdd: "手動輸入位址"
+    addressHint: "例如 192.168.1.5:47821"
+    addressInvalid: "位址格式不對"
+    probeFailed: "這個位址上沒有找到補幀服務"
+    pairTooMany: "嘗試次數太多，請稍等片刻，用電腦上新的配對碼再試"
+    pairUnreachable: "連不上這台電腦"
+    pairError: "配對失敗"
+    hostTitle: "區域網路補幀服務"
+    hostStartFailed: "服務沒能啟動：${error}"
+    pairingCode: "配對碼"
+    firewallHint: "手機搜不到這台電腦時，檢查系統防火牆是否放行了本應用，或在手機上手動輸入上面的位址。"
+    pairedDevices: "已配對的手機"
+    revoke: "撤銷"
+    revokeConfirm: "撤銷後「${name}」不能再把補幀交給這台電腦，需要重新配對。"
+    thisDevice: "本機"
+    online: "線上"
+    offline: "連不上"
+    troubleshoot: "搜不到電腦？"
+    checkSameWifi: "手機和電腦連同一個 Wi-Fi"
+    checkVpn: "關掉手機上的 VPN 或代理"
+    checkFirewall: "電腦防火牆放行本應用"
+    checkRouter: "路由器沒開 AP 隔離，不是訪客網路"
+    pairedAt: "配對於 ${time}"
+    copyAddress: "複製位址"
+    firstUseHostTitle: "讓手機也能用這台電腦補幀？"
+    firstUseHostBody: "開啟「區域網路補幀服務」後，同一 Wi-Fi 下的手機可以把補幀交給這台電腦來算，比在手機上快得多。之後可以在「設定 › 區域網路補幀」裡隨時關閉。"
+    firstUseHostAction: "開啟服務"
+    firstUseNotNow: "暫不"
+    firstUseClientTitle: "交給電腦補幀？"
+    firstUseClientBody: "在手機上補幀很慢，一段影片可能要算很久。如果同一 Wi-Fi 下有一台裝了本應用的電腦，可以讓它來算。"
+    firstUseClientLocal: "在手機上補幀"
+    firstUseClientConnect: "連接電腦"
+    checkDesktopService: "在電腦上開啟本應用，進入「設定 › 區域網路補幀」，開啟「區域網路補幀服務」"
+    hostHelpTitle: "這個頁面是做什麼的？"
+    hostHelpWhat: "讓同一個 Wi-Fi 下的手機把補幀任務交給這台電腦：電腦算得快，手機不發燙也不耗電。"
+    hostHelpStep1: "在這裡開啟「區域網路補幀服務」"
+    hostHelpStep2: "在手機上進入「設定 › 區域網路補幀」，點這台電腦，輸入這裡顯示的配對碼"
+    hostHelpStep3: "之後手機發起的補幀會在這台電腦上執行，完成後手機自動取回成品"
+    hostHelpKeepOpen: "處理期間讓本應用保持執行；手機和電腦要連同一個 Wi-Fi"
+    fromDevice: "來自 ${name}"
+    uploading: "正在傳到電腦 · ${percent}%"
+    queued: "在電腦上排隊 · 前面還有 ${count} 個"
+    remotePreparing: "電腦準備中…"
+    processing: "電腦處理中 · ${percent}% · ${speed} 幀/秒"
+    downloading: "正在取回 · ${percent}%"
+tagsPromo:
+  line: "標籤太少？管理標籤麻煩？推薦作者試試我們的網頁擴充功能"
+  title: "讓作者更方便地打標籤"
+  tagline: "給創作者的 Iwara 網頁端增強 · 電腦瀏覽器使用"
+  intro: "把它推薦給作者，作者為作品挑標籤、整理標籤都會省事很多。"
+  fTags: "多語言標籤選擇"
+  fPublish: "分步發布"
+  fDrafts: "草稿與範本"
+  fWall: "作品管理牆"
+  open: "查看擴充功能"
+userRole:
+  user: "一般使用者"
+  current: "目前身分"
+  limitedCan: "可以留言、發論壇文章和回覆，也能上傳作品"
+  limitedReview: "發出的內容要先經版主審核：幾分鐘到幾天不等"
+  limitedPromote: "升級看的是留言和論壇回覆：通過審核的夠多後自動升為一般使用者，不是靠上傳影片或圖庫"
+  limitedBanned: "曾被封鎖的帳號會降到這裡，且不會自動升級"
+  restrictedBasic: "只能使用網站最基礎的功能"
+  restrictedNoInteract: "不能與其他使用者有任何互動"
+  restrictedWho: "用於被封鎖的帳號或特殊情況"
+  admin: "管理員"
+  adminDesc: "可以使用網站的全部功能。"
+  officer: "管理官"
+  officerDesc: "可以管理網站頁面和規則等後台功能，並擁有最高級別的處理權限。"
+  moderator: "版主"
+  moderatorDesc: "負責基礎的社群管理：封鎖使用者、編輯或刪除使用者發布的內容。"
+  janitor: "社群助理"
+  janitorDesc: "可以存取一般人看不到的頁面（如私人影片、管理面板），並能發出警告；同時享有進階會員的全部權益。"
+  limited: "受限使用者"
+  restricted: "限制使用者"
+donate:
+  button: "打賞"
+  title: "支持 ${name}"
+  lead: "Iwara 上的打賞使用站內貨幣 Wura 完成，需要到網頁版操作。"
+  step1Title: "準備 Wura"
+  step1: "在 Iwara 商店購買 Wura 兌換券，兌換碼會寄到信箱"
+  step2Title: "兌換到錢包"
+  step2: "在網頁版兌換兌換碼，餘額會出現在你的錢包裡"
+  step3Title: "在主頁上打賞"
+  step3: "打開 ${name} 的主頁，點「捐」，填好數量和留言即可"
+  whatIsWura: "什麼是 Wura？"
+  loadFailed: "說明沒有載入，可以先到網頁版看看"
+  openWeb: "前往網頁版打賞"
+  whyOnlySome: "為什麼有的作者有這個按鈕，有的沒有？只有加入 Iwara「${program}」的作者才能收打賞，所以按鈕只會出現在他們的影片、圖庫和主頁上。"
+  programName: "創作者計畫"
+tagPicker:
+  title: "標籤"
+  searchHint: "搜尋標籤"
+  clearSearch: "清除搜尋"
+  translatedShort: "譯"
+  originalShort: "原"
+  showTranslated: "顯示譯名"
+  showOriginal: "顯示原名"
+  browseAll: "瀏覽全部標籤"
+  browseByGroup: "按分組瀏覽"
+  back: "返回"
+  close: "關閉"
+  recommended: "推薦"
+  allGroups: "全部分組"
+  searchTitle: "搜尋"
+  noMatch: "沒有符合的標籤"
+  unknownTag: "未收錄"
+  exclude: "排除"
+  toInclude: "改為包含"
+  toExclude: "改為排除"
+  select: "選取"
+  deselect: "取消選取"
+  removeTag: "移除 ${name}"
+  modeAll: "全部"
+  modeAny: "任一"
+  modeLabel: "多個標籤的比對方式"
+  clear: "清空"
+  cancel: "取消"
+  apply: "套用"
+  done: "完成"
+  selectedCount: "已選 ${n} 個"
+  limitUsed: "已用 ${used} / ${limit}"
+  limitReached: "最多 ${limit} 個"
+  alreadyListed: "已在名單裡"
+  sameAs: "同 ${name}"
+  otherBlock: "其他"
+  drillInto: "${name} 底下的 ${n} 個標籤"
+  toc: "本頁目錄"
+  needCategory: "選一個分類"
+  home:
+    pool: "常用"
+    recent: "最近"
+    used: "用過"
+    sens: "敏感"
+    folderTop: "夾內標籤"
+    hot: "熱門"
+    mine: "我的常用"
+  work:
+    characters: "角色"
+    sequels: "分部 · 續作"
+    others: "其他"
+  display:
+    actions: "標籤操作"
+    watch: "看影片"
+    favorite: "常用"
+    block: "封鎖"
+    copy: "複製"
+    watchTag: "看「${name}」的影片"
+    addFavorite: "加入常用"
+    removeFavorite: "移出常用"
+    blockTag: "封鎖這個標籤"
+    copyId: "複製原名"
+    copied: "已複製 ${id}"
+  manage:
+    blockTitle: "封鎖標籤"
+    add: "加入"
+    replaceTitle: "換一個標籤"
+    replace: "替換"
+    details: "詳情"
+    unblockTag: "取消封鎖這個標籤"
+  groups(map):
+    work: "作品"
+    character: "角色"
+    music: "音樂"
+    genre: "題材"
+    appearance: "外觀"
+    outfit: "服裝"
+    adult: "成人"
+    creator: "作者"
+    format: "規格"
+    category: "分類"
+    other: "其他"
+  subs(map):
+    work_game: "遊戲"
+    work_anime_manga: "動漫"
+    work_vtuber: "VTuber"
+    work_vocal_synth: "虛擬歌手"
+    work_film_tv: "影視"
+    work_other: "其他"
+    character_game: "遊戲"
+    character_anime_manga: "動漫"
+    character_vtuber: "VTuber"
+    character_vocal_synth: "虛擬歌手"
+    character_film_tv: "影視"
+    character_original: "原創"
+    character_other: "其他"
+    music_song: "歌曲"
+    music_artist: "歌手 · 團體"
+    appearance_hair_eyes: "髮色 · 瞳色"
+    appearance_body: "身材"
+    appearance_species: "種族 · 獸耳"
+    appearance_other: "其他"
+    outfit_swimwear: "泳裝"
+    outfit_underwear: "內衣"
+    outfit_uniform: "制服"
+    outfit_traditional: "傳統服飾"
+    outfit_costume: "角色服"
+    outfit_accessory: "配飾"
+    outfit_exposure: "穿著狀態"
+    outfit_other: "其他"
+    act_sex: "性愛"
+    act_oral: "口"
+    act_anal: "後庭"
+    act_masturbation: "自慰"
+    act_toy: "道具"
+    act_group: "多人"
+    act_position: "體位"
+    act_other: "其他行為"
+    fetish_relationship: "關係"
+    fetish_domination: "支配"
+    fetish_body: "身體"
+    fetish_fluid: "體液"
+    fetish_monster: "異種"
+    fetish_other: "其他癖好"
+    genre_dance: "舞蹈"
+    genre_story: "劇情"
+    genre_music_video: "MV · 翻跳"
+    genre_animation: "畫風 · 動畫"
+    genre_parody: "惡搞"
+    genre_setting: "場景 · 節日"
+    genre_other: "其他"
+    format_quality: "畫質"
+    format_orientation: "畫幅"
+    format_camera: "鏡頭 · 視角"
+    format_vr: "VR"
+    format_tool: "工具"
+    format_other: "其他"
