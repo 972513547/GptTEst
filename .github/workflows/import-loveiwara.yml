@@ -6,19 +6,30 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: upstream-import
+  cancel-in-progress: false
 jobs:
   import:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Import exact upstream snapshot
+      - name: Import pinned upstream source without replacing workflows
         shell: bash
         run: |
           set -euo pipefail
+          if [ -f pubspec.yaml ]; then
+            echo "Source already present; refusing to overwrite local changes."
+            exit 0
+          fi
           git fetch --no-tags --depth=1 https://github.com/FoxSensei001/LoveIwara.git 08a54ed088fb7a6a30058049dbf4a438652d9bf1
-          git read-tree --reset -u FETCH_HEAD
-          test "$(git write-tree)" = "5b20ccef1ea8d863026022ee91767fdf742830b2"
+          test "$(git rev-parse FETCH_HEAD^{tree})" = "5b20ccef1ea8d863026022ee91767fdf742830b2"
+          git restore --source=FETCH_HEAD --staged --worktree -- . ':!.github/workflows/**'
+          test -f LICENSE
+          test -f pubspec.yaml
+          test -f lib/main.dart
+          test -z "$(git diff --cached --name-only -- .github/workflows)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Import LoveIwara upstream snapshot 08a54ed (MIT)"
+          git commit -m "Import pinned LoveIwara source without upstream workflows"
           git push origin HEAD:main
