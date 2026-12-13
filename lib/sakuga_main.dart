@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:path_provider/path_provider.dart';
 
 import 'booru/booru_api.dart';
 import 'booru/site_settings.dart';
 import 'booru/booru_player.dart';
 import 'booru/hypn_settings.dart';
+import 'booru/quick_tags_download.dart';
 import 'package:i_iwara/app/ui/widgets/glass/liquid_glass_material.dart';
 import 'package:i_iwara/app/ui/widgets/cached_list_image.dart';
 import 'package:i_iwara/app/ui/widgets/media_waterfall_grid.dart';
@@ -57,6 +57,7 @@ class _FeedState extends State<Feed> {
       IconButton(icon:Icon(favorites?Icons.home:Icons.favorite_outline),onPressed:(){setState(()=>favorites=!favorites);if(!favorites&&!history&&posts.isEmpty)load(reset:true);}),
     ]),body:Column(children:[
       if(!favorites&&!history) Padding(padding:const EdgeInsets.all(12),child:TextField(controller:search,textInputAction:TextInputAction.search,onSubmitted:(_)=>load(reset:true),decoration:InputDecoration(hintText:'搜索作画标签 / 原画师',prefixIcon:const Icon(Icons.search),suffixIcon:IconButton(icon:const Icon(Icons.arrow_forward),onPressed:()=>load(reset:true))))),
+      if(!favorites&&!history)QuickSearchTags(key:ValueKey(site.id),siteId:site.id,currentQuery:search.text.trim(),onSearch:(tag){search.text=tag;FocusScope.of(context).unfocus();load(reset:true);}),
       if(!favorites&&!history&&error!=null) ListTile(title:Text(error!),trailing:TextButton(onPressed:()=>load(),child:const Text('重试'))),
       Expanded(child:RefreshIndicator(onRefresh:()=>load(reset:true),child:CustomScrollView(controller:scroll,physics:const AlwaysScrollableScrollPhysics(),slivers:[SliverPadding(padding:const EdgeInsets.all(8),sliver:MediaWaterfallSliver(crossAxisCount:store.read<int>('hypn.columns')??2,itemCount:items.length,itemBuilder:(context,i,width){
         final p=items[i];
@@ -98,8 +99,8 @@ class _DetailState extends State<Detail>{
       final req=await client.getUrl(uri);p.site.headers.forEach(req.headers.set);
       final res=await req.close();
       if(res.statusCode!=200)throw HttpException('HTTP ${res.statusCode}');
-      final dir=await getExternalStorageDirectory()??await getApplicationDocumentsDirectory();
-      final folder=await Directory('${dir.path}/Downloads').create(recursive:true);
+      final folder=await downloadFolder();
+      await folder.create(recursive:true);
       final ext=RegExp(r'\.[a-zA-Z0-9]{1,6}$').firstMatch(uri.path)?.group(0)??'.bin';
       final target=File('${folder.path}/sakuga_${p.site.id}_${p.id}$ext');
       temp=File('${target.path}.part');
