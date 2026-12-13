@@ -17,7 +17,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <application
-        android:label="Love Iwara"
+        android:label="Sakuga Client"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:requestLegacyExternalStorage="true"
@@ -66,48 +66,6 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- Deep Links -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="iwara" />
-            </intent-filter>
-
-            <!-- App Links -->
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" />
-                <data android:host="iwara.tv" />
-                <data android:host="www.iwara.tv" />
-                <data android:host="iwara.ai" />
-                <data android:host="www.iwara.ai" />
-                <data android:pathPattern="/video/.*" />
-                <data android:pathPattern="/video/.*/.*" />
-                <data android:pathPattern="/profile/.*" />
-                <data android:pathPattern="/profile/.*/playlists" />
-                <data android:pathPattern="/playlist/.*" />
-                <data android:pathPattern="/playlist/.*/.*" />
-                <data android:pathPattern="/image/.*" />
-                <data android:pathPattern="/image/.*/.*" />
-                <data android:pathPattern="/forum/.*" />
-                <data android:pathPattern="/forum/.*/support/.*" />
-                <data android:pathPattern="/post/.*" />
-                <data android:pathPattern="/post/.*/.*" />
-                <data android:pathPattern="/poll/.*" />
-            </intent-filter>
-
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data
-                    android:scheme="https"
-                    android:host="news.iwara.tv" />
-            </intent-filter>
-
             <!-- Video file handling - allows app to open video files -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

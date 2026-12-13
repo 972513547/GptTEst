@@ -1,0 +1,46 @@
+name: Sakuga Android
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/**'
+      - 'android/**'
+      - '.github/workflows/sakuga-android.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      PUB_HOSTED_URL: https://pub.dev
+      FRAME_INTERP_DISABLE: '1'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - uses: ./.github/actions/pub-get
+      - name: Analyze Sakuga entry point
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings lib/sakuga_main.dart
+      - name: Build ARM64 APK
+        run: flutter build apk --release --flavor standard --target-platform android-arm64 --target lib/sakuga_main.dart
+      - name: Collect ARM64 APK
+        run: |
+          mkdir -p result
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-standard-release.apk result/Sakuga-Client-arm64.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Sakuga-Client-arm64
+          path: result/Sakuga-Client-arm64.apk
+          if-no-files-found: error
+      - name: Publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "sakuga-${{ github.run_id }}-${{ github.run_attempt }}" result/Sakuga-Client-arm64.apk --target "${{ github.sha }}" --title "Sakuga Client Android" --notes "Initial native client; debug-signed release build. Upstream advanced features are not yet integrated." --prerelease

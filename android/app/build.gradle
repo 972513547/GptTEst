@@ -31,7 +31,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "m.c.g.a.i_iwara"
+        applicationId = "com.sakuga.client"
         minSdk = 24
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -57,7 +57,7 @@ android {
     buildTypes {
         release {
             // 正式构建时启用正式签名
-            signingConfig signingConfigs.release
+            signingConfig signingConfigs.debug
             minifyEnabled false
             shrinkResources false
         }
