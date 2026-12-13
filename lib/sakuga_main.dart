@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:get_storage/get_storage.dart';
@@ -14,12 +15,16 @@ import 'package:i_iwara/app/ui/widgets/glass/liquid_glass_material.dart';
 import 'package:i_iwara/app/ui/widgets/cached_list_image.dart';
 import 'package:i_iwara/app/ui/widgets/media_waterfall_grid.dart';
 
+ThemeData hypnDarkTheme(){
+  final scheme=ColorScheme.fromSeed(seedColor:const Color(0xfff89032),brightness:Brightness.dark);
+  return ThemeData(colorScheme:scheme,useMaterial3:true,scaffoldBackgroundColor:scheme.surface,cardTheme:CardThemeData(color:scheme.surfaceContainerLow),dialogTheme:DialogThemeData(backgroundColor:scheme.surfaceContainerHigh),listTileTheme:ListTileThemeData(textColor:scheme.onSurface,iconColor:scheme.onSurfaceVariant),inputDecorationTheme:InputDecorationTheme(filled:true,fillColor:scheme.surfaceContainerHighest),popupMenuTheme:PopupMenuThemeData(color:scheme.surfaceContainerHigh),bottomSheetTheme:BottomSheetThemeData(backgroundColor:scheme.surfaceContainerHigh),drawerTheme:DrawerThemeData(backgroundColor:scheme.surfaceContainerLow));
+}
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   MediaKit.ensureInitialized();
   await GetStorage.init();
   glassMaterialMode.value=(GetStorage().read<bool>('hypn.glass')??true)?GlassMaterialMode.liquid:GlassMaterialMode.material;
-  runApp(wrapLiquidGlassApplication(child:GlassMaterialScope(child:ValueListenableBuilder<String>(valueListenable:themeChoice,builder:(_,mode,child)=>MaterialApp(title: 'Hypn Client', theme: ThemeData(colorSchemeSeed:const Color(0xfff89032),useMaterial3:true), darkTheme: ThemeData(colorSchemeSeed:const Color(0xfff89032),brightness:Brightness.dark,useMaterial3:true),themeMode:hypnTheme, home: const Feed())))));
+  runApp(wrapLiquidGlassApplication(child:GlassMaterialScope(child:ValueListenableBuilder<String>(valueListenable:themeChoice,builder:(_,mode,child)=>MaterialApp(title: 'Hypn Client',locale:const Locale('zh','CN'),supportedLocales:const [Locale('zh','CN'),Locale('en','US')],localizationsDelegates:GlobalMaterialLocalizations.delegates, theme: ThemeData(colorSchemeSeed:const Color(0xfff89032),useMaterial3:true), darkTheme: hypnDarkTheme(),themeMode:hypnTheme,builder:(context,child)=>MediaQuery(data:MediaQuery.of(context).copyWith(platformBrightness:Theme.of(context).brightness),child:child!), home: const Feed())))));
 }
 class Feed extends StatefulWidget {
   const Feed({super.key});
@@ -64,7 +69,7 @@ class _FeedState extends State<Feed> {
         return Card(clipBehavior:Clip.antiAlias,child:InkWell(onTap:()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>Detail(post:p)));if(mounted)setState((){});},child:AspectRatio(aspectRatio:1.25,child:Stack(fit:StackFit.expand,children:[
           CachedListImage(imageUrl:p.preview.isEmpty?p.file:p.preview,httpHeaders:p.site.headers,fit:BoxFit.cover,placeholder:(_,__)=>const Center(child:CircularProgressIndicator()),errorWidget:(_,__,___)=>const Center(child:Icon(Icons.broken_image))),
           if(p.video)const Center(child:Icon(Icons.play_circle_fill,size:42,color:Colors.white)),
-          Align(alignment:Alignment.bottomCenter,child:Container(color:Colors.black54,padding:const EdgeInsets.all(5),width:double.infinity,child:Text(p.tags,maxLines:1,overflow:TextOverflow.ellipsis)))
+          Align(alignment:Alignment.bottomCenter,child:Container(color:Colors.black54,padding:const EdgeInsets.all(5),width:double.infinity,child:Text(p.tags,maxLines:1,overflow:TextOverflow.ellipsis,style:const TextStyle(color:Colors.white))))
         ]))));
       }))]))),
       if(!favorites&&!history&&loading)const LinearProgressIndicator(),

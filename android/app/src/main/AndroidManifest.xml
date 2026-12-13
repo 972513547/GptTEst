@@ -19,7 +19,8 @@
     <application
         android:label="Hypn Client"
         android:name="${applicationName}"
-        android:icon="@drawable/hypn_launcher"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:requestLegacyExternalStorage="true"
         android:enableOnBackInvokedCallback="false"
         android:fullBackupContent="@xml/backup_rules"

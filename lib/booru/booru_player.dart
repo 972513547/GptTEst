@@ -73,7 +73,7 @@ class _BooruPlayerState extends State<BooruPlayer> with SingleTickerProviderStat
     });
   }
   void updateSeek(double value){setState(()=>seekValue=value);queuePreview(value);}
-  Widget glassPanel(Widget child)=>LiquidGlassScope(backend:glassMaterialMode.value==GlassMaterialMode.liquid?GlassBackend.liquidWidgets:GlassBackend.material,child:GlassMenuPanel(child:GlassSurface(height:null,borderRadius:BorderRadius.circular(24),liquidTouch:false,padding:const EdgeInsets.all(12),child:child)));
+  Widget glassPanel(Widget child)=>Builder(builder:(context){final scheme=Theme.of(context).colorScheme;if(scheme.brightness==Brightness.dark)return Material(color:scheme.surfaceContainerHigh,borderRadius:BorderRadius.circular(24),clipBehavior:Clip.antiAlias,child:Padding(padding:const EdgeInsets.all(12),child:child));return LiquidGlassScope(backend:glassMaterialMode.value==GlassMaterialMode.liquid?GlassBackend.liquidWidgets:GlassBackend.material,child:GlassMenuPanel(child:GlassSurface(height:null,borderRadius:BorderRadius.circular(24),liquidTouch:false,padding:const EdgeInsets.all(12),child:child)));});
   Widget previewWidget()=>Positioned(left:12,right:12,bottom:65,child:LayoutBuilder(builder:(context,c){
     final max=player.state.duration.inMilliseconds;
     final x=max>0?(seekValue!/max).clamp(0.0,1.0)*c.maxWidth:0.0;
@@ -94,14 +94,19 @@ class _BooruPlayerState extends State<BooruPlayer> with SingleTickerProviderStat
   @override void dispose(){hideTimer?.cancel();hudTimer?.cancel();previewTimer?.cancel();previewPlayer?.dispose();progressSub?.cancel();if(!widget.fullscreen){final pos=player.state.position;final end=player.state.duration;if(end.inSeconds>0&&end-pos< const Duration(seconds:3)){unawaited(store.remove(widget.resumeKey));}else if(pos.inSeconds>2){unawaited(store.write(widget.resumeKey,pos.inMilliseconds));}unawaited(ScreenBrightness.instance.resetApplicationScreenBrightness().catchError((Object _){}));}bars.dispose();if(holding)unawaited(player.setRate(oldRate));super.dispose();}
   String time(Duration d){final h=d.inHours;final m=d.inMinutes.remainder(60).toString().padLeft(2,'0');final s=d.inSeconds.remainder(60).toString().padLeft(2,'0');return h>0?'$h:$m:$s':'$m:$s';}
   Future<void> seekBy(int seconds)async{final end=player.state.duration.inMilliseconds;final target=(player.state.position.inMilliseconds+seconds*1000).clamp(0,end).toInt();await player.seek(Duration(milliseconds:target));}
+  bool openingFullscreen=false;
   Future<void> full()async{
     if(widget.fullscreen){Navigator.pop(context);return;}
+    if(openingFullscreen)return;
+    openingFullscreen=true;
     hideTimer?.cancel();
     try{
+      await SystemChrome.setPreferredOrientations([DeviceOrientation.landscapeLeft]);
+      try{await const MethodChannel('i_iwara/orientation').invokeMethod<void>('setOrientation','landscape_left');}on MissingPluginException{}
       await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
       if(!mounted)return;
       await Navigator.push(context,MaterialPageRoute(builder:(_)=>Scaffold(backgroundColor:Colors.black,body:Center(child:BooruPlayer(controller:widget.controller,title:widget.title,resumeKey:widget.resumeKey,mediaUrl:widget.mediaUrl,headers:widget.headers,fullscreen:true)))));
-    }finally{await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);if(mounted)showBars();}
+    }finally{try{await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);try{await const MethodChannel('i_iwara/orientation').invokeMethod<void>('setOrientation','portrait');}on MissingPluginException{}await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);}finally{openingFullscreen=false;if(mounted)showBars();}}
   }
   Widget button(PlayerSymbol symbol,String tooltip,VoidCallback tap)=>IconButton(tooltip:tooltip,onPressed:tap,visualDensity:VisualDensity.compact,icon:PlayerIcon(symbol,size:widget.fullscreen?20:18,color:Colors.white));
   Future<void> settings()async{
