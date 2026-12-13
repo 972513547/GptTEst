@@ -37,22 +37,57 @@ class _FeedState extends State<Feed> {
   BooruSite site=currentSite();
   List<Post> posts=[];
   int page=1, generation=0;
+  int? total;
+  bool hasNext=false;
+  String activeQuery='';
   bool loading=false, ended=false, favorites=false, history=false;
   String? error;
-  @override void initState(){super.initState();scroll.addListener((){if(scroll.hasClients&&scroll.position.extentAfter<500) load();});load();}
+  @override void initState(){super.initState();load(reset:true);}
   @override void dispose(){search.dispose();scroll.dispose();super.dispose();}
-  Future<void> load({bool reset=false}) async {
+  int? get lastPage=>total==null?null:((total!+booruPageSize-1)~/booruPageSize).clamp(1,2147483647).toInt();
+  Future<void> load({bool reset=false,int? targetPage}) async {
     if(favorites||history)return;
-    if(!reset && (loading||ended))return;
-    if(reset){generation++;page=1;posts=[];ended=false;}
-    final token=generation;
-    setState((){loading=true;error=null;});
+    if(reset){activeQuery=search.text.trim();total=null;page=1;hasNext=false;}
+    final target=reset?1:(targetPage??page);
+    if(target<1||(!reset&&lastPage!=null&&target>lastPage!))return;
+    if(loading&&!reset&&targetPage==null)return;
+    final token=++generation;
+    setState((){loading=true;error=null;posts=[];page=target;hasNext=false;});
+    if(scroll.hasClients)scroll.jumpTo(0);
     try {
-      final result=await fetchPosts(site,search.text.trim(),page);
+      final result=await fetchBooruPage(site,activeQuery,target);
       if(!mounted||token!=generation)return;
-      setState((){final existing=posts.map((p)=>p.id).toSet();posts.addAll(result.where((p)=>existing.add(p.id)));page++;ended=result.isEmpty;});
+      setState((){
+        posts=result.posts;
+        total=result.total??total;
+        if(total==null&&result.rawCount>0&&result.rawCount<booruPageSize){
+          total=(target-1)*booruPageSize+result.rawCount;
+        }else if(total==null&&target==1&&result.rawCount==0){total=0;}
+        hasNext=total!=null?target*booruPageSize<total!:result.rawCount>=booruPageSize;
+        ended=!hasNext;
+      });
     } catch(e){if(mounted&&token==generation)setState(()=>error=e.toString());}
     finally{if(mounted&&token==generation)setState(()=>loading=false);}
+  }
+  Future<void> jumpPage()async{
+    final controller=TextEditingController(text:'$page');
+    final requested=await showDialog<int>(context:context,builder:(c)=>AlertDialog(title:const Text('跳转页码'),content:TextField(controller:controller,keyboardType:TextInputType.number,autofocus:true,decoration:InputDecoration(labelText:'页码',helperText:lastPage==null?'输入大于 0 的页码':'1 - ${lastPage!}'),onSubmitted:(v){final n=int.tryParse(v);if(n!=null&&n>0&&(lastPage==null||n<=lastPage!))Navigator.pop(c,n);}),actions:[TextButton(onPressed:()=>Navigator.pop(c),child:const Text('取消')),FilledButton(onPressed:(){final n=int.tryParse(controller.text);if(n!=null&&n>0&&(lastPage==null||n<=lastPage!))Navigator.pop(c,n);},child:const Text('跳转'))]));
+    controller.dispose();
+    if(mounted&&requested!=null)await load(targetPage:requested);
+  }
+  Widget pagination(){
+    final count=total;
+    final remaining=count==null?null:(count-page*booruPageSize).clamp(0,count).toInt();
+    return Column(mainAxisSize:MainAxisSize.min,children:[
+      Padding(padding:const EdgeInsets.symmetric(horizontal:12,vertical:4),child:Align(alignment:Alignment.centerLeft,child:Text(count==null?'筛选总数：网站未提供 · 本页 ${posts.length} 项':'筛选结果：$count 项 · 本页 ${posts.length} 项 · 后续 ${remaining!} 项',style:Theme.of(context).textTheme.bodySmall))),
+      Row(mainAxisAlignment:MainAxisAlignment.center,children:[
+        IconButton(tooltip:'首页',onPressed:loading||page==1?null:()=>load(targetPage:1),icon:const Icon(Icons.first_page)),
+        IconButton(tooltip:'上一页',onPressed:loading||page==1?null:()=>load(targetPage:page-1),icon:const Icon(Icons.chevron_left)),
+        TextButton(onPressed:loading?null:jumpPage,child:Text(lastPage==null?'第 $page 页':'$page / ${lastPage!} 页')),
+        IconButton(tooltip:'下一页',onPressed:loading||!hasNext?null:()=>load(targetPage:page+1),icon:const Icon(Icons.chevron_right)),
+        IconButton(tooltip:'末页',onPressed:loading||lastPage==null||page==lastPage?null:()=>load(targetPage:lastPage!),icon:const Icon(Icons.last_page)),
+      ]),
+    ]);
   }
   Future<void> openSettings()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>const SiteSettings()));if(!mounted)return;setState((){site=currentSite();favorites=false;history=false;search.clear();});load(reset:true);}
   List<Post> saved()=> (store.read<List>(site.key('favorites'))??[]).whereType<Map>().map((e)=>Post(site,Map<String,dynamic>.from(e))).toList();
@@ -63,8 +98,9 @@ class _FeedState extends State<Feed> {
     ]),body:Column(children:[
       if(!favorites&&!history) Padding(padding:const EdgeInsets.all(12),child:TextField(controller:search,textInputAction:TextInputAction.search,onSubmitted:(_)=>load(reset:true),decoration:InputDecoration(hintText:'搜索作画标签 / 原画师',prefixIcon:const Icon(Icons.search),suffixIcon:IconButton(icon:const Icon(Icons.arrow_forward),onPressed:()=>load(reset:true))))),
       if(!favorites&&!history)QuickSearchTags(key:ValueKey(site.id),siteId:site.id,currentQuery:search.text.trim(),onSearch:(tag){search.text=tag;FocusScope.of(context).unfocus();load(reset:true);}),
+      if(!favorites&&!history&&error==null&&!loading&&posts.isEmpty)const Padding(padding:EdgeInsets.all(8),child:Text('本页没有匹配结果')),
       if(!favorites&&!history&&error!=null) ListTile(title:Text(error!),trailing:TextButton(onPressed:()=>load(),child:const Text('重试'))),
-      Expanded(child:RefreshIndicator(onRefresh:()=>load(reset:true),child:CustomScrollView(controller:scroll,physics:const AlwaysScrollableScrollPhysics(),slivers:[SliverPadding(padding:const EdgeInsets.all(8),sliver:MediaWaterfallSliver(crossAxisCount:store.read<int>('hypn.columns')??2,itemCount:items.length,itemBuilder:(context,i,width){
+      Expanded(child:RefreshIndicator(onRefresh:()=>load(targetPage:page),child:CustomScrollView(controller:scroll,physics:const AlwaysScrollableScrollPhysics(),slivers:[SliverPadding(padding:const EdgeInsets.all(8),sliver:MediaWaterfallSliver(crossAxisCount:store.read<int>('hypn.columns')??2,itemCount:items.length,itemBuilder:(context,i,width){
         final p=items[i];
         return Card(clipBehavior:Clip.antiAlias,child:InkWell(onTap:()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>Detail(post:p)));if(mounted)setState((){});},child:AspectRatio(aspectRatio:1.25,child:Stack(fit:StackFit.expand,children:[
           CachedListImage(imageUrl:p.preview.isEmpty?p.file:p.preview,httpHeaders:p.site.headers,fit:BoxFit.cover,placeholder:(_,__)=>const Center(child:CircularProgressIndicator()),errorWidget:(_,__,___)=>const Center(child:Icon(Icons.broken_image))),
@@ -73,7 +109,7 @@ class _FeedState extends State<Feed> {
         ]))));
       }))]))),
       if(!favorites&&!history&&loading)const LinearProgressIndicator(),
-      if(!favorites&&!history&&!loading&&!ended)TextButton(onPressed:()=>load(),child:const Text('加载更多'))
+      if(!favorites&&!history)pagination()
     ]));
   }
 }

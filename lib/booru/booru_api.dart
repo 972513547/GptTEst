@@ -23,11 +23,22 @@ class BooruSite {
     return u.replace(queryParameters:{...u.queryParameters,
       if(engine=='gelbooru') ...{'page':'dapi','s':'post','q':'index','pid':'${page-1}',if(format!='xml')'json':'1'}
       else 'page':'$page',
-      'limit':'24','tags':tags,
+      'limit':'$booruPageSize','tags':tags,
       if(engine=='gelbooru'&&apiKey!=null&&apiKey.isNotEmpty)'api_key':apiKey,
       if(engine=='gelbooru'&&userId!=null&&userId.isNotEmpty)'user_id':userId,
     });
   }
+}
+const booruPageSize=24;
+class BooruPage {
+  final List<Post> posts;
+  final int? total;
+  final int rawCount;
+  const BooruPage(this.posts,this.total,this.rawCount);
+}
+int? parseBooruCount(dynamic value){
+  final n=int.tryParse('$value');
+  return n!=null&&n>=0?n:null;
 }
 class Post {
   final BooruSite site;
@@ -45,19 +56,24 @@ class Post {
   String get preview=>url('preview_url').isNotEmpty?url('preview_url'):url('sample_url');
   bool get video=>RegExp(r'\.(mp4|webm|m4v|mov|mkv)$',caseSensitive:false).hasMatch(Uri.tryParse(file)?.path??'');
 }
-List<Post> parsePosts(BooruSite site,String body){
+BooruPage parseBooruPage(BooruSite site,String body){
   final text=body.trim().replaceFirst('\uFEFF','').trim();
   late List rows;
+  int? total;
   if(text.startsWith('<')){
     if(RegExp(r'<!\s*(DOCTYPE|ENTITY)',caseSensitive:false).hasMatch(text))throw const FormatException('不支持 DTD / ENTITY');
     final root=XmlDocument.parse(text).rootElement;
     if(root.name.local!='posts')throw const FormatException('不是 DAPI XML 作品列表');
+    total=parseBooruCount(root.getAttribute('count'));
     rows=root.findElements('post').map((p)=>{for(final a in p.attributes)a.name.local:a.value}).toList();
   }else{
     final decoded=jsonDecode(text);
     if(decoded is List){rows=decoded;}
     else if(decoded is Map){
+      final attributes=decoded['@attributes'];
+      total=parseBooruCount(attributes is Map?attributes['count']:decoded['count']??decoded['total']);
       final value=decoded['post']??decoded['posts'];
+      if(total==null&&value is Map){final attrs=value['@attributes'];total=parseBooruCount(attrs is Map?attrs['count']:value['count']);}
       if(value is List){rows=value;}
       else if(value is Map&&value['post'] is List){rows=value['post'] as List;}
       else if(value is Map&&value.containsKey('id')){rows=[value];}
@@ -67,9 +83,11 @@ List<Post> parsePosts(BooruSite site,String body){
   }
   final result=rows.whereType<Map>().where((r)=>RegExp(r'^\d+$').hasMatch('${r['id']}')).map((r)=>Post(site,Map<String,dynamic>.from(r))).where((p)=>p.file.isNotEmpty).toList();
   if(rows.isNotEmpty&&result.isEmpty)throw const FormatException('响应缺少兼容的 HTTPS 媒体地址或 ID');
-  return result;
+  return BooruPage(result,total,rows.length);
 }
-Future<List<Post>> fetchPosts(BooruSite site,String tags,int page) async{
+List<Post> parsePosts(BooruSite site,String body)=>parseBooruPage(site,body).posts;
+Future<List<Post>> fetchPosts(BooruSite site,String tags,int page) async=>(await fetchBooruPage(site,tags,page)).posts;
+Future<BooruPage> fetchBooruPage(BooruSite site,String tags,int page) async{
   const vault=FlutterSecureStorage();
   final key=site.engine=='gelbooru'?await vault.read(key:site.key('apiKey')):null;
   final user=site.engine=='gelbooru'?await vault.read(key:site.key('userId')):null;
@@ -87,7 +105,7 @@ Future<List<Post>> fetchPosts(BooruSite site,String tags,int page) async{
       if(length>4000000)throw const FormatException('API 响应过大');
       buffer.write(chunk);
     }
-    return parsePosts(site,buffer.toString());
+    return parseBooruPage(site,buffer.toString());
   }on FormatException{throw const FormatException('无法解析 API 响应，请检查站点类型、接口路径或媒体字段');}
   on SocketException{throw const HttpException('无法连接网站');}
   finally{client.close(force:true);}
