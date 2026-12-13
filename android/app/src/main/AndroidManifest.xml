@@ -17,9 +17,9 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <application
-        android:label="Sakuga Client"
+        android:label="Hypn Client"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/hypn_launcher"
         android:requestLegacyExternalStorage="true"
         android:enableOnBackInvokedCallback="false"
         android:fullBackupContent="@xml/backup_rules"

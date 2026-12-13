@@ -9,6 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import 'booru/booru_api.dart';
 import 'booru/site_settings.dart';
 import 'booru/booru_player.dart';
+import 'booru/hypn_settings.dart';
 import 'package:i_iwara/app/ui/widgets/glass/liquid_glass_material.dart';
 import 'package:i_iwara/app/ui/widgets/cached_list_image.dart';
 import 'package:i_iwara/app/ui/widgets/media_waterfall_grid.dart';
@@ -17,8 +18,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   MediaKit.ensureInitialized();
   await GetStorage.init();
-  glassMaterialMode.value=GlassMaterialMode.liquid;
-  runApp(wrapLiquidGlassApplication(child:GlassMaterialScope(child:MaterialApp(title: 'Sakuga Client', theme: ThemeData(colorSchemeSeed:const Color(0xfff89032),useMaterial3:true), darkTheme: ThemeData(colorSchemeSeed:const Color(0xfff89032),brightness:Brightness.dark,useMaterial3:true),themeMode:ThemeMode.system, home: const Feed()))));
+  glassMaterialMode.value=(GetStorage().read<bool>('hypn.glass')??true)?GlassMaterialMode.liquid:GlassMaterialMode.material;
+  runApp(wrapLiquidGlassApplication(child:GlassMaterialScope(child:ValueListenableBuilder<String>(valueListenable:themeChoice,builder:(_,mode,child)=>MaterialApp(title: 'Hypn Client', theme: ThemeData(colorSchemeSeed:const Color(0xfff89032),useMaterial3:true), darkTheme: ThemeData(colorSchemeSeed:const Color(0xfff89032),brightness:Brightness.dark,useMaterial3:true),themeMode:hypnTheme, home: const Feed())))));
 }
 class Feed extends StatefulWidget {
   const Feed({super.key});
@@ -31,12 +32,12 @@ class _FeedState extends State<Feed> {
   BooruSite site=currentSite();
   List<Post> posts=[];
   int page=1, generation=0;
-  bool loading=false, ended=false, favorites=false;
+  bool loading=false, ended=false, favorites=false, history=false;
   String? error;
   @override void initState(){super.initState();scroll.addListener((){if(scroll.hasClients&&scroll.position.extentAfter<500) load();});load();}
   @override void dispose(){search.dispose();scroll.dispose();super.dispose();}
   Future<void> load({bool reset=false}) async {
-    if(favorites)return;
+    if(favorites||history)return;
     if(!reset && (loading||ended))return;
     if(reset){generation++;page=1;posts=[];ended=false;}
     final token=generation;
@@ -48,16 +49,16 @@ class _FeedState extends State<Feed> {
     } catch(e){if(mounted&&token==generation)setState(()=>error=e.toString());}
     finally{if(mounted&&token==generation)setState(()=>loading=false);}
   }
-  Future<void> openSettings()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>const SiteSettings()));if(!mounted)return;setState((){site=currentSite();favorites=false;search.clear();});load(reset:true);}
+  Future<void> openSettings()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>const SiteSettings()));if(!mounted)return;setState((){site=currentSite();favorites=false;history=false;search.clear();});load(reset:true);}
   List<Post> saved()=> (store.read<List>(site.key('favorites'))??[]).whereType<Map>().map((e)=>Post(site,Map<String,dynamic>.from(e))).toList();
   @override Widget build(BuildContext context){
-    final items=favorites?saved():posts;
-    return Scaffold(drawer:Drawer(child:SafeArea(child:ListView(children:[DrawerHeader(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Icon(Icons.animation,size:46),const Text('Sakuga Client',style:TextStyle(fontSize:24)),Text(site.name)])),ListTile(leading:const Icon(Icons.home),title:const Text('首页'),onTap:(){Navigator.pop(context);setState(()=>favorites=false);}),ListTile(leading:const Icon(Icons.favorite_border),title:const Text('收藏'),onTap:(){Navigator.pop(context);setState(()=>favorites=true);}),ListTile(leading:const Icon(Icons.settings),title:const Text('网站管理'),onTap:(){Navigator.pop(context);openSettings();})]))),appBar:AppBar(title:Text(site.name),actions:[IconButton(icon:const Icon(Icons.language),onPressed:openSettings),
-      IconButton(icon:Icon(favorites?Icons.home:Icons.favorite_outline),onPressed:(){setState(()=>favorites=!favorites);if(!favorites&&posts.isEmpty)load(reset:true);}),
+    final items=history?(store.read<List>(site.key('history'))??[]).whereType<Map>().map((e)=>Post(site,Map<String,dynamic>.from(e))).toList():favorites?saved():posts;
+    return Scaffold(drawer:Drawer(child:SafeArea(child:ListView(children:[DrawerHeader(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Icon(Icons.animation,size:46),const Text('Hypn Client',style:TextStyle(fontSize:24)),Text(site.name)])),ListTile(leading:const Icon(Icons.home),title:const Text('首页'),onTap:(){Navigator.pop(context);setState((){favorites=false;history=false;});}),ListTile(leading:const Icon(Icons.favorite_border),title:const Text('收藏'),onTap:(){Navigator.pop(context);setState((){favorites=true;history=false;});}),ListTile(leading:const Icon(Icons.settings),title:const Text('设置'),onTap:(){Navigator.pop(context);Navigator.push(context,MaterialPageRoute(builder:(_)=>const HypnSettings())).then((_) {if(mounted){setState((){site=currentSite();favorites=false;history=false;});load(reset:true);}});}),ListTile(leading:const Icon(Icons.person_outline),title:const Text('我的'),onTap:(){Navigator.pop(context);Navigator.push(context,MaterialPageRoute(builder:(_)=>HypnMe(favorites:(){if(mounted)setState((){favorites=true;history=false;});},history:(){if(mounted)setState((){history=true;favorites=false;});}))).then((_) {if(mounted)setState((){});});})]))),appBar:AppBar(title:Text(site.name),actions:[IconButton(icon:const Icon(Icons.language),onPressed:openSettings),
+      IconButton(icon:Icon(favorites?Icons.home:Icons.favorite_outline),onPressed:(){setState(()=>favorites=!favorites);if(!favorites&&!history&&posts.isEmpty)load(reset:true);}),
     ]),body:Column(children:[
-      if(!favorites) Padding(padding:const EdgeInsets.all(12),child:TextField(controller:search,textInputAction:TextInputAction.search,onSubmitted:(_)=>load(reset:true),decoration:InputDecoration(hintText:'搜索作画标签 / 原画师',prefixIcon:const Icon(Icons.search),suffixIcon:IconButton(icon:const Icon(Icons.arrow_forward),onPressed:()=>load(reset:true))))),
-      if(!favorites&&error!=null) ListTile(title:Text(error!),trailing:TextButton(onPressed:()=>load(),child:const Text('重试'))),
-      Expanded(child:RefreshIndicator(onRefresh:()=>load(reset:true),child:CustomScrollView(controller:scroll,physics:const AlwaysScrollableScrollPhysics(),slivers:[SliverPadding(padding:const EdgeInsets.all(8),sliver:MediaWaterfallSliver(crossAxisCount:2,itemCount:items.length,itemBuilder:(context,i,width){
+      if(!favorites&&!history) Padding(padding:const EdgeInsets.all(12),child:TextField(controller:search,textInputAction:TextInputAction.search,onSubmitted:(_)=>load(reset:true),decoration:InputDecoration(hintText:'搜索作画标签 / 原画师',prefixIcon:const Icon(Icons.search),suffixIcon:IconButton(icon:const Icon(Icons.arrow_forward),onPressed:()=>load(reset:true))))),
+      if(!favorites&&!history&&error!=null) ListTile(title:Text(error!),trailing:TextButton(onPressed:()=>load(),child:const Text('重试'))),
+      Expanded(child:RefreshIndicator(onRefresh:()=>load(reset:true),child:CustomScrollView(controller:scroll,physics:const AlwaysScrollableScrollPhysics(),slivers:[SliverPadding(padding:const EdgeInsets.all(8),sliver:MediaWaterfallSliver(crossAxisCount:store.read<int>('hypn.columns')??2,itemCount:items.length,itemBuilder:(context,i,width){
         final p=items[i];
         return Card(clipBehavior:Clip.antiAlias,child:InkWell(onTap:()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>Detail(post:p)));if(mounted)setState((){});},child:AspectRatio(aspectRatio:1.25,child:Stack(fit:StackFit.expand,children:[
           CachedListImage(imageUrl:p.preview.isEmpty?p.file:p.preview,httpHeaders:p.site.headers,fit:BoxFit.cover,placeholder:(_,__)=>const Center(child:CircularProgressIndicator()),errorWidget:(_,__,___)=>const Center(child:Icon(Icons.broken_image))),
@@ -65,8 +66,8 @@ class _FeedState extends State<Feed> {
           Align(alignment:Alignment.bottomCenter,child:Container(color:Colors.black54,padding:const EdgeInsets.all(5),width:double.infinity,child:Text(p.tags,maxLines:1,overflow:TextOverflow.ellipsis)))
         ]))));
       }))]))),
-      if(!favorites&&loading)const LinearProgressIndicator(),
-      if(!favorites&&!loading&&!ended)TextButton(onPressed:()=>load(),child:const Text('加载更多'))
+      if(!favorites&&!history&&loading)const LinearProgressIndicator(),
+      if(!favorites&&!history&&!loading&&!ended)TextButton(onPressed:()=>load(),child:const Text('加载更多'))
     ]));
   }
 }
@@ -84,8 +85,8 @@ class _DetailState extends State<Detail>{
   Post get p=>widget.post;
   List<Map<String,dynamic>> get saved=>(store.read<List>(p.site.key('favorites'))??[]).whereType<Map>().map((e)=>Map<String,dynamic>.from(e)).toList();
   bool get favorite=>saved.any((e)=>'${e['id']}'==p.id);
-  @override void initState(){super.initState();if(p.video){player=Player();controller=VideoController(player!);unawaited(open());}}
-  Future<void> open() async{try{await player!.setPlaylistMode(PlaylistMode.single);final resume=store.read<int>(p.site.key('resume.${p.id}'))??0;await player!.open(Media(p.file,httpHeaders:p.site.headers));if(resume>0){await player!.seek(Duration(milliseconds:resume));}}catch(e){if(mounted)setState(()=>message=e.toString());}}
+  @override void initState(){super.initState();final recent=(store.read<List>(p.site.key('history'))??[]).whereType<Map>().map((e)=>Map<String,dynamic>.from(e)).where((e)=>'${e['id']}'!=p.id).toList();recent.insert(0,p.data);unawaited(store.write(p.site.key('history'),recent.take(200).toList()));if(p.video){player=Player();controller=VideoController(player!);unawaited(open());}}
+  Future<void> open() async{try{await player!.setPlaylistMode(PlaylistMode.single);final resume=store.read<int>(p.site.key('resume.${p.id}'))??0;await player!.setRate(store.read<double>('hypn.rate')??1.0);await player!.open(Media(p.file,httpHeaders:p.site.headers),play:store.read<bool>('hypn.autoplay')??true);if(resume>0&&(store.read<bool>('hypn.resume')??true)){await player!.seek(Duration(milliseconds:resume));}}catch(e){if(mounted)setState(()=>message=e.toString());}}
   @override void dispose(){player?.dispose();super.dispose();}
   Future<void> toggle() async {final list=saved;if(favorite){list.removeWhere((e)=>'${e['id']}'==p.id);}else{list.add(p.data);}await store.write(p.site.key('favorites'),list);if(mounted)setState((){});}
   Future<void> download() async {

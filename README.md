@@ -1,4 +1,4 @@
-# Sakuga Client
+# Hypn Client
 
 **面向动画作画爱好者的非官方 Sakugabooru Android 客户端。**
 
@@ -37,6 +37,13 @@ Sakuga Client 使用 Flutter 和 Media Kit 提供独立的动画作画浏览与�
 ## 版本更新日志（Changelog）
 
 > 以下版本号用于区分开发阶段；GitHub Releases 当前仍使用自动构建标签，并非正式语义化版本标签。最新版本置顶。
+
+### v0.4.0 — Hypn Client
+
+- 应用名称更新为 Hypn Client，保留包名及现有 Release 规则。
+- 新增按原版分组结构适配的设置与本地个人中心，主题、玻璃、网格、播放器设置、收藏、历史与下载管理。
+- Iwara 专属社区及增强功能不进入新设置页。
+- 原版设置及个人中心的完整一比一适配和图标资源仍需验收。
 
 ### v0.3.2 — 液态玻璃与进度预览
 

@@ -58,6 +58,7 @@ class _BooruPlayerState extends State<BooruPlayer> with SingleTickerProviderStat
     } catch (_) {if(mounted)setState(()=>previewFailed=true);}
   }
   void queuePreview(double value){
+    if(!(store.read<bool>('hypn.preview')??true))return;
     pendingPreview=value;
     if(previewPlayer==null&&!previewFailed)unawaited(preparePreview());
     if(!previewReady||previewFailed||previewBusy||previewTimer?.isActive==true)return;
@@ -72,7 +73,7 @@ class _BooruPlayerState extends State<BooruPlayer> with SingleTickerProviderStat
     });
   }
   void updateSeek(double value){setState(()=>seekValue=value);queuePreview(value);}
-  Widget glassPanel(Widget child)=>LiquidGlassScope(backend:GlassBackend.liquidWidgets,child:GlassMenuPanel(child:GlassSurface(height:null,borderRadius:BorderRadius.circular(24),liquidTouch:false,padding:const EdgeInsets.all(12),child:child)));
+  Widget glassPanel(Widget child)=>LiquidGlassScope(backend:glassMaterialMode.value==GlassMaterialMode.liquid?GlassBackend.liquidWidgets:GlassBackend.material,child:GlassMenuPanel(child:GlassSurface(height:null,borderRadius:BorderRadius.circular(24),liquidTouch:false,padding:const EdgeInsets.all(12),child:child)));
   Widget previewWidget()=>Positioned(left:12,right:12,bottom:65,child:LayoutBuilder(builder:(context,c){
     final max=player.state.duration.inMilliseconds;
     final x=max>0?(seekValue!/max).clamp(0.0,1.0)*c.maxWidth:0.0;
@@ -114,7 +115,7 @@ class _BooruPlayerState extends State<BooruPlayer> with SingleTickerProviderStat
   }
   @override Widget build(BuildContext context)=>LayoutBuilder(builder:(context,box)=>PlayerBoxScope(size:Size(box.maxWidth,box.maxHeight),child:ColoredBox(color:Colors.black,child:Stack(fit:StackFit.expand,children:[
     AspectCorrectedVideo(controller:widget.controller,controls:null),
-    LayoutBuilder(builder:(context,c)=>GestureDetector(behavior:HitTestBehavior.opaque,onTap:toggleBars,onDoubleTapDown:locked?null:(d){final x=d.localPosition.dx/c.maxWidth;if(x<.33){unawaited(seekBy(-10));}else if(x>.67){unawaited(seekBy(10));}else{unawaited(player.playOrPause());}showBars();},onDoubleTap:locked?null:(){},onVerticalDragStart:locked?null:(d){adjustBrightness=d.localPosition.dx<c.maxWidth/2;hideTimer?.cancel();},onVerticalDragUpdate:locked?null:(d){changeVertical(-d.delta.dy/c.maxHeight);},onVerticalDragEnd:locked?null:(_){showBars();},onVerticalDragCancel:(){showBars();},onLongPressStart:locked?null:(_){oldRate=player.state.rate;holding=true;player.setRate(2);setState((){});},onLongPressEnd:locked?null:(_){player.setRate(oldRate);setState(()=>holding=false);},onHorizontalDragStart:locked?null:(_){hideTimer?.cancel();updateSeek(player.state.position.inMilliseconds.toDouble());},onHorizontalDragUpdate:locked?null:(d){updateSeek(((seekValue??0)+d.delta.dx/c.maxWidth*90000).clamp(0,player.state.duration.inMilliseconds.toDouble()).toDouble());},onHorizontalDragEnd:locked?null:(_){if(seekValue!=null)player.seek(Duration(milliseconds:seekValue!.round()));setState(()=>seekValue=null);showBars();},onHorizontalDragCancel:(){setState(()=>seekValue=null);showBars();})),
+    LayoutBuilder(builder:(context,c)=>GestureDetector(behavior:HitTestBehavior.opaque,onTap:toggleBars,onDoubleTapDown:locked?null:(d){final x=d.localPosition.dx/c.maxWidth;if(x<.33){unawaited(seekBy(-10));}else if(x>.67){unawaited(seekBy(10));}else{unawaited(player.playOrPause());}showBars();},onDoubleTap:locked?null:(){},onVerticalDragStart:(locked||!(store.read<bool>('hypn.gestures')??true))?null:(d){adjustBrightness=d.localPosition.dx<c.maxWidth/2;hideTimer?.cancel();},onVerticalDragUpdate:(locked||!(store.read<bool>('hypn.gestures')??true))?null:(d){changeVertical(-d.delta.dy/c.maxHeight);},onVerticalDragEnd:locked?null:(_){showBars();},onVerticalDragCancel:(){showBars();},onLongPressStart:locked?null:(_){oldRate=player.state.rate;holding=true;player.setRate(2);setState((){});},onLongPressEnd:locked?null:(_){player.setRate(oldRate);setState(()=>holding=false);},onHorizontalDragStart:locked?null:(_){hideTimer?.cancel();updateSeek(player.state.position.inMilliseconds.toDouble());},onHorizontalDragUpdate:locked?null:(d){updateSeek(((seekValue??0)+d.delta.dx/c.maxWidth*90000).clamp(0,player.state.duration.inMilliseconds.toDouble()).toDouble());},onHorizontalDragEnd:locked?null:(_){if(seekValue!=null)player.seek(Duration(milliseconds:seekValue!.round()));setState(()=>seekValue=null);showBars();},onHorizontalDragCancel:(){setState(()=>seekValue=null);showBars();})),
     if(hudText!=null)Center(child:DecoratedBox(decoration:BoxDecoration(color:Colors.black54,borderRadius:BorderRadius.circular(12)),child:Padding(padding:const EdgeInsets.all(12),child:PlayerHudMessage(symbol:hudSymbol,text:hudText!)))),
     if(holding)const Align(alignment:Alignment.topCenter,child:Padding(padding:EdgeInsets.all(12),child:PlayerHudMessage(symbol:PlayerSymbol.speed,text:'2x'))),
     if(seekValue!=null)previewWidget(),
