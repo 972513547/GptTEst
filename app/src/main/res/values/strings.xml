@@ -1,6 +1,0 @@
-<resources>
-    <string name="app_name">时序倒计时</string>
-    <string name="widget_name">时序 · 最近倒计时</string>
-    <string name="widget_empty">还没有进行中的倒计时</string>
-    <string name="widget_hint">点击打开时序</string>
-</resources>
