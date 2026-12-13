@@ -37,6 +37,14 @@ Sakuga Client 使用 Flutter 和 Media Kit 提供独立的动画作画浏览与�
 
 > 以下版本号用于区分开发阶段；GitHub Releases 当前仍使用自动构建标签，并非正式语义化版本标签。最新版本置顶。
 
+### v0.3.0 — 原版播放器移植预览
+
+状态：源码开发提交，待构建及真机验证。
+
+- 直接复用 LoveIwara 的 PlayerIcon、AspectCorrectedVideo 和 ToolbarFadeVisibility。
+- 新增 Booru 播放器桥接层：上下工具栏、进度拖动、双击快进/快退、长按倍速、锁定、全屏、音量与倍速设置。
+- 原始 MyVideoScreen 与完整工具栏依赖 Iwara 专用控制器及服务；本版尚未达到完整 1:1 移植，队列、预览帧、亮度手势等仍待适配。
+
 ### v0.2.1 — 第二版预览修复
 
 状态：代码已提交，APK 构建中，尚未确认发布。

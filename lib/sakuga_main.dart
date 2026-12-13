@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 
 import 'booru/booru_api.dart';
 import 'booru/site_settings.dart';
+import 'booru/booru_player.dart';
 import 'package:i_iwara/app/ui/widgets/cached_list_image.dart';
 import 'package:i_iwara/app/ui/widgets/media_waterfall_grid.dart';
 
@@ -106,7 +107,7 @@ class _DetailState extends State<Detail>{
     finally{client.close(force:true);if(mounted)setState(()=>downloading=false);}
   }
   @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text('#${p.id}'),actions:[IconButton(onPressed:toggle,icon:Icon(favorite?Icons.favorite:Icons.favorite_border)),IconButton(onPressed:downloading?null:download,icon:const Icon(Icons.download))]),body:ListView(children:[
-    AspectRatio(aspectRatio:16/9,child:controller!=null?Video(controller:controller!):InteractiveViewer(child:Image.network(p.file,headers:p.site.headers,fit:BoxFit.contain))),
+    AspectRatio(aspectRatio:16/9,child:controller!=null?BooruPlayer(controller:controller!,title:'#${p.id}'):InteractiveViewer(child:Image.network(p.file,headers:p.site.headers,fit:BoxFit.contain))),
     if(downloading)const LinearProgressIndicator(),
     if(message!=null)Padding(padding:const EdgeInsets.all(12),child:Text(message!)),
     ListTile(title:Text('评分：${p.data['score']??'-'}'),subtitle:Text('${p.data['width']??'-'} × ${p.data['height']??'-'}')),
