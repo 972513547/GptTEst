@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:media_kit/media_kit.dart';
@@ -7,41 +6,16 @@ import 'package:media_kit_video/media_kit_video.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:path_provider/path_provider.dart';
 
-const base = 'https://www.sakugabooru.com';
-const headers = {'User-Agent': 'SakugaClient/0.1 (Android)', 'Referer': base};
+import 'booru/booru_api.dart';
+import 'booru/site_settings.dart';
+import 'package:i_iwara/app/ui/widgets/cached_list_image.dart';
+import 'package:i_iwara/app/ui/widgets/media_waterfall_grid.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   MediaKit.ensureInitialized();
   await GetStorage.init();
-  runApp(MaterialApp(title: 'Sakuga Client', theme: ThemeData.dark(useMaterial3: true), home: const Feed()));
-}
-class Post {
-  final Map<String,dynamic> data;
-  Post(this.data);
-  String get id => '${data['id']}';
-  String get tags => '${data['tags'] ?? ''}';
-  String url(String key) {
-    final value = data[key]?.toString() ?? '';
-    if (value.isEmpty) return '';
-    final uri = Uri.parse(base).resolve(value);
-    return uri.scheme == 'https' ? uri.toString() : '';
-  }
-  String get file => url('file_url');
-  String get preview => url('preview_url').isNotEmpty ? url('preview_url') : url('sample_url');
-  bool get video => RegExp(r'\.(mp4|webm|m4v|mov)$',caseSensitive:false).hasMatch(Uri.tryParse(file)?.path ?? '');
-}
-Future<List<Post>> fetchPosts(String tags,int page) async {
-  final client = HttpClient()..connectionTimeout = const Duration(seconds:20);
-  try {
-    final req = await client.getUrl(Uri.parse('$base/post.json').replace(queryParameters: {'tags':tags,'page':'$page','limit':'24'}));
-    headers.forEach(req.headers.set);
-    final response = await req.close().timeout(const Duration(seconds:30));
-    if(response.statusCode != 200) throw HttpException('HTTP ${response.statusCode}');
-    final decoded = jsonDecode(await response.transform(utf8.decoder).join());
-    final rows = decoded is List ? decoded : (decoded as Map)['posts'] as List;
-    return rows.whereType<Map>().map((e)=>Post(Map<String,dynamic>.from(e))).where((p)=>p.file.isNotEmpty).toList();
-  } finally {client.close(force:true);}
+  runApp(MaterialApp(title: 'Sakuga Client', theme: ThemeData(colorSchemeSeed:const Color(0xfff89032),useMaterial3:true), darkTheme: ThemeData(colorSchemeSeed:const Color(0xfff89032),brightness:Brightness.dark,useMaterial3:true),themeMode:ThemeMode.system, home: const Feed()));
 }
 class Feed extends StatefulWidget {
   const Feed({super.key});
@@ -51,6 +25,7 @@ class _FeedState extends State<Feed> {
   final search=TextEditingController();
   final scroll=ScrollController();
   final store=GetStorage();
+  BooruSite site=currentSite();
   List<Post> posts=[];
   int page=1, generation=0;
   bool loading=false, ended=false, favorites=false;
@@ -64,28 +39,29 @@ class _FeedState extends State<Feed> {
     final token=generation;
     setState((){loading=true;error=null;});
     try {
-      final result=await fetchPosts(search.text.trim(),page);
+      final result=await fetchPosts(site,search.text.trim(),page);
       if(!mounted||token!=generation)return;
       setState((){final existing=posts.map((p)=>p.id).toSet();posts.addAll(result.where((p)=>existing.add(p.id)));page++;ended=result.isEmpty;});
     } catch(e){if(mounted&&token==generation)setState(()=>error=e.toString());}
     finally{if(mounted&&token==generation)setState(()=>loading=false);}
   }
-  List<Post> saved()=> (store.read<List>('favorites')??[]).whereType<Map>().map((e)=>Post(Map<String,dynamic>.from(e))).toList();
+  Future<void> openSettings()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>const SiteSettings()));if(!mounted)return;setState((){site=currentSite();favorites=false;search.clear();});load(reset:true);}
+  List<Post> saved()=> (store.read<List>(site.key('favorites'))??[]).whereType<Map>().map((e)=>Post(site,Map<String,dynamic>.from(e))).toList();
   @override Widget build(BuildContext context){
     final items=favorites?saved():posts;
-    return Scaffold(appBar:AppBar(title:const Text('Sakuga Client'),actions:[
+    return Scaffold(drawer:Drawer(child:SafeArea(child:ListView(children:[DrawerHeader(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Icon(Icons.animation,size:46),const Text('Sakuga Client',style:TextStyle(fontSize:24)),Text(site.name)])),ListTile(leading:const Icon(Icons.home),title:const Text('首页'),onTap:(){Navigator.pop(context);setState(()=>favorites=false);}),ListTile(leading:const Icon(Icons.favorite_border),title:const Text('收藏'),onTap:(){Navigator.pop(context);setState(()=>favorites=true);}),ListTile(leading:const Icon(Icons.settings),title:const Text('网站管理'),onTap:(){Navigator.pop(context);openSettings();})]))),appBar:AppBar(title:Text(site.name),actions:[IconButton(icon:const Icon(Icons.language),onPressed:openSettings),
       IconButton(icon:Icon(favorites?Icons.home:Icons.favorite_outline),onPressed:(){setState(()=>favorites=!favorites);if(!favorites&&posts.isEmpty)load(reset:true);}),
     ]),body:Column(children:[
       if(!favorites) Padding(padding:const EdgeInsets.all(12),child:TextField(controller:search,textInputAction:TextInputAction.search,onSubmitted:(_)=>load(reset:true),decoration:InputDecoration(hintText:'搜索作画标签 / 原画师',prefixIcon:const Icon(Icons.search),suffixIcon:IconButton(icon:const Icon(Icons.arrow_forward),onPressed:()=>load(reset:true))))),
       if(!favorites&&error!=null) ListTile(title:Text(error!),trailing:TextButton(onPressed:()=>load(),child:const Text('重试'))),
-      Expanded(child:RefreshIndicator(onRefresh:()=>load(reset:true),child:GridView.builder(controller:scroll,physics:const AlwaysScrollableScrollPhysics(),padding:const EdgeInsets.all(8),gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:2,childAspectRatio:1.25,crossAxisSpacing:8,mainAxisSpacing:8),itemCount:items.length,itemBuilder:(context,i){
+      Expanded(child:RefreshIndicator(onRefresh:()=>load(reset:true),child:CustomScrollView(controller:scroll,physics:const AlwaysScrollableScrollPhysics(),slivers:[SliverPadding(padding:const EdgeInsets.all(8),sliver:MediaWaterfallSliver(crossAxisCount:2,itemCount:items.length,itemBuilder:(context,i,width){
         final p=items[i];
-        return Card(clipBehavior:Clip.antiAlias,child:InkWell(onTap:()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>Detail(post:p)));if(mounted)setState((){});},child:Stack(fit:StackFit.expand,children:[
-          Image.network(p.preview.isEmpty?p.file:p.preview,headers:headers,fit:BoxFit.cover,errorBuilder:(_,__,___)=>const Center(child:Icon(Icons.broken_image))),
+        return Card(clipBehavior:Clip.antiAlias,child:InkWell(onTap:()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>Detail(post:p)));if(mounted)setState((){});},child:AspectRatio(aspectRatio:1.25,child:Stack(fit:StackFit.expand,children:[
+          CachedListImage(imageUrl:p.preview.isEmpty?p.file:p.preview,httpHeaders:p.site.headers,fit:BoxFit.cover,placeholder:(_,__)=>const Center(child:CircularProgressIndicator()),errorWidget:(_,__,___)=>const Center(child:Icon(Icons.broken_image))),
           if(p.video)const Center(child:Icon(Icons.play_circle_fill,size:42,color:Colors.white)),
           Align(alignment:Alignment.bottomCenter,child:Container(color:Colors.black54,padding:const EdgeInsets.all(5),width:double.infinity,child:Text(p.tags,maxLines:1,overflow:TextOverflow.ellipsis)))
-        ])));
-      }))),
+        ]))));
+      }))]))),
       if(!favorites&&loading)const LinearProgressIndicator(),
       if(!favorites&&!loading&&!ended)TextButton(onPressed:()=>load(),child:const Text('加载更多'))
     ]));
@@ -106,22 +82,22 @@ class _DetailState extends State<Detail>{
   List<Map<String,dynamic>> get saved=>(store.read<List>('favorites')??[]).whereType<Map>().map((e)=>Map<String,dynamic>.from(e)).toList();
   bool get favorite=>saved.any((e)=>'${e['id']}'==p.id);
   @override void initState(){super.initState();if(p.video){player=Player();controller=VideoController(player!);unawaited(open());}}
-  Future<void> open() async{try{await player!.setPlaylistMode(PlaylistMode.single);await player!.open(Media(p.file,httpHeaders:headers));}catch(e){if(mounted)setState(()=>message=e.toString());}}
+  Future<void> open() async{try{await player!.setPlaylistMode(PlaylistMode.single);await player!.open(Media(p.file,httpHeaders:p.site.headers));}catch(e){if(mounted)setState(()=>message=e.toString());}}
   @override void dispose(){player?.dispose();super.dispose();}
-  Future<void> toggle() async {final list=saved;if(favorite){list.removeWhere((e)=>'${e['id']}'==p.id);}else{list.add(p.data);}await store.write('favorites',list);if(mounted)setState((){});}
+  Future<void> toggle() async {final list=saved;if(favorite){list.removeWhere((e)=>'${e['id']}'==p.id);}else{list.add(p.data);}await store.write(p.site.key('favorites'),list);if(mounted)setState((){});}
   Future<void> download() async {
     setState(()=>downloading=true);
     final client=HttpClient()..connectionTimeout=const Duration(seconds:20);
     File? temp;
     try{
       final uri=Uri.parse(p.file);
-      final req=await client.getUrl(uri);headers.forEach(req.headers.set);
+      final req=await client.getUrl(uri);p.site.headers.forEach(req.headers.set);
       final res=await req.close();
       if(res.statusCode!=200)throw HttpException('HTTP ${res.statusCode}');
       final dir=await getExternalStorageDirectory()??await getApplicationDocumentsDirectory();
       final folder=await Directory('${dir.path}/Downloads').create(recursive:true);
       final ext=RegExp(r'\.[a-zA-Z0-9]{1,6}$').firstMatch(uri.path)?.group(0)??'.bin';
-      final target=File('${folder.path}/sakuga_${p.id}$ext');
+      final target=File('${folder.path}/sakuga_${p.site.id}_${p.id}$ext');
       temp=File('${target.path}.part');
       await res.pipe(temp.openWrite());
       await temp.rename(target.path);
@@ -130,7 +106,7 @@ class _DetailState extends State<Detail>{
     finally{client.close(force:true);if(mounted)setState(()=>downloading=false);}
   }
   @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text('#${p.id}'),actions:[IconButton(onPressed:toggle,icon:Icon(favorite?Icons.favorite:Icons.favorite_border)),IconButton(onPressed:downloading?null:download,icon:const Icon(Icons.download))]),body:ListView(children:[
-    AspectRatio(aspectRatio:16/9,child:controller!=null?Video(controller:controller!):InteractiveViewer(child:Image.network(p.file,headers:headers,fit:BoxFit.contain))),
+    AspectRatio(aspectRatio:16/9,child:controller!=null?Video(controller:controller!):InteractiveViewer(child:Image.network(p.file,headers:p.site.headers,fit:BoxFit.contain))),
     if(downloading)const LinearProgressIndicator(),
     if(message!=null)Padding(padding:const EdgeInsets.all(12),child:Text(message!)),
     ListTile(title:Text('评分：${p.data['score']??'-'}'),subtitle:Text('${p.data['width']??'-'} × ${p.data['height']??'-'}')),
