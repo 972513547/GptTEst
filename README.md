@@ -33,6 +33,48 @@ Sakuga Client 使用 Flutter 和 Media Kit 提供独立的动画作画浏览与�
 - [ ] 完善播放器与全屏体验
 - [ ] 评估 Anime4K、补帧及翻译功能的移植
 
+## 版本更新日志（Changelog）
+
+> 以下版本号用于区分开发阶段；GitHub Releases 当前仍使用自动构建标签，并非正式语义化版本标签。最新版本置顶。
+
+### v0.2.1 — 第二版预览修复
+
+状态：代码已提交，APK 构建中，尚未确认发布。
+
+- 修复详情页收藏读取与写入使用不同存储键的问题，按网站隔离收藏。
+- 增加滚动控制器连接状态判断，减少页面切换时的滚动异常。
+- 保留 v0.2.0 的多站点接口和界面改进。
+
+源码：[7a62e3b](https://github.com/972513547/GptTEst/commit/7a62e3ba8be0defb42e7df536088ba5ecfc1b3c9) · [构建记录](https://github.com/972513547/GptTEst/actions/runs/49117870082)
+
+### v0.2.0 — 第二版预览
+
+状态：代码已提交，构建验证中。
+
+- 新增 Gelbooru DAPI 适配，支持 XML 与 JSON 作品列表解析。
+- 保留 Sakugabooru / Moebooru 接口兼容性。
+- 新增网站管理：添加、编辑、删除、切换及连接测试。
+- 新增 HTTPS API 地址校验、请求超时与异常提示。
+- 支持可选 API Key 和 User ID，使用安全存储。
+- 引入分站收藏存储和站点切换后的列表刷新。
+- 复用 LoveIwara 瀑布流与图片缓存组件，新增侧边导航及系统深浅色主题。
+- 完整原版 UI、浏览历史、自定义字段映射、液态玻璃效果及 HTTP/3 验证仍属于后续工作。
+
+源码：[f2dfa0b](https://github.com/972513547/GptTEst/commit/f2dfa0b9e726ddba40e4ed3bbd24e1470133d32b) · [构建记录](https://github.com/972513547/GptTEst/actions/runs/49117776838)
+
+### v0.1.0 — 第一版
+
+状态：构建成功，已发布 APK，尚未完成真机测试。
+
+- 基于 LoveIwara 开源工程建立独立 Android 客户端。
+- 接入 Sakugabooru JSON API，支持双列浏览、分页、刷新及标签搜索。
+- 支持视频循环播放、图片浏览、作品详情、本地收藏和媒体下载。
+- 使用深色 Material 3 界面。
+- 配置 Android ARM64 Release 构建、Debug 签名及 GitHub Actions 自动发布。
+- 建立独立项目 README，保留上游 MIT 许可和致谢。
+
+源码：[dc0ea37](https://github.com/972513547/GptTEst/commit/dc0ea373be095461f8c3886fe85c0817e8e68246) · [已发布 APK](https://github.com/972513547/GptTEst/releases/tag/sakuga-49116487898-1)
+
 ## 安装
 
 从 [Releases](https://github.com/972513547/GptTEst/releases) 查找名称为 Sakuga Client Android 的预发布版本，下载 `Sakuga-Client-arm64.apk`。旧版 TimeCount、MediaHub 发布包不属于本项目。
@@ -48,7 +90,8 @@ Sakuga Client 使用 Flutter 和 Media Kit 提供独立的动画作画浏览与�
 | 平台 | Android ARM64 |
 | 应用包名 | com.sakuga.client |
 | 应用入口 | lib/sakuga_main.dart |
-| 数据接口 | https://www.sakugabooru.com/post.json |
+| 默认数据接口 | https://www.sakugabooru.com/post.json |
+| 第二版接口 | Gelbooru DAPI / Moebooru（XML / JSON，待验证） |
 
 ```bash
 flutter pub get
