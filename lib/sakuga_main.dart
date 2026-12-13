@@ -83,7 +83,7 @@ class _DetailState extends State<Detail>{
   List<Map<String,dynamic>> get saved=>(store.read<List>(p.site.key('favorites'))??[]).whereType<Map>().map((e)=>Map<String,dynamic>.from(e)).toList();
   bool get favorite=>saved.any((e)=>'${e['id']}'==p.id);
   @override void initState(){super.initState();if(p.video){player=Player();controller=VideoController(player!);unawaited(open());}}
-  Future<void> open() async{try{await player!.setPlaylistMode(PlaylistMode.single);await player!.open(Media(p.file,httpHeaders:p.site.headers));}catch(e){if(mounted)setState(()=>message=e.toString());}}
+  Future<void> open() async{try{await player!.setPlaylistMode(PlaylistMode.single);final resume=store.read<int>(p.site.key('resume.${p.id}'))??0;await player!.open(Media(p.file,httpHeaders:p.site.headers));if(resume>0){await player!.seek(Duration(milliseconds:resume));}}catch(e){if(mounted)setState(()=>message=e.toString());}}
   @override void dispose(){player?.dispose();super.dispose();}
   Future<void> toggle() async {final list=saved;if(favorite){list.removeWhere((e)=>'${e['id']}'==p.id);}else{list.add(p.data);}await store.write(p.site.key('favorites'),list);if(mounted)setState((){});}
   Future<void> download() async {
@@ -107,7 +107,7 @@ class _DetailState extends State<Detail>{
     finally{client.close(force:true);if(mounted)setState(()=>downloading=false);}
   }
   @override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:Text('#${p.id}'),actions:[IconButton(onPressed:toggle,icon:Icon(favorite?Icons.favorite:Icons.favorite_border)),IconButton(onPressed:downloading?null:download,icon:const Icon(Icons.download))]),body:ListView(children:[
-    AspectRatio(aspectRatio:16/9,child:controller!=null?BooruPlayer(controller:controller!,title:'#${p.id}'):InteractiveViewer(child:Image.network(p.file,headers:p.site.headers,fit:BoxFit.contain))),
+    AspectRatio(aspectRatio:16/9,child:controller!=null?BooruPlayer(controller:controller!,title:'#${p.id}',resumeKey:p.site.key('resume.${p.id}')):InteractiveViewer(child:Image.network(p.file,headers:p.site.headers,fit:BoxFit.contain))),
     if(downloading)const LinearProgressIndicator(),
     if(message!=null)Padding(padding:const EdgeInsets.all(12),child:Text(message!)),
     ListTile(title:Text('评分：${p.data['score']??'-'}'),subtitle:Text('${p.data['width']??'-'} × ${p.data['height']??'-'}')),
